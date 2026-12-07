@@ -105,6 +105,7 @@ export const buildProductManagementContent = (program = fallbackProgram) => {
       metaRight: `Next batch · ${record.nextBatch}`,
       image: record.image,
       video: record.heroVideo || "",
+      mobileVideo: record.heroMobileVideo || "",
     },
 
     timeline: {
@@ -228,6 +229,7 @@ export const buildProductManagementContent = (program = fallbackProgram) => {
   content.hero.metaRight = `Next batch · ${record.nextBatch}`;
   content.hero.image = record.image;
   content.hero.video = record.heroVideo || "";
+  content.hero.mobileVideo = record.heroMobileVideo || "";
   content.hero.metaLeft = metaLeft;
   content.hero.badges = reapplyHeroBadges(content.hero.badges, liveBadges);
 

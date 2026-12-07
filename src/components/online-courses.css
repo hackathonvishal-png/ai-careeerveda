@@ -1,0 +1,332 @@
+/* Online courses with certificate — the home-page band after the press strip.
+   Scoped under .online-courses-section / .oc- so nothing leaks into other
+   sections. Light theme, matching the white surface system loaded by
+   website-new-theme.css. */
+
+.online-courses-section {
+  --oc-ink: var(--cv-navy, #102a5c);
+  --oc-muted: #526682;
+  --oc-blue: var(--cv-blue, #2563eb);
+  --oc-purple: var(--cv-purple, #7c3aed);
+
+  width: 100%;
+  padding: clamp(56px, 7vw, 96px) 0;
+}
+
+.oc-panel {
+  width: min(calc(100% - 2 * var(--site-gutter, 24px)), var(--site-measure, 1280px));
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 56px);
+  border: 1px solid rgba(16, 42, 92, 0.08);
+  border-radius: clamp(24px, 3vw, 36px);
+  background:
+    radial-gradient(circle at 100% 0, #eef4ff 0, transparent 42%),
+    radial-gradient(circle at 0 100%, #f5f1ff 0, transparent 38%),
+    #ffffff;
+  box-shadow: 0 30px 80px -40px rgba(16, 42, 92, 0.22);
+}
+
+/* ── Heading ─────────────────────────────────────────────────────────────── */
+
+.oc-head {
+  max-width: 760px;
+  margin: 0 auto clamp(28px, 4vw, 44px);
+  text-align: center;
+}
+
+.oc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 8px 13px;
+  border: 1px solid #c8dcff;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--oc-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.oc-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oc-head h2 {
+  margin: 18px 0 14px;
+  color: var(--oc-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.8vw, 50px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.oc-lead {
+  margin: 0;
+  color: var(--oc-muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* ── Course cards ────────────────────────────────────────────────────────── */
+
+.oc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* The opacity/transform entries keep the group's reveal transition intact;
+   the two surface properties get a quicker hover. The hover selector needs the
+   section prefix to out-rank `.cv-stagger-group[data-in-view] .cv-stagger-item`,
+   which would otherwise pin every card at `transform: none`. */
+.online-courses-section .oc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 22px;
+  border: 1px solid rgba(16, 42, 92, 0.1);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 42, 92, 0.04);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.online-courses-section .oc-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(37, 99, 235, 0.28);
+  box-shadow: 0 22px 44px -28px rgba(16, 42, 92, 0.35);
+  transition-duration: 0.25s;
+}
+
+.oc-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.oc-card__certificate,
+.oc-card__duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.oc-card__certificate {
+  padding: 7px 9px;
+  background: #eaf4ff;
+  color: #1769e8;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.oc-card__certificate .oc-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.oc-card__duration {
+  padding: 7px 9px;
+  background: #f3f0ff;
+  color: #5b21b6;
+}
+
+.oc-card__title {
+  margin: 0 0 6px;
+  color: var(--oc-ink);
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.oc-card__subtitle {
+  margin: 0 0 12px;
+  color: var(--oc-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.oc-card__desc {
+  margin: 0 0 16px;
+  color: var(--oc-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.oc-card__meta {
+  display: grid;
+  gap: 6px;
+  margin: auto 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.oc-card__meta li {
+  position: relative;
+  padding-left: 17px;
+  color: #425a7d;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.oc-card__meta li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--oc-blue), var(--oc-purple));
+}
+
+.oc-card__cta,
+.oc-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--oc-blue);
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.oc-card__cta span,
+.oc-all span {
+  transition: transform 0.2s ease;
+}
+
+.oc-card__cta:hover span,
+.oc-card__cta:focus-visible span,
+.oc-all:hover span,
+.oc-all:focus-visible span {
+  transform: translateX(3px);
+}
+
+.oc-card__cta:focus-visible,
+.oc-all:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.55);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+
+.oc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-top: clamp(24px, 3.5vw, 36px);
+  padding-top: clamp(22px, 3vw, 30px);
+  border-top: 1px solid rgba(16, 42, 92, 0.1);
+}
+
+.oc-footer p {
+  max-width: 660px;
+  margin: 0;
+  color: var(--oc-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.oc-all {
+  flex: 0 0 auto;
+  padding: 12px 18px;
+  border: 1px solid rgba(37, 99, 235, 0.24);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px -12px rgba(37, 99, 235, 0.45);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.oc-all:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+  background: #f5f9ff;
+  box-shadow: 0 10px 24px -14px rgba(37, 99, 235, 0.55);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .oc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .online-courses-section {
+    padding: 44px 0;
+  }
+
+  .oc-panel {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .oc-head {
+    margin-bottom: 24px;
+  }
+
+  .oc-head h2 {
+    margin-top: 14px;
+  }
+
+  .oc-lead {
+    font-size: 15.5px;
+  }
+
+  .oc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .oc-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .oc-all {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .online-courses-section .oc-card,
+  .oc-card__cta span,
+  .oc-all span {
+    transition: none;
+  }
+
+  .online-courses-section .oc-card:hover {
+    transform: none;
+  }
+}

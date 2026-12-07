@@ -122,6 +122,28 @@ export function articleSchema(post) {
   return schema;
 }
 
+// Case studies live in their own library and use Article schema rather than
+// BlogPosting, so they are represented separately from editorial blog posts.
+export function caseStudySchema(caseStudy) {
+  const url = absoluteUrl(`/case-studies/${caseStudy.id}`);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: caseStudy.title,
+    description: caseStudy.seo?.description || caseStudy.excerpt || caseStudy.lead || "",
+    url,
+    mainEntityOfPage: {"@type": "WebPage", "@id": url},
+    author: {"@type": "Organization", name: caseStudy.author || SITE_NAME, url: SITE_URL},
+    publisher: {"@id": ORG_ID},
+    articleSection: caseStudy.caseType || "PM Practice Case Study",
+  };
+
+  if (caseStudy.tags?.length) schema.keywords = caseStudy.tags.join(", ");
+  const published = parseDisplayDate(caseStudy.date);
+  if (published) schema.datePublished = published;
+  return schema;
+}
+
 // "July 2026" -> "2026-07-01". Returns null for anything Date cannot read, so a
 // post with a freeform date string emits no datePublished rather than a wrong
 // one. Day-less strings are normalised to the first of the month, which is what
@@ -169,6 +191,33 @@ export function programListSchema(programs) {
         "@type": "Course",
         name: program.fullTitle || program.title,
         url: absoluteUrl(program.landingPath || `/programs/${program.id}`),
+        provider: {"@id": ORG_ID},
+      },
+    })),
+  };
+}
+
+// The certificate-bearing courses the home page features, as an ordered list.
+//
+// Like programListSchema this names each course and its URL rather than
+// repeating duration, price and provider facts: the program page already emits
+// the full Course block, and two sources for the same claim drift apart. The
+// @id is anchored on the home page so it cannot collide with the /programs
+// ItemList that describes the whole catalogue.
+export function courseCollectionSchema(courses, {id = "online-courses", name = "Online courses with certificate"} = {}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${absoluteUrl("/")}#${id}`,
+    name,
+    numberOfItems: courses.length,
+    itemListElement: courses.map((course, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Course",
+        name: course.title,
+        url: absoluteUrl(`/programs/${course.id}`),
         provider: {"@id": ORG_ID},
       },
     })),

@@ -714,7 +714,8 @@ body header.site-nav .nav-container .site-nav-brand {
 
 body header.site-nav .nav-container .brand .brand-name .cv-career,
 body header.site-nav .nav-container .site-nav-brand .brand-name .cv-career {
-  color: #0f172a !important;
+  color: #102a5c !important;
+  -webkit-text-fill-color: #102a5c;
 }
 
 /* Desktop scrolled: the bar itself disappears, the brand and Enroll Now fade

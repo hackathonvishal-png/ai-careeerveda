@@ -23,6 +23,11 @@ const boot = (overrides, code = "await import('./src/config/env.js')") =>
       CORS_ALLOWED_ORIGINS: "",
       COOKIE_SECURE: "true",
       TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA",
+      // Pin this too: env.js reads backend/.env with `override: false`, so a
+      // developer's local TURNSTILE_DISABLED=true would otherwise let the
+      // "refuses without a secret" case boot successfully. The default here
+      // matches production; individual cases override it when they mean to.
+      TURNSTILE_DISABLED: "false",
       ...overrides,
     },
   });

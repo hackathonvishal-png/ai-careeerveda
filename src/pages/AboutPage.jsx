@@ -36,8 +36,8 @@ const journeySteps = [
   {
     number: "05",
     title: "Become Career-Ready",
-    body: "Interview prep, resume and placement support move you toward the job.",
-    tag: "Placement Support",
+    body: "Interview prep, resume and 100% placement move you toward the job.",
+    tag: "100% Placement",
   },
 ];
 

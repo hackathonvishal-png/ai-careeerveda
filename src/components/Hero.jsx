@@ -20,7 +20,7 @@ import "./home-hero.css";
 const FEATURES = [
   [Target, "Personalized Learning"],
   [UsersRound, "Expert Mentorship"],
-  [Briefcase, "Placement Support"],
+  [Briefcase, "100% Placement"],
   [BadgeCheck, "Verified Projects"],
 ];
 
@@ -89,7 +89,7 @@ const Hero = ({stats}) => (
       <div className="hh-copy">
         <Reveal as="p" className="hh-eyebrow" amount={0.1}>
           <span className="hh-eyebrow__dot" aria-hidden="true" />
-          From Learning to Placement
+          From Learning to 100% Placement
           <span className="hh-eyebrow__more"> — We Guide Every Step</span>
         </Reveal>
         <Reveal as="h1" className="hh-title" id="hh-title" amount={0.15}>
@@ -99,7 +99,7 @@ const Hero = ({stats}) => (
         <Reveal as="p" className="hh-lead" amount={0.2}>
           Master Data Analytics, Product Management, Data Science and Generative AI
           through live classes, hands-on projects, expert mentorship, and dedicated
-          placement support designed to help you become job-ready.
+          100% placement designed to help you become job-ready.
         </Reveal>
         <StaggerGroup
           as="ul"

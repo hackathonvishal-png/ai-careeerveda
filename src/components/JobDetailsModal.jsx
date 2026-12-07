@@ -30,22 +30,31 @@ const formatDate = (value) => {
 };
 
 const useJobDetailsData = (job) => {
-  const [full, setFull] = useState(job);
-
-  useEffect(() => { setFull(job); }, [job]);
+  const slug = job?.slug || (typeof job?.id === "string" ? job.id : null);
+  const [detailsBySlug, setDetailsBySlug] = useState({});
+  const full = slug ? {...job, ...detailsBySlug[slug]} : job;
 
   useEffect(() => {
-    const slug = job?.slug || (typeof job?.id === "string" ? job.id : null);
     if (!slug) return;
     const controller = new AbortController();
     fetch(`${API_BASE}/public/jobs/${encodeURIComponent(slug)}`, {signal: controller.signal, headers: {Accept: "application/json"}})
       .then((r) => r.ok ? r.json() : null)
       .then((body) => {
-        if (body?.success && body.data) setFull((prev) => ({...prev, ...body.data, slug: body.data.slug || slug, id: prev.id || body.data.slug || slug}));
+        if (body?.success && body.data) {
+          setDetailsBySlug((previous) => ({
+            ...previous,
+            [slug]: {
+              ...previous[slug],
+              ...body.data,
+              slug: body.data.slug || slug,
+              id: previous[slug]?.id || job?.id || body.data.slug || slug,
+            },
+          }));
+        }
       })
       .catch(() => {});
     return () => controller.abort();
-  }, [job?.slug, job?.id]);
+  }, [slug, job?.id]);
 
   return full || job;
 };

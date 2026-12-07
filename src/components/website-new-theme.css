@@ -60,6 +60,12 @@ body .spline-page.spline-page--grid {
 body header.site-nav .nav-container {
   width: min(calc(100% - 64px), 1320px) !important;
 }
+
+@media (min-width: 1800px) {
+  body header.site-nav .nav-container {
+    width: min(calc(100% - 96px), 1600px) !important;
+  }
+}
 body header.site-nav .nav-container .brand {
   color: var(--cv-navy) !important;
 }

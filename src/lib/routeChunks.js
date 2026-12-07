@@ -6,6 +6,8 @@ export const loadJobsPage = () => import("../pages/JobsPage");
 export const loadFacultyPage = () => import("../pages/FacultyPage");
 export const loadBlogPage = () => import("../pages/BlogPage");
 export const loadBlogDetailPage = () => import("../pages/BlogDetailPage");
+export const loadCaseStudiesPage = () => import("../pages/CaseStudiesPage");
+export const loadCaseStudyDetailPage = () => import("../pages/CaseStudyDetailPage");
 export const loadAboutPage = () => import("../pages/AboutPage");
 export const loadContactPage = () => import("../pages/ContactPage");
 export const loadAlumniPage = () => import("../pages/AlumniPage");
@@ -40,6 +42,10 @@ const EXACT_ROUTES = {
   "/achievers": loadJobsPage, // redirects to /jobs — warm what it lands on
   "/faculty": loadFacultyPage,
   "/blog": loadBlogPage,
+  "/case-studies": loadCaseStudiesPage,
+  "/case-studies/": loadCaseStudiesPage,
+  "/case-studies/product-management": loadCaseStudiesPage,
+  "/case-studies/generative-ai-agentic-ai": loadCaseStudiesPage,
   "/about": loadAboutPage,
   "/contact": loadContactPage,
   "/alumni": loadAlumniPage,
@@ -62,6 +68,7 @@ export const loaderForPath = (pathname) => {
   // /programs/:slug — one chunk shared by every program page.
   if (/^\/programs\/[^/]+\/?$/.test(pathname)) return loadProgramDetailPage;
   if (/^\/blog\/[^/]+\/?$/.test(pathname)) return loadBlogDetailPage;
+  if (/^\/case-studies\/[^/]+\/?$/.test(pathname)) return loadCaseStudyDetailPage;
   return null;
 };
 

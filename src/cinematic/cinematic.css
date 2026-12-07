@@ -570,6 +570,31 @@
   pointer-events: none;
 }
 
+.ga-hero-mobile-poster {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.ga-hero--mobile-video-only .ga-hero-mobile-poster { display: block; }
+
+@media (max-width: 767px) {
+  .ga-hero--video:not(.ga-hero--mobile-video) .ga-hero-video { display: none; }
+  .ga-hero--video:not(.ga-hero--mobile-video) .ga-hero-mobile-poster { display: block; }
+  .ga-hero--mobile-video .ga-hero-video {
+    inset: 0 0 auto;
+    height: min(82svh, 42rem);
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+  }
+}
+
 .ga-hero-scrim {
   position: absolute;
   inset: 0;

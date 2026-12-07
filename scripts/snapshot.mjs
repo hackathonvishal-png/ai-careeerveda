@@ -338,7 +338,11 @@ try {
 }
 
 try {
-  browser = await chromium.launch();
+  // CI and local Windows builds may already have Chrome installed without the
+  // separate Playwright browser download. Keep Playwright's default in deploys,
+  // but allow those builds to point at their managed browser explicitly.
+  const executablePath = process.env.SNAPSHOT_CHROMIUM_EXECUTABLE_PATH;
+  browser = await chromium.launch(executablePath ? {executablePath} : undefined);
 } catch (error) {
   server.kill();
   bail(`chromium failed to launch (${error.message.split("\n")[0]})`);

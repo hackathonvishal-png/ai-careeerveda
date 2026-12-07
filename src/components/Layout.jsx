@@ -13,6 +13,7 @@ import { externalLinks } from "../config/externalLinks";
 import { useContentList } from "../hooks/useContent";
 import { installRoutePrefetch } from "../lib/routeChunks";
 import { openConsentSettings } from "../lib/consent";
+import { reloadSameRoute } from "../lib/reloadSameRoute";
 
 const Layout = () => {
   // Start each route's chunk when a visitor hovers, tabs to, or first touches a
@@ -77,7 +78,7 @@ const Layout = () => {
       </Suspense>
       <footer className="site-footer">
         <div>
-          <Link className="brand" to="/">
+          <Link className="brand" to="/" onClick={(event) => reloadSameRoute(event, "/")}>
             <BrandLockup />
           </Link>
           {/* Under the brand, not in the link columns: these are the same CareerVeda,
@@ -87,14 +88,15 @@ const Layout = () => {
         </div>
         <div className="footer-col footer-col--discover">
           <h3>Discover More</h3>
-          <Link to="/about">About Us</Link>
-          <Link to="/programs">Our Programs</Link>
-          <Link to="/jobs">Job Openings</Link>
-          <Link to="/alumni">Alumni</Link>
-          <Link to="/faculty">Our Faculty</Link>
-          <Link to="/blog">Our Blog</Link>
-          <Link to="/contact">Contact Us</Link>
-          <Link to="/enroll">Enroll Now</Link>
+          <Link to="/about" onClick={(event) => reloadSameRoute(event, "/about")}>About Us</Link>
+          <Link to="/programs" onClick={(event) => reloadSameRoute(event, "/programs")}>Our Programs</Link>
+          <Link to="/jobs" onClick={(event) => reloadSameRoute(event, "/jobs")}>Job Openings</Link>
+          <Link to="/alumni" onClick={(event) => reloadSameRoute(event, "/alumni")}>Alumni</Link>
+          <Link to="/faculty" onClick={(event) => reloadSameRoute(event, "/faculty")}>Our Faculty</Link>
+          <Link to="/blog" onClick={(event) => reloadSameRoute(event, "/blog")}>Our Blog</Link>
+          <Link to="/case-studies" onClick={(event) => reloadSameRoute(event, "/case-studies")}>Case Studies</Link>
+          <Link to="/contact" onClick={(event) => reloadSameRoute(event, "/contact")}>Contact Us</Link>
+          <Link to="/enroll" onClick={(event) => reloadSameRoute(event, "/enroll")}>Enroll Now</Link>
           {/* The LMS and the hiring form are other people's sites, so they open in
               a new tab rather than replacing the page someone is reading. rel
               closes the reverse-tabnabbing hole target="_blank" opens. Both are
@@ -116,7 +118,7 @@ const Layout = () => {
               a Refund Policy that was still [PLACEHOLDER] text. Finish one in
               policies.js and its link appears here on its own. */}
           {footerPolicies.map(({slug, title}) => (
-            <Link key={slug} to={`/${slug}`}>{title}</Link>
+            <Link key={slug} to={`/${slug}`} onClick={(event) => reloadSameRoute(event, `/${slug}`)}>{title}</Link>
           ))}
           <button type="button" className="footer-link-button" onClick={openConsentSettings}>
             Cookie settings
@@ -135,7 +137,7 @@ const Layout = () => {
               a /cdn-cgi/l/email-protection#... link, which crawlers and broken-link
               checkers report as broken. Email enquiries go through /contact instead. */}
           <a href="tel:+919217801191">+91 9217801191</a>
-          <Link to="/contact">Email us</Link>
+          <Link to="/contact" onClick={(event) => reloadSameRoute(event, "/contact")}>Email us</Link>
           <p className="footer-hours">Mon-Sat: 10:00 AM to 07:00 PM · Sunday: Closed</p>
         </div>
         <small>© 2018 CareerVeda. All rights reserved.</small>

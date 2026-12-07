@@ -63,6 +63,7 @@ export const buildGenAiContent = (program = fallbackProgram) => {
       metaRight: record.nextBatch ? `Next batch · ${record.nextBatch}` : genAiContent.hero.metaRight,
       image: record.image || genAiContent.hero.image,
       video: record.heroVideo || "",
+      mobileVideo: record.heroMobileVideo || "",
     },
 
     skills: {
@@ -122,6 +123,7 @@ export const buildGenAiContent = (program = fallbackProgram) => {
   content.hero.metaRight = record.nextBatch ? `Next batch · ${record.nextBatch}` : genAiContent.hero.metaRight;
   content.hero.image = record.image || genAiContent.hero.image;
   content.hero.video = record.heroVideo || "";
+  content.hero.mobileVideo = record.heroMobileVideo || "";
   content.hero.metaLeft = metaLeft;
   content.hero.badges = reapplyHeroBadges(content.hero.badges, liveBadges);
 

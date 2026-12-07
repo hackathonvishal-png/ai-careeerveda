@@ -4,6 +4,7 @@
   ["/jobs", "Jobs"],
   ["/faculty", "Faculty"],
   ["/blog", "Blog"],
+  ["/case-studies", "Case Studies"],
   ["/about", "About"],
 ];
 
@@ -25,7 +26,7 @@ export const differentiators = [
     "Build portfolio-ready projects, solve real assignments, and work through case studies that mirror workplace problems.",
   ],
   [
-    "100% Placement Assurance",
+    "100% Placement",
     "Resume support, LinkedIn optimization, mock interviews, soft skills training, referrals, and access to hiring partners.",
   ],
   [
@@ -110,7 +111,7 @@ export const reviews = [
   [
     "Anant Shiva",
     "Product Development at High Radius",
-    "This program was exactly what I needed to transition into Product Management the industry-relevant curriculum and strong placement support helped me secure a role at HighRadius. Grateful to Team CareerVeda for the exceptional support throughout my journey!",
+    "This program was exactly what I needed to transition into Product Management the industry-relevant curriculum and strong 100% placement helped me secure a role at HighRadius. Grateful to Team CareerVeda for the exceptional support throughout my journey!",
     "Product Management",
     "https://ik.imagekit.io/q7ucn1rfni/careerveda/alumni/Achiever1-4e81fee0_jpg.webp?updatedAt=1783935492818"
   ],

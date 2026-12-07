@@ -54,7 +54,7 @@ const MetaStripIcon = ({name}) => (
 );
 
 // Everything the card and the highlights panel say about a program, read off
-// the record's own fields; nothing here is invented. Placement support comes
+// the record's own fields; nothing here is invented. 100% Placement comes
 // from the badges the catalog already carries, so a program without it simply
 // omits the row.
 const programFacts = (program) => {
@@ -88,10 +88,9 @@ const programFacts = (program) => {
       mentorship && {label: "Mentorship", value: mentorship},
       program.format && {label: "Format", value: program.format},
       placementBadge && {
-        label: "Placement Support",
-        // The badge already says "Placement Support" on the card, so the row
-        // value carries what it means rather than repeating the label.
-        value: /^placement support$/i.test(placementBadge) ? "Dedicated hiring support" : placementBadge,
+        // Keep the published placement wording as-is; don't replace it with a
+        // secondary interpretation such as hiring support.
+        label: placementBadge,
       },
     ].filter(Boolean),
     // A program can declare a cinematic landing of its own via `landingPath`.
@@ -284,10 +283,10 @@ const ProgramHighlights = ({program, facts}) => (
         // strip; on stacked layouts they are hidden here as repeats.
         <li
           key={row.label}
-          className={`program-highlight-row${row.label === "Placement Support" ? "" : " is-repeat"}`}
+          className={`program-highlight-row${row.label === "100% Placement" ? "" : " is-repeat"}`}
         >
           <small className="hl-label">{row.label}</small>
-          <strong className="hl-value">{row.value}</strong>
+          {row.value && <strong className="hl-value">{row.value}</strong>}
         </li>
       ))}
     </ul>
@@ -498,14 +497,18 @@ const ProgramExplorer = () => {
                       ran under the image, leaving a ragged L-shaped block. */}
                   <p className="program-description">{activeProgram.description}</p>
                 </div>
-                <ProgramArtwork
-                  program={activeProgram}
-                  parallaxStyle={parallaxMediaStyle}
-                  reducedMotion={prefersReducedMotion}
-                />
+                <div className="program-head-aside">
+                  <ProgramArtwork
+                    program={activeProgram}
+                    parallaxStyle={parallaxMediaStyle}
+                    reducedMotion={prefersReducedMotion}
+                  />
+                </div>
               </div>
 
-              <div className="program-meta-strip">
+              {/* The four facts read as a KPI band across the bottom of the
+                  card: below the copy and the photo, above the tabs. */}
+              <div className="program-meta-strip program-kpi-strip">
                 {facts.metaItems.map((item) => (
                   <div className="program-meta-item" key={item.label}>
                     <MetaStripIcon name={item.icon} />

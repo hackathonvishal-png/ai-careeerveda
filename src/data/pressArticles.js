@@ -45,9 +45,9 @@ export const pressArticles = [
     date: "March 2026",
     image: "",
     title:
-      "CareerVeda Recognized as India's Best Institute for Online Upskilling with Placement Support",
+      "CareerVeda Recognized as India's Best Institute for Online Upskilling with 100% Placement",
     excerpt:
-      "CareerVeda has earned recognition as India's premier online upskilling institute, praised for its industry-aligned programs in Data Science, Business Analytics, and emerging technologies  backed by hands-on projects, real-world case studies, and dedicated placement support.",
+      "CareerVeda has earned recognition as India's premier online upskilling institute, praised for its industry-aligned programs in Data Science, Business Analytics, and emerging technologies  backed by hands-on projects, real-world case studies, and dedicated 100% placement.",
     highlights: [
       "Industry-aligned curriculum",
       "Hands-on projects & case studies",

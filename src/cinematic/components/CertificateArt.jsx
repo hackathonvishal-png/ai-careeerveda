@@ -92,14 +92,6 @@ export const CertificateArt = forwardRef(function CertificateArt(
           <stop offset="100%" stopColor="#4f46e5" />
         </linearGradient>
 
-        {/* "Veda" in the site wordmark: the same vertical gradient as
-            .brand-name .cv-veda in brand-wordmark.css. */}
-        <linearGradient id="cvVeda" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2fc8f5" />
-          <stop offset="50%" stopColor="#178dd2" />
-          <stop offset="100%" stopColor="#0b5daa" />
-        </linearGradient>
-
         <pattern id="cvHatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="18" stroke="#2563eb" strokeWidth="1" strokeOpacity="0.05" />
         </pattern>
@@ -228,7 +220,7 @@ export const CertificateArt = forwardRef(function CertificateArt(
           letterSpacing="-0.76"
         >
           <tspan fill="#000000">Career</tspan>
-          <tspan fill="url(#cvVeda)">Veda</tspan>
+          <tspan fill="#173d78">Veda</tspan>
         </text>
         <text
           x="197"

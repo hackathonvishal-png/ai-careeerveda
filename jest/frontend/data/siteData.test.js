@@ -19,11 +19,13 @@ import {
 
 describe("siteData — hand-written home-page sections", () => {
   it("lists the primary nav routes as [path, label] pairs", () => {
-    expect(navItems).toHaveLength(6);
+    expect(navItems).toHaveLength(7);
     for (const [path, label] of navItems) {
       expect(path).toMatch(/^\//);
       expect(label).toBeTruthy();
     }
+    // Case Studies is a real top-level page, so it belongs in the primary nav.
+    expect(navItems).toContainEqual(["/case-studies", "Case Studies"]);
   });
 
   it("keeps the headline stats as [value, label] pairs", () => {

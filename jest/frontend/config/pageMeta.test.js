@@ -98,7 +98,7 @@ describe("programMeta — dynamic program pages", () => {
     expect(meta.title).toBe("PG Program in Data Analytics");
     expect(meta.description).toContain("Become a Data Analyst with AI Workflows");
     expect(meta.description).toContain("6 Months Live Online program covering Excel and SQL");
-    expect(meta.description).toContain("placement assistance");
+    expect(meta.description).toContain("100% placement");
     // Two skills, not three: the tail has to survive the clamp.
     expect(meta.description).not.toContain("Python");
   });
@@ -116,7 +116,7 @@ describe("programMeta — dynamic program pages", () => {
 
   it("still reads as a sentence when the program has no skills or subtitle", () => {
     const meta = programMeta({title: "Program", duration: "6 Months", format: "Live Online"});
-    expect(meta.description).toBe("6 Months Live Online program — mentor-led classes, projects and placement assistance.");
+    expect(meta.description).toBe("6 Months Live Online program — mentor-led classes, projects and 100% placement.");
   });
 });
 

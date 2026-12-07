@@ -14,7 +14,7 @@ const ContactPage = () => {
       <PageHero
         eyebrow="Contact CareerVeda"
         title={<>Let's talk about your <span className="accent">next career move</span></>}
-        lead="Have a question about a program, admissions, or placement support? Reach out and a career expert will get back to you"
+        lead="Have a question about a program, admissions, or 100% placement? Reach out and a career expert will get back to you"
       />
 
       <section className="page-section">
@@ -53,7 +53,7 @@ const ContactPage = () => {
                   <select name="topic" defaultValue="Admissions">
                     <option>Admissions</option>
                     <option>Program details</option>
-                    <option>Placement support</option>
+                    <option>100% Placement</option>
                     <option>Partnerships</option>
                     <option>Other</option>
                   </select>

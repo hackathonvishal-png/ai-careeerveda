@@ -488,6 +488,7 @@ export const programBody = z.object({
   image: mediaRef,
   heroMedia: mediaRef,
   heroVideo: mediaRef,
+  heroMobileVideo: mediaRef,
   badges: stringArray(20, 120),
   overview: stringArray(50),
   curriculumIntro: optionalText(2000),

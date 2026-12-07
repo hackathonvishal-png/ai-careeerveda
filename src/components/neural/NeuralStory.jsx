@@ -194,20 +194,20 @@ const NeuralStory = () => {
 
           <div className="ns-beat ns-beat--device">
             <div className="ns-copy">
-              <p className="ns-eyebrow">Get placed</p>
+              <p className="ns-eyebrow">100% Placement</p>
               <h2>Your career, on one platform.</h2>
             </div>
             <div className="ns-laptop">
               <div className="ns-laptop__screen">
                 <img
-                  src="/images/careerveda-site-1440.webp"
-                  srcSet="/images/careerveda-site-720.webp 720w, /images/careerveda-site-1440.webp 1440w"
+                  src="/images/careerveda-site-1440.jpg"
+                  srcSet="/images/careerveda-site-720.jpg 720w, /images/careerveda-site-1440.jpg 1440w"
                   sizes="(max-width: 899px) 92vw, 50vw"
                   width="1440"
                   height="900"
                   loading="lazy"
                   decoding="async"
-                  alt="The CareerVeda website open on a laptop"
+                  alt="CareerVeda homepage with the career programs headline and neural brain illustration"
                 />
               </div>
               <div className="ns-laptop__base" />

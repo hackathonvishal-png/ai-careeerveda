@@ -4,6 +4,7 @@ import BrandLockup from "./BrandLockup";
 import {externalLinks} from "../config/externalLinks";
 import {useLockSmoothScroll} from "../lib/smoothScroll";
 import {trackApplyNow} from "../lib/analytics";
+import {reloadSameRoute} from "../lib/reloadSameRoute";
 import "./navbar-area.css";
 
 const EXIT_MS = 280;
@@ -156,6 +157,11 @@ const SiteNavbar = ({navItems}) => {
     []
   );
 
+  const handleRouteClick = (path, closeAfterClick = false) => (event) => {
+    reloadSameRoute(event, path);
+    if (closeAfterClick) closeMenu();
+  };
+
   const toggleMenu = useCallback(
     () => controller.current.toggle(isMenuOpen),
     [isMenuOpen]
@@ -256,8 +262,8 @@ const SiteNavbar = ({navItems}) => {
         role="banner"
       >
         <div className="nav-container">
-          <Link className="brand site-nav-brand" to="/" aria-label="CareerVeda Home">
-            <BrandLockup />
+          <Link className="brand site-nav-brand" to="/" aria-label="CareerVeda Home" onClick={handleRouteClick("/")}>
+            <BrandLockup stacked />
           </Link>
 
           <nav className="site-nav-links" aria-label="Primary navigation">
@@ -267,7 +273,7 @@ const SiteNavbar = ({navItems}) => {
                 path={path}
                 label={label}
                 active={activeHref === path}
-                onClick={closeMenu}
+                onClick={handleRouteClick(path, true)}
               />
             ))}
           </nav>
@@ -276,7 +282,8 @@ const SiteNavbar = ({navItems}) => {
             <Link
               className="nav-cta"
               to="/enroll"
-              onClick={() => {
+              onClick={(event) => {
+                reloadSameRoute(event, "/enroll");
                 trackApplyNow({source: "navbar-cta", destination: "/enroll"});
                 closeMenu();
               }}
@@ -320,9 +327,9 @@ const SiteNavbar = ({navItems}) => {
               <Link
                 className="brand mobile-menu-brand"
                 to="/"
-                onClick={closeMenu}
+                onClick={handleRouteClick("/", true)}
               >
-                <BrandLockup />
+                <BrandLockup stacked />
               </Link>
 
               <button
@@ -349,7 +356,7 @@ const SiteNavbar = ({navItems}) => {
                     active={activeHref === path}
                     to={path}
                     index={i}
-                    onClick={closeMenu}
+                    onClick={handleRouteClick(path, true)}
                   />
                 ))}
 
@@ -370,7 +377,8 @@ const SiteNavbar = ({navItems}) => {
                 <Link
                   className="mobile-menu-cta"
                   to="/enroll"
-                  onClick={() => {
+                  onClick={(event) => {
+                    reloadSameRoute(event, "/enroll");
                     trackApplyNow({source: "mobile-menu-cta", destination: "/enroll"});
                     closeMenu();
                   }}

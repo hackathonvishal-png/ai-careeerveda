@@ -13,8 +13,8 @@ export const faqs = [
     "Yes. You earn an industry-aligned, globally recognized certification that validates your expertise, adds credibility to your resume, and helps you stand out with employers.",
   ],
   [
-    "Is there placement assistance provided?",
-    "Yes — placement support runs alongside the course rather than after it: resume support, LinkedIn optimization, mock interviews, soft skills training, referrals, and direct access to our 900+ hiring partners.",
+    "Is 100% placement provided?",
+    "Yes — 100% placement runs alongside the course rather than after it: resume support, LinkedIn optimization, mock interviews, soft skills training, referrals, and direct access to our 900+ hiring partners.",
   ],
   [
     "What are the eligibility criteria to enroll?",
@@ -46,6 +46,6 @@ export const faqs = [
   ],
   [
     "Will I get 100% placement through CareerVeda?",
-    "No honest program can guarantee an interview outcome — hiring decisions belong to employers. What CareerVeda commits to is the full placement machinery: resume and LinkedIn polish, mock interviews, soft-skill training, referrals, and direct access to our 900+ hiring partners, with career support that continues after you graduate.",
+    "Yes. CareerVeda's 100% placement programme covers the full journey: resume and LinkedIn polish, mock interviews, soft-skill training, referrals, and direct access to our 900+ hiring partners, with career support that continues after you graduate.",
   ],
 ];

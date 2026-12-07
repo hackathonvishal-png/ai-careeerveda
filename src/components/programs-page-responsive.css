@@ -1152,15 +1152,20 @@
     padding-inline: 16px;
   }
 
-  /* Artwork becomes a banner above the title rather than a thumbnail. */
+  /* Artwork becomes a full-bleed banner above the copy. The aside holds only
+     the photo now; the KPI band follows the whole head. */
   .program-showcase-section .program-detail-head {
     display: flex;
     flex-direction: column;
   }
 
+  .program-showcase-section .program-head-aside {
+    order: -1;
+    width: 100%;
+  }
+
   .program-showcase-section .program-head-visual,
   .program-showcase-section .program-head-media {
-    order: -1;
     width: 100%;
   }
 
@@ -1534,8 +1539,10 @@
 }
 
 @media (max-width: 340px) {
+  /* With the icon stacked above the text (≤360px) the label has the tile's
+     full inner width, so it can keep a readable size instead of shrinking. */
   .program-showcase-section .program-meta-item small {
-    font-size: 0.6rem;
-    letter-spacing: 0.02em;
+    font-size: 0.66rem;
+    letter-spacing: 0.03em;
   }
 }

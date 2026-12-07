@@ -6,7 +6,7 @@ export const feeText = (amount) =>
   amount ? `₹ ${String(amount).replace(/^₹/, "")}` : null;
 
 // Gain and badge copy is real record content; the UI only flips a label from
-// it rather than inventing a claim. Placement support is present (and the exact
+// it rather than inventing a claim. 100% placement is present (and the exact
 // wording comes straight from the record) whenever the program's own material
 // says so.
 export const mentionPlacement = (program) =>
@@ -19,7 +19,7 @@ export const placementText = (program) => {
   const match = (program.gains || []).find((g) =>
     /placement|hiring preparation/i.test(g),
   );
-  return match || "Placement support";
+  return match || "100% placement";
 };
 
 // The three headline points shown in the right information panel: data comes

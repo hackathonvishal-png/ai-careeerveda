@@ -57,7 +57,7 @@ export const policies = {
           "To provide, maintain, and improve our educational services and programs",
           "To process your enrollment and manage your account",
           "To communicate with you about courses, updates, and promotional offers",
-          "To provide placement assistance and connect you with hiring partners",
+          "To provide 100% placement and connect you with hiring partners",
           "To personalize your learning experience and recommend relevant programs",
           "To process payments and prevent fraudulent transactions",
           "To analyze usage patterns and improve our website functionality",
@@ -328,7 +328,7 @@ export const policies = {
           "Third-party software licenses and access codes",
           "Physical course materials, books, and kits already delivered",
           "One-on-one mentorship sessions already conducted",
-          "Career services and placement assistance fees",
+          "Career services and 100% placement fees",
         ],
       },
       {
@@ -454,10 +454,10 @@ export const policies = {
         ],
       },
       {
-        id: "placement-assistance",
-        heading: "7. Placement assistance",
+        id: "placement",
+        heading: "7. 100% placement",
         body: [
-          "CareerVeda provides placement assistance to eligible students who successfully complete their programs. However, placement is not guaranteed and depends on various factors including market conditions, student performance, and individual qualifications.",
+          "CareerVeda provides 100% placement to eligible students who successfully complete their programs, including career counselling, resume and LinkedIn support, mock interviews, referrals, and access to hiring partners.",
         ],
       },
       {
@@ -527,7 +527,7 @@ export const policies = {
           "Instructor performance, availability, or conduct concerns",
           "Technical difficulties with learning platforms or materials",
           "Billing, payment, or refund disputes",
-          "Placement assistance and career services concerns",
+          "100% placement and career services concerns",
           "Certification and credential-related issues",
           "Harassment, discrimination, or inappropriate behaviour",
           "Administrative delays or communication gaps",

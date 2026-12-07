@@ -5,7 +5,7 @@
 
 import {describe, it, expect} from "vitest";
 
-import {articleSchema, breadcrumbSchema, organisationSchema} from "./structuredData";
+import {articleSchema, breadcrumbSchema, courseCollectionSchema, organisationSchema} from "./structuredData";
 
 const post = {
   id: "product-management-genai",
@@ -86,5 +86,27 @@ describe("breadcrumbSchema", () => {
     expect(new Set(urls).size).toBe(3);
     expect(urls[2]).toMatch(/\/programs\/product-management$/);
     expect(trail.itemListElement.map((crumb) => crumb.position)).toEqual([1, 2, 3]);
+  });
+});
+
+describe("courseCollectionSchema", () => {
+  const courses = [
+    {id: "gen-ai-agentic-ai", title: "PG Program in Gen AI and Agentic AI"},
+    {id: "product-management", title: "PG Program in Product Management"},
+  ];
+
+  it("lists the certificate courses as Course entries on the home page", () => {
+    const schema = courseCollectionSchema(courses);
+
+    expect(schema["@type"]).toBe("ItemList");
+    expect(schema["@id"]).toBe("https://careerveda.in#online-courses");
+    expect(schema.numberOfItems).toBe(2);
+    expect(schema.itemListElement.map((item) => item.position)).toEqual([1, 2]);
+    expect(schema.itemListElement[0].item).toMatchObject({
+      "@type": "Course",
+      name: courses[0].title,
+      url: "https://careerveda.in/programs/gen-ai-agentic-ai",
+      provider: {"@id": "https://careerveda.in/#organization"},
+    });
   });
 });

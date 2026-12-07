@@ -134,6 +134,12 @@ body .site-footer {
   padding-inline: calc((100% - min(1320px, calc(100% - 64px))) / 2) !important;
 }
 
+@media (min-width: 1800px) {
+  body .site-footer {
+    padding-inline: calc((100% - min(1600px, calc(100% - 96px))) / 2) !important;
+  }
+}
+
 @media (max-width: 1023px) {
   body .site-footer {
     padding-inline: 16px !important;

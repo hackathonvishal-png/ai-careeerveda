@@ -116,6 +116,7 @@ export const templateFromContent = (content, {keepTimelineFacts = false, keepWee
     delete copy.hero.metaRight;
     delete copy.hero.image;
     delete copy.hero.video;
+    delete copy.hero.mobileVideo;
   }
   if (Array.isArray(copy.timeline?.items)) {
     copy.timeline.items = keepTimelineFacts

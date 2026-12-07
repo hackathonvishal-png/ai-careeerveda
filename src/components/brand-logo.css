@@ -12,15 +12,19 @@ body .brand .brand-mark {
      "Learn. Analyze. Lead." line under the wordmark, and at 36px that second
      line degrades into a smudge. */
   width: auto;
-  height: 52px;
-  max-width: 210px;
+  height: 80px;
+  max-width: 300px;
   /* contain, not cover: a logo must never be cropped to fill a box. */
   object-fit: contain;
 }
 
+body .brand .brand-mark--stacked {
+  height: 76px;
+}
+
 @media (max-width: 640px) {
   body .brand .brand-mark {
-    height: 42px;
-    max-width: 165px;
+    height: 64px;
+    max-width: 240px;
   }
 }

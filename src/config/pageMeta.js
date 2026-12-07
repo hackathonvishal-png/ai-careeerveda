@@ -11,7 +11,7 @@ const PARTNERS = stat("Recruitment Partners");
 
 // Falls back to index.html's description for anything not listed here.
 export const DEFAULT_DESCRIPTION =
-  "CareerVeda offers mentor-led online PG programs in data science, data analytics, generative AI, product management and investment banking, with live classes, industry projects and placement assistance.";
+  "CareerVeda offers mentor-led online PG programs in data science, data analytics, generative AI, product management and investment banking, with live classes, industry projects and 100% placement.";
 
 /* ── Writing the entries below ───────────────────────────────────────────────
  *
@@ -22,13 +22,13 @@ export const DEFAULT_DESCRIPTION =
  * sentence Google shows is the one that was written.
  *
  * Each entry leads with what a person searches for — "online PG program",
- * "data science course", "placement assistance" — rather than with what the
+ * "data science course", "100% placement" — rather than with what the
  * page is called internally. "Our Programs" is a navigation label; nobody has
  * ever typed it into a search box, and a title tag is the single strongest
  * on-page relevance signal there is, so spending it on a nav label wastes it.
  *
  * Every claim here is one the site already makes on the page itself: mentor-led,
- * live online, hands-on projects, placement assistance. Nothing about salaries,
+ * live online, hands-on projects, 100% placement. Nothing about salaries,
  * hiring rates, ratings or rankings appears in any of these, because a meta
  * description that promises what the page cannot show is the fastest way to a
  * bounce — and, if it were put into structured data, a manual action.
@@ -38,8 +38,8 @@ export const pageMeta = {
     title: "India's No 1 PG Program",
     description:
       LEARNERS && PARTNERS
-        ? `Join ${LEARNERS} learners in mentor-led online PG programs in data science, generative AI, analytics and product management, with ${PARTNERS} recruitment partners.`
-        : "Mentor-led online PG programs in data science, generative AI, analytics, product management and investment banking — live classes, projects, placement support.",
+        ? `Mentor-led online courses with certificates for ${LEARNERS} learners in data science, generative AI, analytics and product management, plus ${PARTNERS} hiring partners.`
+        : "Mentor-led online courses with certificates in data science, generative AI, analytics and product management, with live projects and 100% placement support.",
   },
   "/programs": {
     title: "PG Programs & Certification Courses Online",
@@ -61,15 +61,30 @@ export const pageMeta = {
     description:
       "Career guides, skill trends, interview preparation and learning roadmaps for data science, generative AI, analytics, product management and investment banking.",
   },
+  "/case-studies": {
+    title: "Product & AI Case Studies for PM Interviews",
+    description:
+      "Practice product manager interview questions with case studies on product strategy, metrics, Generative AI, RAG and agentic AI in a focused library.",
+  },
+  "/case-studies/product-management": {
+    title: "Product Management Case Studies & Interview Questions",
+    description:
+      "Practice product management interview questions with cases on root cause analysis, product metrics, product design, product improvement, and strategy.",
+  },
+  "/case-studies/generative-ai-agentic-ai": {
+    title: "Generative AI & Agentic AI Product Interview Case Studies",
+    description:
+      "Practice product interview questions on Generative AI and Agentic AI, including RAG, AI assistants, research agents, coding agents and workflow automation.",
+  },
   "/about": {
     title: "About Us — AI-Powered EdTech Platform",
     description:
-      "CareerVeda is an Indian ed-tech platform whose mentor-led career programs connect learners to industry practitioners, live projects and placement assistance.",
+      "CareerVeda is an Indian ed-tech platform whose mentor-led career programs connect learners to industry practitioners, live projects and 100% placement.",
   },
   "/contact": {
     title: "Contact Us — Admissions & Course Enquiry",
     description:
-      "Talk to the CareerVeda admissions team about course fees, eligibility, batch dates, EMI options and placement assistance for any online PG program.",
+      "Talk to the CareerVeda admissions team about course fees, eligibility, batch dates, EMI options and 100% placement for any online PG program.",
   },
   "/alumni": {
     title: "Alumni Stories & Career Transitions",
@@ -195,8 +210,8 @@ function clampDescription(value, limit = 160) {
 export function programMeta(program) {
   if (!program) return null;
 
-  // Two skills, not three. The tail is the part that has to survive: "placement
-  // assistance" is the phrase a course searcher scans a result for, and at three
+  // Two skills, not three. The tail is the part that has to survive: "100%
+  // placement" is the phrase a course searcher scans a result for, and at three
   // skills every one of the nine descriptions ran past 160 and lost it to the
   // ellipsis — the terms were in the tag and absent from the only place a
   // reader sees it.
@@ -206,7 +221,7 @@ export function programMeta(program) {
   const description = [
     program.subtitle && `${program.subtitle}.`,
     skills ? `${format} covering ${skills}` : format,
-    "— mentor-led classes, projects and placement assistance.",
+    "— mentor-led classes, projects and 100% placement.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -223,6 +238,16 @@ export function blogMeta(post) {
     title: post.seo?.title || post.title,
     description: clampDescription(
       post.seo?.description || post.excerpt || post.lead || DEFAULT_DESCRIPTION,
+    ),
+  };
+}
+
+export function caseStudyMeta(caseStudy) {
+  if (!caseStudy) return null;
+  return {
+    title: caseStudy.seo?.title || caseStudy.title,
+    description: clampDescription(
+      caseStudy.seo?.description || caseStudy.excerpt || caseStudy.lead || DEFAULT_DESCRIPTION,
     ),
   };
 }

@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   ["/jobs", "Jobs"],
   ["/faculty", "Faculty"],
   ["/blog", "Blog"],
+  ["/case-studies", "Case Studies"],
   ["/about", "About"],
 ];
 

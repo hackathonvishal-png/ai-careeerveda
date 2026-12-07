@@ -767,8 +767,10 @@ body .consultation-section .consultation-copy--panel .section-label::before {
 
 /* Directly after the pinned press lane, the section's generic 112px top
    padding (plus a stray 40px margin on phones) stacked on the lane's own
-   spacing into a large blank band. */
-body .home-defer-press + .consultation-section {
+   spacing into a large blank band. The certificate band now sits between the
+   two, so the same tightened spacing applies below it as well. */
+body .home-defer-press + .consultation-section,
+body .online-courses-section + .consultation-section {
   margin-top: 0 !important;
   padding-top: clamp(40px, 5vw, 72px) !important;
 }

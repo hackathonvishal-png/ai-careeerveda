@@ -220,7 +220,7 @@ export const buildCinematicContent = (programId, copy, liveProgram = getProgram(
           ...liveBadges,
           ...copy.badges,
           "CAPSTONE PROJECT",
-          "PLACEMENT SUPPORT",
+          "100% PLACEMENT",
         ],
         liveBadges,
       ),
@@ -234,6 +234,7 @@ export const buildCinematicContent = (programId, copy, liveProgram = getProgram(
       metaRight: `Next batch · ${program.nextBatch}`,
       image: program.image,
       video: program.heroVideo || "",
+      mobileVideo: program.heroMobileVideo || "",
     },
 
     timeline: {
@@ -349,7 +350,7 @@ export const buildCinematicContent = (programId, copy, liveProgram = getProgram(
           {title: "Case Studies & Assignments", note: "Industry case studies in every stage", icon: LEARNING_ICONS[4]},
           {title: "Interview Mastery", note: "Mock interviews and hiring-bar preparation", icon: LEARNING_ICONS[5]},
           {title: "Portfolio, Resume & LinkedIn", note: "Dedicated profile building for hiring", icon: LEARNING_ICONS[6]},
-          {title: "Placement Support", note: "Hiring preparation and interview support from the placement team", icon: LEARNING_ICONS[7]},
+          {title: "100% Placement", note: "Hiring preparation and interview support from the placement team", icon: LEARNING_ICONS[7]},
         ],
       ),
     },
@@ -391,6 +392,7 @@ export const buildCinematicContent = (programId, copy, liveProgram = getProgram(
   content.hero.metaRight = `Next batch · ${program.nextBatch}`;
   content.hero.image = program.image;
   content.hero.video = program.heroVideo || "";
+  content.hero.mobileVideo = program.heroMobileVideo || "";
   content.hero.metaLeft = metaLeft;
   content.hero.badges = reapplyHeroBadges(content.hero.badges, liveBadges);
 

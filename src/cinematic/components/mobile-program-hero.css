@@ -1,0 +1,300 @@
+/* Mobile program hero: consistent intro, video backdrop, facts and CTA. */
+@media (max-width: 767px) {
+.ga-page .ga-hero.ga-hero--mobile-program {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+  background: #f7faff;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-hero-eyebrow {
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 0 1.15rem;
+  color: #31527e;
+  font-family: "Inter", "Manrope", sans-serif;
+  font-size: clamp(0.68rem, 1vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-eyebrow-line {
+  flex: 0 0 clamp(1.5rem, 4vw, 3.4rem);
+  width: clamp(1.5rem, 4vw, 3.4rem);
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  box-shadow: none;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 38rem;
+  margin: 0 auto;
+  color: #102a5c;
+  font-family: "Manrope", "Inter", sans-serif;
+  line-height: 1.02;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-prefix {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #526682;
+  font-family: "Inter", "Manrope", sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-title .ga-hero-line {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  color: #102a5c;
+  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+  text-shadow: none;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-title .ga-hero-line:last-of-type {
+  color: #2563eb;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-hero-sub {
+  width: 100%;
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: #000000;
+  font-family: "Inter", "Manrope", sans-serif;
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-batch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0.9rem auto 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(37, 99, 235, 0.26);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 6px 18px -14px rgba(16, 42, 92, 0.55);
+  color: #1d4ed8;
+  font-family: "Inter", "Manrope", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  backdrop-filter: blur(8px);
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-video {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  aspect-ratio: auto;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #dce9fb;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-video::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(248, 250, 255, 0.72), rgba(239, 246, 255, 0.66));
+  content: "";
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-video-media,
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-video-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-highlights {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-highlights h2 {
+  margin: 0 0 1rem;
+  color: #102a5c;
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 6rem;
+  padding: 0.8rem 0.65rem;
+  border: 1px solid #d7e5fa;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.83), rgba(241, 247, 255, 0.78));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px -22px rgba(16, 42, 92, 0.42);
+  text-align: center;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-highlight strong {
+  max-width: 100%;
+  color: #1d4ed8;
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-highlight span {
+  margin-top: 0.3rem;
+  color: #64748b;
+  font-family: "Inter", "Manrope", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-hero-ctas {
+  justify-content: center;
+  width: min(100%, 22rem);
+  margin: 1.25rem auto 0;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-hero-ctas .ga-btn-solid {
+  justify-content: center;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: linear-gradient(115deg, #2563eb, #4f46e5);
+  box-shadow: 0 14px 30px -14px rgba(37, 99, 235, 0.55);
+  color: #ffffff;
+  font-family: "Inter", "Manrope", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-hero-ctas .ga-btn-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -14px rgba(37, 99, 235, 0.62);
+  filter: saturate(1.08);
+}
+
+.ga-page .ga-hero.ga-hero--mobile-program .ga-hero-ctas .ga-btn-solid:active {
+  transform: translateY(0);
+}
+
+  .ga-page .ga-hero.ga-hero--mobile-program {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .ga-page .ga-hero.ga-hero--mobile-program .ga-hero-eyebrow {
+    gap: 0.55rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-title .ga-hero-line {
+    font-size: clamp(1.8rem, 8.8vw, 3rem);
+  }
+
+  .ga-page .ga-hero.ga-hero--mobile-program .ga-hero-sub {
+    margin-top: 0.85rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-video {
+    inset: 0;
+  }
+
+  .ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-highlight-grid {
+    gap: 0.65rem;
+  }
+
+  .ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-highlight {
+    min-height: 5.5rem;
+    padding: 0.7rem 0.5rem;
+  }
+
+  .ga-page .ga-hero.ga-hero--mobile-program .ga-hero-ctas {
+    width: 100%;
+    max-width: none;
+    margin-top: 1rem;
+  }
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-page .ga-hero.ga-hero--mobile-program .ga-hero-ctas .ga-btn-solid {
+    transition: none;
+  }
+}
+}

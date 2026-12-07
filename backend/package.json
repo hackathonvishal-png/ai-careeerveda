@@ -7,7 +7,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "node --watch src/server.js",
+    "dev": "node scripts/dev.js",
     "start": "node src/server.js",
     "build": "node --check src/server.js && echo \"backend build ok\"",
     "_comment:test": "Both runners. CI calls `npm test` (via test:all) and nothing else, so a script that ran only vitest left tests/unit — sanitize, validate, permissions, password strength — passing on a developer's machine and never executing on a pull request. Jest first because it is three seconds against vitest's ninety, so a broken helper fails fast.",

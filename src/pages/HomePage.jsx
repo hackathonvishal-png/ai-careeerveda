@@ -5,9 +5,10 @@ import DeferUntilVisible from "../components/DeferUntilVisible";
 import { Reveal, StaggerGroup, StaggerItem } from "../components/motionPrimitives";
 import { useCinematicInteractions } from "../hooks/useCinematicInteractions";
 import { stats, faqs as staticFaqs } from "../data/siteData";
+import { onlineCourses } from "../data/onlineCourses";
 import { useContentList } from "../hooks/useContent";
 import { adaptFaq, adaptAlumniReview } from "../lib/contentAdapters";
-import { faqSchema, useJsonLd } from "../lib/structuredData";
+import { courseCollectionSchema, faqSchema, useJsonLd } from "../lib/structuredData";
 import BrandWord from "../components/BrandWord";
 import "../components/SplineLanding.css";
 import "../components/careerveda-hero-refinement.css";
@@ -15,6 +16,7 @@ import "../components/cinematic-interactions.css";
 import "../components/shape-grid.css";
 import "./HomePage.css";
 import "../components/website-new-theme.css";
+import OnlineCourses from "../components/OnlineCourses";
 
 /* Only the hero is above the fold. Everything below it is split out and fetched
    as the reader approaches it, so the first paint is the hero and the navigation
@@ -90,13 +92,17 @@ const HomePage = () => {
   // and was never called from anywhere, so the answers were on the page and
   // invisible as structured data. This is the block that lets a question-shaped
   // query ("how long is the data analytics course", "does CareerVeda offer
-  // placement assistance") resolve to an answer attributed to this site rather
+  // 100% placement") resolve to an answer attributed to this site rather
   // than to whoever else answered it — in a Google result and, increasingly, in
   // an AI answer that cites its sources.
   //
   // Built from `faqs`, not staticFaqs, so an answer edited in the admin panel
   // updates the markup with the page instead of the two drifting apart.
   useJsonLd("ld-faq", faqs.length ? faqSchema(faqs) : null);
+  // The certificate section's course list, as an ItemList of Course entries.
+  // Built from the same array the section renders, so the markup a crawler
+  // reads cannot describe a course the page does not show.
+  useJsonLd("ld-online-courses", courseCollectionSchema(onlineCourses));
   // The outcome strip is the alumni collection, filtered to the stories an admin
   // ticked "Featured". The full set still lives on /alumni; this is a chosen
   // few, not a listing, because a home page that prints all seventeen is a
@@ -180,9 +186,16 @@ const HomePage = () => {
         <TrustedCompanies />
       </DeferUntilVisible>
 
- <DeferUntilVisible className="home-defer-press">
+      <DeferUntilVisible className="home-defer-press">
         <PressSection />
       </DeferUntilVisible>
+
+      {/* Eager, not deferred: Googlebot renders the page but does not scroll it
+          the way a reader does, so a section gated on intersection can be
+          missing from the document Google indexes. The component is light — no
+          animation library, one small stylesheet — and the build's snapshot
+          step writes the same markup for crawlers that do not run JS. */}
+      <OnlineCourses />
 
       <section id="consultation" className="consultation-section">
         {/* Copy and form now share a single unified panel/background instead of
@@ -196,7 +209,7 @@ const HomePage = () => {
             </h2>
             <p>
               Master cutting-edge technologies with industry experts, get certified
-              programs, and receive placement support from a professional career platform
+              programs, and receive 100% placement from a professional career platform
             </p>
           </Reveal>
           <div className="home-defer-form">
@@ -209,7 +222,7 @@ const HomePage = () => {
         <Reveal className="section-heading compact">
           <p className="section-label">Everything You Need to Know</p>
           <h2>Got questions? We've got answers</h2>
-          <p>Find everything you need to know about programs, projects, placement support, and learning experience</p>
+          <p>Find everything you need to know about programs, projects, 100% placement, and learning experience</p>
         </Reveal>
         <div className={`faq-accordion${showAllFaqs ? " is-expanded" : ""}`}>
           <StaggerGroup id="home-faq-list" className="faq-list" stagger={0.06}>

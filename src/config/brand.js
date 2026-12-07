@@ -16,13 +16,13 @@
 // Exported at 2x with a transparent background and a ~3.55:1 aspect ratio        the
 // CSS sizes it by height and lets the width follow, so this ratio is the only
 // thing the stylesheets need to agree with.
-export const BRAND_LOGO_URL = "/brand/careerveda-logo.png";
+export const BRAND_LOGO_URL = "https://ik.imagekit.io/ojoijfoinsdnfoodsnf/veda.png";
 
 // The icon to the left of the wordmark, now that the lockup is live text rather
 // than the generated PNG above. Left empty until the asset exists: an <img> with
 // a missing src paints a broken-image glyph in the navbar on every page, so the
 // components render it only when this is set.
-export const BRAND_ICON_URL = "https://ik.imagekit.io/q7ucn1rfni/careerveda/brand/logo.png?tr=w-90,f-auto,q-80";
+export const BRAND_ICON_URL = "/brand/careerveda-icon.svg";
 
 // Favicon stays on the existing cvfavicon mark; change this too if you want the
 // browser-tab icon to match the new logo.

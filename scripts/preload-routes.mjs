@@ -64,6 +64,9 @@ const ROUTE_PAGES = {
   "/achievers": "JobsPage", // redirects to /jobs — warm what it lands on
   "/faculty": "FacultyPage",
   "/blog": "BlogPage",
+  "/case-studies": "CaseStudiesPage",
+  "/case-studies/product-management": "CaseStudiesPage",
+  "/case-studies/generative-ai-agentic-ai": "CaseStudiesPage",
   "/about": "AboutPage",
   "/contact": "ContactPage",
   "/alumni": "AlumniPage",
@@ -87,6 +90,7 @@ const pageForRoute = (loc) => {
   if (ROUTE_PAGES[loc]) return ROUTE_PAGES[loc];
   if (/^\/programs\/[^/]+\/?$/.test(loc)) return "ProgramDetailPage";
   if (/^\/blog\/[^/]+\/?$/.test(loc)) return "BlogDetailPage";
+  if (/^\/case-studies\/[^/]+\/?$/.test(loc)) return "CaseStudyDetailPage";
   if (/^\/[^/]+\/?$/.test(loc)) return "PolicyPage";
   return null;
 };

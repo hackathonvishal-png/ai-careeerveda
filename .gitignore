@@ -40,6 +40,8 @@ Thumbs.db
 
 # Generated data / Large files
 Live_data/
+# Local dev database kept by backend/scripts/dev.js
+backend/.data/
 public/frames/
 public/frames-manifest.json
 

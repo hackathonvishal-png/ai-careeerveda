@@ -59,7 +59,7 @@ export const programCatalog = [
     skills: ["Python", "LLMs", "RAG", "Prompt Engineering", "Fine-Tuning", "Agentic AI", "MCP", "Multi-Agent"],
 
     fullTitle: "PG Program in Gen AI and Agentic AI",
-    badges: ["Industry-Aligned", "Agent-First Curriculum", "Placement Support"],
+    badges: ["Industry-Aligned", "Agent-First Curriculum", "100% Placement"],
     lead:
       "Master the two forces reshaping software — Generative AI and agentic AI. From LLM foundations and RAG to autonomous agents, MCP tooling and multi-agent systems, this 24-week, 100% live program turns you into a builder who ships AI systems, not just prompts.",
     learners: "10,000+",
@@ -67,7 +67,7 @@ export const programCatalog = [
     roadTo: "to Gen AI & Agentic AI Engineer",
     fee: {label: "Program Investment", amount: "₹1,45,000", note: "Including GST"},
     emi: "3, 6, 9 & 12 months (No Cost EMIs)",
-    nextBatch: "September 19, 2026",
+    nextBatch: "December 5, 2026",
     seats: "Few seats left",
     projects: "30+",
     eligibility: "Freshers, Graduates, Experienced",
@@ -90,7 +90,7 @@ export const programCatalog = [
       "Daily Live Doubt-Solving Sessions",
       "Dedicated Portfolio, Resume & LinkedIn Building",
       "Mock Interviews & Technical Defense Preparation",
-      "Placement Support",
+      "100% Placement",
       "Advanced LMS with 2-Year Access to Recordings",
       "Global Alumni Community",
     ],
@@ -359,7 +359,7 @@ export const programCatalog = [
     skills: ["Python", "LLMs", "RAG", "Agents", "MCP", "Multi-Agent", "Fine-Tuning", "LLMOps"],
 
     fullTitle: "PG Program in AI Systems & Agentic AI Engineering",
-    badges: ["Industry-Aligned", "GPU-Enabled", "Placement Support"],
+    badges: ["Industry-Aligned", "GPU-Enabled", "100% Placement"],
     lead:
       "Build AI. Break AI. Measure AI. Secure AI. Deploy AI. Twenty-four weeks of pure engineering from Python to production agents — the full stack of model, memory, tools, multi-agent orchestration, MCP/A2A, GPU inference, evaluation, security and LLMOps — with a working build at every step and two flagship AI systems at the end.",
     learners: "10,000+",
@@ -391,7 +391,7 @@ export const programCatalog = [
       "Daily Live Doubt-Solving Sessions",
       "Dedicated Portfolio, Resume & LinkedIn Building",
       "Mock Interviews & Technical Defense Preparation",
-      "Placement Support",
+      "100% Placement",
       "Advanced LMS with 2-Year Access to Recordings",
       "Global Alumni Community",
     ],
@@ -810,7 +810,7 @@ export const programCatalog = [
     skills: ["Product Strategy", "User Research", "Agile", "Analytics", "Gen AI"],
 
     fullTitle: "PG Program in Product Management",
-    badges: ["Industry-Aligned", "AI-Powered PM", "Placement Support"],
+    badges: ["Industry-Aligned", "AI-Powered PM", "100% Placement"],
     lead:
       "Manage products from ideation to launch and scale. Master product strategy, customer discovery, market research, UX fundamentals, agile methodologies, roadmapping and stakeholder management  and learn to drive decisions with product metrics, pricing strategy and go-to-market planning, through real-world case studies and a capstone project.",
     learners: "10,000+",
@@ -844,7 +844,7 @@ export const programCatalog = [
       "Industry Mentorship by Senior PMs",
     ],
     gainsIntro:
-      "Six months of 100% live, instructor-led learning from expert trainers at top technology companies, with daily doubt-solving, real industry projects and dedicated placement support. No coding background needed — product management is taught from the fundamentals.",
+      "Six months of 100% live, instructor-led learning from expert trainers at top technology companies, with daily doubt-solving, real industry projects and dedicated 100% placement. No coding background needed — product management is taught from the fundamentals.",
     gains: [
       "100% Live Instructor-Led Classes",
       "Expert Trainers from Top Technology Companies",
@@ -853,7 +853,7 @@ export const programCatalog = [
       "25+ Assignments & Industry Case Studies",
       "Three Globally Recognised Certifications",
       "Dedicated Profile Building  Portfolio, Resume & LinkedIn",
-      "Placement Support",
+      "100% Placement",
       "LMS Access for 2 Years",
       "Full Access to Recordings & Notes",
       "Flexible Weekend Learning",
@@ -1097,7 +1097,7 @@ export const programCatalog = [
     skills: ["Excel", "SQL", "Python", "Power BI", "Gen AI"],
 
     fullTitle: "PG Program in Business Analytics with Generative AI",
-    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement Assurance"],
+    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement"],
     lead:
       "Master business analytics end to end  Excel, SQL, Power BI, Tableau, Python and applied AI  and learn to turn business questions into dashboards and decisions that stakeholders act on.",
     learners: "10,000+",
@@ -1118,7 +1118,7 @@ export const programCatalog = [
       "200+ Hrs Analytics-Focused Content",
       "300+ Hrs Live Case Sessions",
       "Practising Analysts as Mentors",
-      "Business Analytics Job Placement Support",
+      "Business Analytics 100% Placement",
       "Round-the-Clock Assistance",
       "Business Analytics Curriculum Track",
       "Skill Evaluation Tests",
@@ -1404,7 +1404,7 @@ export const programCatalog = [
           "Take-home assignment and dashboard tests",
           "Behavioral interview training",
           "LinkedIn networking for analytics professionals",
-          "1 year Placement Support for Top Fellows",
+          "100% Placement for Top Fellows",
         ],
       },
     ],
@@ -1461,7 +1461,7 @@ export const programCatalog = [
     skills: ["Excel", "SQL", "Python", "Power BI", "Tableau"],
 
     fullTitle: "PG Program in Data Analytics with Generative AI",
-    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement Assurance"],
+    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement"],
     lead:
       "Learn data analysis, visualisation and reporting with the AI-assisted workflows modern analyst roles now expect, and finish with capstone projects built on real company data.",
     learners: "10,000+",
@@ -1482,7 +1482,7 @@ export const programCatalog = [
       "200+ Hrs Analytics-Focused Content",
       "300+ Hrs Live Practical Sessions",
       "Working Data Analysts as Mentors",
-      "Data Analytics Job Placement Support",
+      "Data Analytics 100% Placement",
       "Round-the-Clock Assistance",
       "Data Analytics Curriculum Track",
       "Skill Evaluation Tests",
@@ -1768,7 +1768,7 @@ export const programCatalog = [
           "Take-home case and dashboard tests",
           "Behavioral interview training",
           "LinkedIn networking for data professionals",
-          "1 year Placement Support for Top Fellows",
+          "100% Placement for Top Fellows",
         ],
       },
     ],
@@ -1804,7 +1804,7 @@ export const programCatalog = [
     overview: [
       "Financial modeling, valuation, M&A, IPO and equity research",
       "Build deal-ready reports, pitch books and finance dashboards",
-      "Placement support for analyst and finance associate roles",
+      "100% Placement for analyst and finance associate roles",
     ],
     curriculum: [
       "Excel financial modeling and business valuation",
@@ -1820,7 +1820,7 @@ export const programCatalog = [
 
     // ---- detail page ----
     fullTitle: "PG Program in Investment Banking",
-    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement Assurance"],
+    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement"],
     lead:
       "Master the world of Investment Banking with comprehensive training in financial modeling, M&A analysis, equity research, and deal execution. Learn from industry experts and build the skills needed to excel in top investment banks and financial institutions.",
     learners: "10,000+",
@@ -1841,7 +1841,7 @@ export const programCatalog = [
       "200+ Hrs IB-Focused Content",
       "300+ Hrs Live Deal Sessions",
       "Investment Bankers as Mentors",
-      "Investment Banking Job Placement Support",
+      "Investment Banking 100% Placement",
       "Round-the-Clock Assistance",
       "Investment Banking Curriculum Track",
       "Skill Evaluation Tests",
@@ -2127,7 +2127,7 @@ export const programCatalog = [
           "Case study and modeling tests",
           "Behavioral interview training",
           "LinkedIn networking for IB professionals",
-          "1 year Placement Support for Top Fellows",
+          "100% Placement for Top Fellows",
         ],
       },
     ],
@@ -2179,7 +2179,7 @@ export const programCatalog = [
     skills: ["Python", "ML", "NLP", "LLMs", "Agentic AI"],
 
     fullTitle: "PG Program in Data Science with Generative AI",
-    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement Assurance"],
+    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement"],
     lead:
       "Build machine learning, deep learning, NLP and generative AI skills on deployment-focused projects, and go beyond models into the agentic AI workflows teams are actually shipping.",
     learners: "10,000+",
@@ -2200,7 +2200,7 @@ export const programCatalog = [
       "300+ Hrs AI/ML-Focused Content",
       "400+ Hrs Live Project Sessions",
       "Practising AI Engineers as Mentors",
-      "Data Science & AI Job Placement Support",
+      "Data Science & AI 100% Placement",
       "Round-the-Clock Assistance",
       "Data Science & AI Curriculum Track",
       "Skill Evaluation Tests",
@@ -2465,7 +2465,7 @@ export const programCatalog = [
           "Take-home modeling and case tests",
           "Behavioral interview training",
           "LinkedIn and GitHub portfolio for AI roles",
-          "1 year Placement Support for Top Fellows",
+          "100% Placement for Top Fellows",
         ],
       },
     ],
@@ -2517,7 +2517,7 @@ export const programCatalog = [
     skills: ["Python", "LLMs", "Prompt Engineering", "RAG", "Vector Databases", "Fine-Tuning", "Agentic AI", "LLMOps"],
 
     fullTitle: "PG Program in GEN AI",
-    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement Assurance"],
+    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement"],
     lead:
       "Master Generative AI and transform your career with cutting-edge skills. Learn to build intelligent applications using the latest AI models, LLMs, and automation technologies, through hands-on projects and a capstone application.",
     learners: "10,000+",
@@ -2530,7 +2530,7 @@ export const programCatalog = [
     projects: "30+",
     eligibility: "Freshers, Graduates, Experienced",
     gainsIntro:
-      "Six months of mentor-led learning from AI practitioners: live classes, GPU-accelerated labs, 21 projects and 3 hackathons, agentic and MCP frameworks, and end-to-end placement support — so you finish with a portfolio employers can see and a capstone you can demo.",
+      "Six months of mentor-led learning from AI practitioners: live classes, GPU-accelerated labs, 21 projects and 3 hackathons, agentic and MCP frameworks, and end-to-end 100% placement — so you finish with a portfolio employers can see and a capstone you can demo.",
     gains: [
       "Live Mentor-Guided Classes",
       "GPU-Accelerated Hands-On Labs",
@@ -2767,7 +2767,7 @@ export const programCatalog = [
           "Take-home build and case tests",
           "Behavioral interview training",
           "GitHub and LinkedIn portfolio for AI roles",
-          "1 year Placement Support for Top Fellows",
+          "100% Placement for Top Fellows",
         ],
         deliverable: "A job-ready AI portfolio and interview roadmap",
       },
@@ -2820,7 +2820,7 @@ export const programCatalog = [
     skills: ["SQL", "Python", "ETL", "Pipelines", "Gen AI"],
 
     fullTitle: "PG Program in Data Engineering with Agentic & Gen AI",
-    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement Assurance"],
+    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement"],
     lead:
       "Learn pipelines, ETL, warehousing and orchestration for modern data teams, plus the generative and agentic AI automation now layered on top of them.",
     learners: "10,000+",
@@ -2842,7 +2842,7 @@ export const programCatalog = [
       "250+ Hrs Data Engineering Content",
       "300+ Hrs Live Pipeline Sessions",
       "Working Data Engineers as Mentors",
-      "Data Engineering Job Placement Support",
+      "Data Engineering 100% Placement",
       "Round-the-Clock Assistance",
       "Data Engineering Curriculum Track",
       "Skill Evaluation Tests",
@@ -3127,7 +3127,7 @@ export const programCatalog = [
           "Data modeling and pipeline design interviews",
           "Behavioral interview training",
           "GitHub and LinkedIn portfolio for data engineers",
-          "1 year Placement Support for Top Fellows",
+          "100% Placement for Top Fellows",
         ],
       },
     ],
@@ -3179,7 +3179,7 @@ export const programCatalog = [
     skills: ["Node.js", "Express", "MongoDB", "SQL", "Auth"],
 
     fullTitle: "PG Program in Backend Development Engineering",
-    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement Assurance"],
+    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement"],
     lead:
       "Master server-side engineering  REST APIs, databases, authentication, deployment and scalable architecture  on production-style projects that stand up in a developer portfolio.",
     learners: "10,000+",
@@ -3200,7 +3200,7 @@ export const programCatalog = [
       "200+ Hrs Engineering-Focused Content",
       "300+ Hrs Live Coding Sessions",
       "Working Backend Engineers as Mentors",
-      "Backend Engineering Job Placement Support",
+      "Backend Engineering 100% Placement",
       "Round-the-Clock Assistance",
       "Backend Engineering Curriculum Track",
       "Skill Evaluation Tests",
@@ -3465,7 +3465,7 @@ export const programCatalog = [
           "System design interview training",
           "Behavioral interview training",
           "GitHub and LinkedIn portfolio for engineers",
-          "1 year Placement Support for Top Fellows",
+          "100% Placement for Top Fellows",
         ],
       },
     ],
@@ -3517,7 +3517,7 @@ export const programCatalog = [
     skills: ["Linux", "Networking", "Web Safety", "Monitoring", "Reports"],
 
     fullTitle: "PG Program in CyberSecurity",
-    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement Assurance"],
+    badges: ["Industry-Aligned", "Enrolling Now", "100% Placement"],
     lead:
       "Learn defensive security from the ground up  networks, Linux, web fundamentals, monitoring and incident response  through hands-on labs built around awareness, reporting and response.",
     learners: "10,000+",
@@ -3538,7 +3538,7 @@ export const programCatalog = [
       "200+ Hrs Security-Focused Content",
       "300+ Hrs Live Lab Sessions",
       "Practising Security Analysts as Mentors",
-      "CyberSecurity Job Placement Support",
+      "CyberSecurity 100% Placement",
       "Round-the-Clock Assistance",
       "CyberSecurity Curriculum Track",
       "Skill Evaluation Tests",
@@ -3808,7 +3808,7 @@ export const programCatalog = [
           "Scenario and incident-handling tests",
           "Behavioral interview training",
           "LinkedIn networking for security professionals",
-          "1 year Placement Support for Top Fellows",
+          "100% Placement for Top Fellows",
         ],
       },
     ],

@@ -23,7 +23,7 @@ const steps = [
 const perks = [
   ["🎓", "Industry-aligned curriculum", "Built with current tools and workflows employers actually use."],
   ["🧑‍🏫", "1:1 mentorship", "Personal guidance from 200+ working professionals."],
-  ["💼", "Placement support", "Resume, interviews, referrals, and direct hiring partner access."],
+  ["💼", "100% placement", "Resume, interviews, referrals, and direct hiring partner access."],
   ["📜", "Recognized certification", "Credentials that add credibility to your resume."],
 ];
 

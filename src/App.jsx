@@ -30,6 +30,8 @@ const JobsPage = lazy(routeChunks.loadJobsPage);
 const FacultyPage = lazy(routeChunks.loadFacultyPage);
 const BlogPage = lazy(routeChunks.loadBlogPage);
 const BlogDetailPage = lazy(routeChunks.loadBlogDetailPage);
+const CaseStudiesPage = lazy(routeChunks.loadCaseStudiesPage);
+const CaseStudyDetailPage = lazy(routeChunks.loadCaseStudyDetailPage);
 const AboutPage = lazy(routeChunks.loadAboutPage);
 const ContactPage = lazy(routeChunks.loadContactPage);
 const AlumniPage = lazy(routeChunks.loadAlumniPage);
@@ -297,6 +299,10 @@ const App = () => {
           <Route path="/faculty" element={<FacultyPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogDetailPage />} />
+          <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/case-studies/product-management" element={<CaseStudiesPage />} />
+          <Route path="/case-studies/generative-ai-agentic-ai" element={<CaseStudiesPage />} />
+          <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/alumni" element={<AlumniPage />} />

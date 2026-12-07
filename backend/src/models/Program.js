@@ -59,6 +59,8 @@ const programSchema = new mongoose.Schema(
     // from heroMedia so the image picker in admin stays image-only and a video
     // can never be handed to an <img> by mistake.
     heroVideo: {type: mediaRefSchema, default: () => ({})},
+    // Optional portrait alternative selected by the public hero on phones.
+    heroMobileVideo: {type: mediaRefSchema, default: () => ({})},
 
     badges: {type: [String], default: []},
     overview: {type: [String], default: []},

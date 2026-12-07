@@ -104,7 +104,8 @@ const useJobApplications = ({can, toast}) => {
   const [confirm, setConfirm] = useState(null);
   const [busy, setBusy] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
-  const [detail, setDetail] = useState(null);
+  const [detailState, setDetailState] = useState({id: null, data: null});
+  const detail = detailState.id === selectedId ? detailState.data : null;
   const [detailLoading, setDetailLoading] = useState(false);
   const [remark, setRemark] = useState("");
 
@@ -136,7 +137,7 @@ const useJobApplications = ({can, toast}) => {
     setDetailLoading(true);
     try {
       const res = await applicationsApi.get(id);
-      setDetail(res.data);
+      setDetailState({id, data: res.data});
     } catch (e) {
       toast.error(e.message || "Could not load application details.");
     } finally {
@@ -144,14 +145,17 @@ const useJobApplications = ({can, toast}) => {
     }
   }, [toast]);
 
-  useEffect(() => { if (selectedId) loadDetail(selectedId); else setDetail(null); }, [selectedId, loadDetail]);
+  const selectApplication = useCallback((id) => {
+    setSelectedId(id);
+    if (id) loadDetail(id);
+  }, [loadDetail]);
 
   const updateStatus = async (row, next, note = "") => {
     try {
       const res = await applicationsApi.updateStatus(row._id, {status: next, remark: note || undefined});
       const updated = res.data;
       setItems((rows) => rows.map((r) => (r._id === row._id ? {...r, ...updated} : r)));
-      if (detail?._id === row._id) setDetail(updated);
+      if (detail?._id === row._id) setDetailState({id: row._id, data: updated});
       toast.success("Application updated.");
       return updated;
     } catch (failure) {
@@ -166,7 +170,7 @@ const useJobApplications = ({can, toast}) => {
       await applicationsApi.remove(row._id);
       toast.success("Application deleted.");
       setConfirm(null);
-      if (selectedId === row._id) setSelectedId(null);
+      if (selectedId === row._id) selectApplication(null);
       await load();
     } catch (failure) {
       toast.error(failure.message || "Could not delete the application.");
@@ -214,7 +218,7 @@ const useJobApplications = ({can, toast}) => {
 
   return {
     can, items, meta, jobs, loading, error, search, status, job, from, to, sort, page, confirm, busy, selectedId, detail, detailLoading, remark,
-    setSearch, setStatus, setJob, setFrom, setTo, setSort, setPage, setConfirm, setSelectedId, setRemark,
+    setSearch, setStatus, setJob, setFrom, setTo, setSort, setPage, setConfirm, selectApplication, setRemark,
     load, updateStatus, handleDelete, exportCsv, openResume, resetPage,
   };
 };
@@ -399,7 +403,7 @@ const ApplicationsContent = ({state, onDelete, onSaveRemark}) => {
                 can={state.can}
                 onStatus={state.updateStatus}
                 onDelete={onDelete}
-                onOpen={state.setSelectedId}
+                onOpen={state.selectApplication}
                 onOpenResume={state.openResume}
               />
             ))}
@@ -410,7 +414,7 @@ const ApplicationsContent = ({state, onDelete, onSaveRemark}) => {
         <aside className="card" style={{padding:16,position:"sticky",top:16,maxHeight:"80vh",overflow:"auto"}}>
           <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"start"}}>
             <h2 style={{margin:0,fontSize:18}}>Candidate profile</h2>
-            <button type="button" className="btn btn--small" onClick={() => state.setSelectedId(null)}>Close</button>
+            <button type="button" className="btn btn--small" onClick={() => state.selectApplication(null)}>Close</button>
           </div>
           <CandidateProfile state={state} onSaveRemark={onSaveRemark} />
         </aside>

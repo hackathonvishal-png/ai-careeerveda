@@ -45,12 +45,31 @@ body .site-footer .brand {
 .brand-name {
   font-family: "Manrope", "Inter", system-ui, sans-serif;
   font-weight: 800;
-  font-size: 26px;
-  /* Slightly tight: at ExtraBold the default fit reads loose at display size.
-     .brand sets -0.035em for the old tile lockup, which is too tight here. */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font-size: 22px;
   letter-spacing: -0.02em;
-  line-height: 1;
+  line-height: 0.94;
   white-space: nowrap;
+}
+
+.brand-lockup--stacked {
+  gap: 2px;
+}
+
+.brand-name--stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font-size: 26px;
+  line-height: 0.9;
+}
+
+.brand-icon--stacked {
+  height: 52px;
 }
 
 .brand-name b {
@@ -58,28 +77,36 @@ body .site-footer .brand {
 }
 
 .brand-name .cv-career {
-  color: #000000;
+  color: #07549B;
 }
 
 .site-footer .brand-name .cv-career {
-  color: #ffffff;
+  color: #07549B;
 }
 
-/* Vertical gradient across the glyphs themselves. background-clip: text is why
-   the fill has to be transparent — the text becomes a window onto the gradient. */
 .brand-name .cv-veda {
-  background-image: linear-gradient(180deg, #2fc8f5 0%, #178dd2 50%, #0b5daa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #07549B;
+  -webkit-text-fill-color: #07549B;
+  background: none;
+}
+
+.brand-name--stacked .cv-career {
+  color: #07549B;
+  -webkit-text-fill-color: #07549B;
+}
+
+.brand-name--stacked .cv-veda {
+  color: #07549B;
+  -webkit-text-fill-color: #07549B;
+  background: none;
 }
 
 .brand-tagline {
   font-family: "Inter", system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 700;
   font-size: 8px;
-  color: #92400e; /* 7.09:1 on white — #f6a34b was 1.98:1 */
-  letter-spacing: 0.22em;
+  color: #F47724;
+  letter-spacing: 0.02em;
   /* The wordmark's -0.02em tracking pulls its first glyph a hair left of the
      text origin; nudging the tagline by the same amount lines the two left
      edges up optically rather than only in the box model. */
@@ -88,18 +115,25 @@ body .site-footer .brand {
   white-space: nowrap;
 }
 
+.brand-lockup--stacked .brand-tagline {
+  color: #F47724;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
 @media (max-width: 640px) {
-  .brand-icon {
+  .brand-icon--stacked {
     height: 36px;
   }
 
-  .brand-name {
+  .brand-name--stacked {
     font-size: 21px;
+    line-height: 0.96;
   }
 
-  .brand-tagline {
+  .brand-lockup--stacked .brand-tagline {
     font-size: 7px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.06em;
   }
 }
 
@@ -120,9 +154,7 @@ body .site-footer .brand {
 
 .cv-word .cv-word__veda {
   font-weight: inherit;
-  background-image: linear-gradient(180deg, #2fc8f5 0%, #178dd2 50%, #0b5daa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: #173d78;
+  -webkit-text-fill-color: #173d78;
+  background: none;
 }

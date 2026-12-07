@@ -39,7 +39,7 @@ const blogPosts = [
       {
         heading: "How CareerVeda builds this edge",
         body: [
-          "CareerVeda's Product Management program is built around this shift. You learn the enduring fundamentals  —  discovery, prioritisation, metrics, stakeholder management  —  and layer GenAI fluency on top through hands-on capstone projects with real product briefs. Live mentor-led sessions and dedicated placement support with 900+ partners help you turn that skill set into an offer.",
+          "CareerVeda's Product Management program is built around this shift. You learn the enduring fundamentals  —  discovery, prioritisation, metrics, stakeholder management  —  and layer GenAI fluency on top through hands-on capstone projects with real product briefs. Live mentor-led sessions and dedicated 100% placement with 900+ partners help you turn that skill set into an offer.",
         ],
       },
     ],
@@ -47,7 +47,7 @@ const blogPosts = [
       "Live online mentor-led sessions",
       "GenAI-powered product toolkit training",
       "Capstone projects with real product briefs",
-      "Dedicated placement support with 900+ partners",
+      "Dedicated 100% placement with 900+ partners",
     ],
     cta: {
       label: "Explore Product Management Program",
@@ -100,7 +100,7 @@ const blogPosts = [
       "Excel, SQL, Power BI, Tableau & Python mastery",
       "Gen AI productivity workflows included",
       "Real business case studies with live data",
-      "900+ hiring partners for placement support",
+      "900+ hiring partners for 100% placement",
     ],
     cta: {
       label: "Explore Business Analytics Program",
@@ -154,7 +154,7 @@ const blogPosts = [
       "Structured 4-phase learning path",
       "Real-world capstone projects",
       "Power BI, Tableau & Python training",
-      "Placement support with mock interviews & referrals",
+      "100% Placement with mock interviews & referrals",
     ],
     cta: {
       label: "Explore Data Analytics Program",
@@ -199,7 +199,7 @@ const blogPosts = [
         heading: "Getting deal-ready with CareerVeda",
         body: [
           "CareerVeda's 6-month PG Program in Investment Banking is built entirely around these deliverables. The curriculum moves from Excel modelling and valuation into M&A, IPO, and capital-markets workflows and LBO modelling  —  each module anchored in a real project you build and defend, guided one-on-one by mentors who have worked as bankers.",
-          "It also prepares you for the room: dedicated interview preparation, mock technical interviews, and a clear analyst-and-associate roadmap, backed by placement support. You graduate with a portfolio, not just a piece of paper.",
+          "It also prepares you for the room: dedicated interview preparation, mock technical interviews, and a clear analyst-and-associate roadmap, backed by 100% placement. You graduate with a portfolio, not just a piece of paper.",
         ],
       },
     ],
@@ -207,7 +207,7 @@ const blogPosts = [
       "Financial modeling, DCF & comparable-company valuation",
       "M&A, IPO, LBO and capital-markets project work",
       "Hands-on with Bloomberg, FactSet & Capital IQ",
-      "Investment bankers as 1:1 mentors + placement support",
+      "Investment bankers as 1:1 mentors + 100% placement",
     ],
     cta: {
       label: "Explore Investment Banking Program",
@@ -252,7 +252,7 @@ const blogPosts = [
         heading: "End to end with CareerVeda",
         body: [
           "CareerVeda's 12-month PG Program in Data Science with Generative AI is designed for exactly this arc  —  from Python and statistics through deep learning and NLP to LLMs, RAG, and agentic AI. Crucially, capstones include deployment, so your work leaves the notebook and becomes something you can show.",
-          "You finish with a portfolio and readiness for both data-scientist and AI-engineer tracks  —  roles that in India commonly range from ₹12 LPA to ₹25 LPA and above  —  with an AI mentor and placement support behind you.",
+          "You finish with a portfolio and readiness for both data-scientist and AI-engineer tracks  —  roles that in India commonly range from ₹12 LPA to ₹25 LPA and above  —  with an AI mentor and 100% placement behind you.",
         ],
       },
     ],
@@ -360,7 +360,7 @@ const blogPosts = [
         heading: "Becoming production-ready with CareerVeda",
         body: [
           "CareerVeda's 6-month PG Program in Backend Development Engineering focuses on this modern JavaScript stack end to end  —  REST APIs with Node.js and Express, SQL and MongoDB modelling, authentication and secure data handling, and deployment.",
-          "You graduate with a portfolio of production-style APIs, interview preparation for backend roles, and real confidence with deployment and databases, guided by an engineering mentor and backed by placement support.",
+          "You graduate with a portfolio of production-style APIs, interview preparation for backend roles, and real confidence with deployment and databases, guided by an engineering mentor and backed by 100% placement.",
         ],
       },
     ],
@@ -788,7 +788,7 @@ const blogPosts = [
         heading: "Learning API design with CareerVeda",
         body: [
           "CareerVeda's Backend Engineering program grounds you in REST design with Node.js and Express first  —  clean routes, proper status codes, predictable contracts  —  because that foundation makes every other pattern easier to understand. From there you learn database modelling, authentication, and secure data handling.",
-          "You finish with a portfolio of production-style APIs and real confidence in deployment and database workflows, guided by an engineering mentor and backed by placement support.",
+          "You finish with a portfolio of production-style APIs and real confidence in deployment and database workflows, guided by an engineering mentor and backed by 100% placement.",
         ],
       },
     ],
@@ -895,7 +895,7 @@ const blogPosts = [
         heading: "Bridging the gap with CareerVeda",
         body: [
           "CareerVeda's Product Management program is built to bridge exactly this gap. You learn discovery, prioritisation, roadmapping, and metrics while leaning on the technical intuition you already have, with GenAI tooling to move fast on research and documentation.",
-          "You graduate with capstone projects built around real product briefs, the vocabulary of product leadership, and placement support to make the leap. For technically-minded people, it is one of the most natural pivots available.",
+          "You graduate with capstone projects built around real product briefs, the vocabulary of product leadership, and 100% placement to make the leap. For technically-minded people, it is one of the most natural pivots available.",
         ],
       },
     ],
@@ -1055,7 +1055,7 @@ const blogPosts = [
         heading: "Learning DCF the way desks use it",
         body: [
           "CareerVeda's Investment Banking program teaches DCF the way desks actually use it  —  built on a solid three-statement model, cross-checked against comparables and precedent transactions, and defended out loud, using Excel and tools like Bloomberg, FactSet, and Capital IQ.",
-          "Every valuation you build becomes part of a deal-ready portfolio, guided one-on-one by mentors who have worked in the field, with interview preparation and placement support alongside.",
+          "Every valuation you build becomes part of a deal-ready portfolio, guided one-on-one by mentors who have worked in the field, with interview preparation and 100% placement alongside.",
         ],
       },
     ],
@@ -1216,7 +1216,7 @@ const blogPosts = [
         heading: "Building the foundation with CareerVeda",
         body: [
           "CareerVeda's Backend Engineering program builds this foundation deliberately. You learn REST API design with Node.js and Express, database modelling with SQL and MongoDB, authentication and secure data handling, and deployment  —  the configuration and practices that make an app ready for real traffic.",
-          "You graduate with a portfolio of production-style APIs and genuine confidence in deployment and databases, guided by an engineering mentor and backed by placement support.",
+          "You graduate with a portfolio of production-style APIs and genuine confidence in deployment and databases, guided by an engineering mentor and backed by 100% placement.",
         ],
       },
     ],
@@ -1323,7 +1323,7 @@ const blogPosts = [
         heading: "Writing better PRDs with CareerVeda",
         body: [
           "CareerVeda's Product Management program teaches this as a core skill, and shows how GenAI can accelerate it drafting first versions, summarising research, and pressure-testing assumptions so you spend energy on judgement rather than typing.",
-          "You practise on real product briefs in guided capstones and leave with a portfolio of documents and decisions you can walk an interviewer through, backed by placement support.",
+          "You practise on real product briefs in guided capstones and leave with a portfolio of documents and decisions you can walk an interviewer through, backed by 100% placement.",
         ],
       },
     ],
@@ -1483,7 +1483,7 @@ const blogPosts = [
         heading: "Preparing for deal work with CareerVeda",
         body: [
           "CareerVeda's Investment Banking program is built around exactly these deliverables. You learn financial modelling and valuation, then work through M&A analysis, IPO and capital-markets workflows, and LBO modelling  —  using tools desks rely on like Bloomberg, FactSet, and Capital IQ, guided by mentors who have worked on real deals.",
-          "Every module produces something tangible  —  a valuation, a pitch deck, a deal structure  —  that becomes part of a deal-ready portfolio, backed by mock interviews and placement support.",
+          "Every module produces something tangible  —  a valuation, a pitch deck, a deal structure  —  that becomes part of a deal-ready portfolio, backed by mock interviews and 100% placement.",
         ],
       },
     ],
@@ -1751,7 +1751,7 @@ const blogPosts = [
         heading: "Building the rigour with CareerVeda",
         body: [
           "CareerVeda's Product Management program teaches this rigour directly. You learn to define the right metrics for a product, instrument and analyse them, and use GenAI to accelerate the analysis  —  so decisions rest on evidence rather than the most comforting chart.",
-          "You practise on real product briefs in guided capstones, leaving with judgement hiring managers can see, backed by mentorship and placement support.",
+          "You practise on real product briefs in guided capstones, leaving with judgement hiring managers can see, backed by mentorship and 100% placement.",
         ],
       },
     ],
@@ -1858,7 +1858,7 @@ const blogPosts = [
         heading: "The path in with CareerVeda",
         body: [
           "CareerVeda's Investment Banking program is designed precisely for this path. Over six months you build the full analyst toolkit from the ground up  —  Excel modelling, three-statement models, DCF and comparables, M&A, IPO, and LBO work  —  guided one-on-one by mentors who have worked as bankers.",
-          "You graduate with a deal-ready portfolio and dedicated interview preparation, including mock technical interviews, plus placement support  —  a structured, hands-on route regardless of your background.",
+          "You graduate with a deal-ready portfolio and dedicated interview preparation, including mock technical interviews, plus 100% placement  —  a structured, hands-on route regardless of your background.",
         ],
       },
     ],
@@ -1866,7 +1866,7 @@ const blogPosts = [
       "Why capability beats pedigree in IB",
       "Closing the knowledge gap deliberately",
       "Building a portfolio that proves skill",
-      "Mock technical interviews and placement support",
+      "Mock technical interviews and 100% placement",
     ],
     cta: {
       label: "Explore Investment Banking Program",
@@ -1911,7 +1911,7 @@ const blogPosts = [
         heading: "Growing on three pillars with CareerVeda",
         body: [
           "CareerVeda's Business Analytics program is built around exactly these three pillars  —  technical fluency, data storytelling, and business acumen  —  using Excel, SQL, Power BI, Tableau, Python, and GenAI workflows.",
-          "That foundation is what lets graduates keep climbing after the first role. With mentorship and placement support, alumni have seen an average 72% salary uplift as they grow into roles where their analysis shapes strategy.",
+          "That foundation is what lets graduates keep climbing after the first role. With mentorship and 100% placement, alumni have seen an average 72% salary uplift as they grow into roles where their analysis shapes strategy.",
         ],
       },
     ],

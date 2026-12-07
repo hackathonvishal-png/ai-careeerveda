@@ -177,7 +177,7 @@ const ProgramCareers = ({program}) => {
           <h2>Career shifts backed by real progress</h2>
           <p>
             Every program is built around the tools and workflows employers are
-            hiring for, with placement support that runs alongside your learning
+            hiring for, with 100% placement that runs alongside your learning
             rather than after it.
           </p>
         </Reveal>

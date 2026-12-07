@@ -135,7 +135,7 @@ const FacultyPage = () => {
               is unchanged. */}
           <h1>Transform your career with India's leading professional training platform</h1>
           <p>
-            A complete learning, mentorship, certification, and placement support
+            A complete learning, mentorship, certification, and 100% placement
             system built around employability
           </p>
         </Reveal>

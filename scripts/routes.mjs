@@ -20,10 +20,11 @@ const load = (relative) =>
   import(new URL(`file:///${path.join(ROOT, relative).replace(/\\/g, "/")}`).href);
 
 const {OG_IMAGE} = await load("src/config/siteMeta.js");
-const {pageMeta, composeTitle, programMeta, blogMeta, DEFAULT_DESCRIPTION} =
+const {pageMeta, composeTitle, programMeta, blogMeta, caseStudyMeta, DEFAULT_DESCRIPTION} =
   await load("src/config/pageMeta.js");
 const {programCatalog} = await load("src/data/programCatalog.js");
 const {default: blogPosts} = await load("src/data/blogPosts.js");
+const {default: caseStudies} = await load("src/data/productManagementCaseStudies.js");
 const {publishedPolicies} = await load("src/data/policies.js");
 
 // "July 2026" -> "2026-07". The sitemap spec accepts a W3C date truncated to
@@ -50,6 +51,9 @@ const STATIC_ROUTES = [
   {loc: "/alumni", priority: "0.8", changefreq: "monthly"},
   {loc: "/jobs", priority: "0.7", changefreq: "daily"},
   {loc: "/blog", priority: "0.8", changefreq: "weekly"},
+  {loc: "/case-studies", priority: "0.8", changefreq: "weekly"},
+  {loc: "/case-studies/product-management", priority: "0.8", changefreq: "weekly"},
+  {loc: "/case-studies/generative-ai-agentic-ai", priority: "0.8", changefreq: "weekly"},
   {loc: "/about", priority: "0.6", changefreq: "monthly"},
   {loc: "/contact", priority: "0.6", changefreq: "monthly"},
   {loc: "/enroll", priority: "0.7", changefreq: "monthly"},
@@ -112,6 +116,21 @@ export function collectRoutes(programs = programCatalog) {
       title: composeTitle(meta.title),
       description: meta.description,
       image: post.image || OG_IMAGE,
+      type: "article",
+    });
+  }
+
+  for (const caseStudy of caseStudies) {
+    if (!caseStudy.id) continue;
+    const meta = caseStudyMeta(caseStudy);
+    routes.push({
+      loc: `/case-studies/${caseStudy.id}`,
+      priority: "0.8",
+      changefreq: "monthly",
+      lastmod: monthYearToLastmod(caseStudy.date),
+      title: composeTitle(meta.title),
+      description: meta.description,
+      image: caseStudy.image || OG_IMAGE,
       type: "article",
     });
   }

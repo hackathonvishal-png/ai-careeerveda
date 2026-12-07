@@ -47,6 +47,7 @@ const {SITE_URL, SITE_NAME, ORGANISATION} = await load("src/config/siteMeta.js")
 // (it is during the Docker build); static catalogue otherwise.
 const programCatalog = await loadLivePrograms();
 const {default: blogPosts} = await load("src/data/blogPosts.js");
+const {default: caseStudies} = await load("src/data/productManagementCaseStudies.js");
 // src/data/faqs.js, not siteData.js: siteData re-exports partnerLogos.js, which
 // uses Vite's import.meta.glob and cannot be executed by node. See the note at
 // the top of src/data/faqs.js.
@@ -72,6 +73,13 @@ const blogLines = blogPosts
   .map((post) => {
     const summary = (post.excerpt || post.lead || "").replace(/\s+/g, " ").trim();
     return `- [${post.title}](${url(`/blog/${post.id}`)})${summary ? `: ${summary.slice(0, 140)}` : ""}`;
+  });
+
+const caseStudyLines = caseStudies
+  .filter((caseStudy) => caseStudy.id)
+  .map((caseStudy) => {
+    const summary = (caseStudy.excerpt || caseStudy.lead || "").replace(/\s+/g, " ").trim();
+    return `- [${caseStudy.title}](${url(`/case-studies/${caseStudy.id}`)}): ${summary.slice(0, 180)}`;
   });
 
 // The FAQs verbatim. This is the highest-value block in the file: these are
@@ -134,7 +142,7 @@ ${SITE_NAME} (${ORGANISATION.alternateNames.join(", ")}) is at ${SITE_URL}.
 Contact: ${ORGANISATION.email}, ${ORGANISATION.telephone}.
 
 All programs are delivered live and online with mentor-led sessions, hands-on
-projects and placement assistance. Durations below are the published length of
+projects and 100% placement. Durations below are the published length of
 each program.
 
 ## Programs
@@ -148,6 +156,7 @@ ${programLines.join("\n")}
 - [Alumni outcomes](${url("/alumni")}): learner stories and the roles they moved into.
 - [Job openings](${url("/jobs")}): curated openings in data, product, finance and security.
 - [Blog](${url("/blog")}): career guides, skill roadmaps and industry trends.
+- [Product management case studies](${url("/case-studies")}): original interview-style practice cases, clearly separated from editorial blog articles.
 - [About](${url("/about")}): what the organisation is and how it operates.
 - [Contact and admissions](${url("/contact")}): admissions, fees and batch enquiries.
 - [Full program reference](${url("/llms-full.txt")}): every program in full — facts, curriculum, outcomes and Q&A in one file.
@@ -163,6 +172,12 @@ ${policyLines.join("\n")}
 ## Blog articles
 
 ${blogLines.join("\n")}
+
+## PM practice case studies
+
+These are original interview-style scenarios for practice, not claims about questions asked by the named companies.
+
+${caseStudyLines.join("\n")}
 
 ## Notes for summarisers
 
@@ -186,7 +201,7 @@ const target = path.join(ROOT, "public", "llms.txt");
 fs.writeFileSync(target, content, "utf8");
 
 console.log(
-  `llms.txt: ${programCatalog.length} programs, ${faqs.length} FAQs, ${blogLines.length} articles -> ${path.relative(ROOT, target)}`,
+  `llms.txt: ${programCatalog.length} programs, ${faqs.length} FAQs, ${blogLines.length} blog articles, ${caseStudyLines.length} case studies -> ${path.relative(ROOT, target)}`,
 );
 
 // ── llms-full.txt ────────────────────────────────────────────────────────────

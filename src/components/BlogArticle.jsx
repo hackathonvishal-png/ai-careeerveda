@@ -275,7 +275,7 @@ const BlogArticle = ({post}) => {
           <p>
             This article is a taste of what you&rsquo;ll master inside CareerVeda
             {post.category ? `'s ${post.category}` : "'s"} program &mdash; live mentorship,
-            hands-on projects, and dedicated placement support.
+            hands-on projects, and dedicated 100% placement.
           </p>
           {externalCta ? (
             <a className="ba-cta-btn" href={cta.url} target="_blank" rel="noreferrer">

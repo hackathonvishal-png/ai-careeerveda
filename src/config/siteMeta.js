@@ -64,7 +64,7 @@ export const ORGANISATION = {
   // One sentence, written for a human reading a knowledge panel rather than for
   // a crawler counting words.
   description:
-    "CareerVeda is an Indian ed-tech company offering mentor-led postgraduate programs in product management, data analytics, data science with AI, investment banking, cybersecurity and data engineering, with placement assistance and live industry projects.",
+    "CareerVeda is an Indian ed-tech company offering mentor-led postgraduate programs in product management, data analytics, data science with AI, investment banking, cybersecurity and data engineering, with 100% placement and live industry projects.",
 };
 
 // Joins a route onto SITE_URL. Takes "/programs" or "programs" and always

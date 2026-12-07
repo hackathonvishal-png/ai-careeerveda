@@ -7,6 +7,8 @@ import {
   loadBlogDetailPage,
   loadBlogPage,
   loadContactPage,
+  loadCaseStudiesPage,
+  loadCaseStudyDetailPage,
   loadEnrollPage,
   loadFacultyPage,
   loadGenAiProgramPage,
@@ -46,6 +48,14 @@ describe("program route chunks — one chunk per course surface, shared the same
   it("gives the programs index its own loader rather than sharing the detail chunk", () => {
     expect(loaderForPath("/programs")).toBe(loadProgramsPage);
     expect(loaderForPath("/programs/")).toBe(loadProgramsPage);
+  });
+
+  it("keeps the case study library and each case separate from blog routes", () => {
+    expect(loaderForPath("/case-studies")).toBe(loadCaseStudiesPage);
+    expect(loaderForPath("/case-studies/amazon-cart-abandonment-product-case-study"))
+      .toBe(loadCaseStudyDetailPage);
+    expect(loaderForPath("/blog/amazon-cart-abandonment-product-case-study"))
+      .toBe(loadBlogDetailPage);
   });
 });
 
