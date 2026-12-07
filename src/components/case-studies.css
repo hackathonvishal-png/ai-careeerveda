@@ -474,6 +474,11 @@
   line-height: 1.75;
 }
 
+.case-study-prompt > p + p {
+  margin-top: 12px;
+  color: var(--ps-ink);
+}
+
 .case-study-primary-metric {
   display: grid;
   gap: 6px;

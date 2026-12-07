@@ -9,6 +9,7 @@ const makeCaseStudy = ({
   keywords,
   excerpt,
   scenario,
+  question,
   users,
   diagnosis,
   priorities,
@@ -33,6 +34,8 @@ const makeCaseStudy = ({
     description: excerpt,
   },
   tags: keywords,
+  scenario,
+  question,
   primaryMetric: metric,
   sections: [
     {
@@ -102,6 +105,7 @@ const makeAiCaseStudy = ({
   lead: `Work through this original educational product-management exercise about ${title.toLowerCase()}. It is a hypothetical scenario, not a report of a real deployment or a verified interview question.`,
   seo: {title: seoTitle, description: excerpt},
   tags: keywords,
+  scenario,
   primaryMetric: metric,
   sections: [
     {heading: "1. Problem and product context", body: [scenario]},
@@ -132,7 +136,8 @@ const productManagementCaseStudies = [
     type: "Root Cause Analysis",
     keywords: ["Amazon product management case study", "Cart abandonment"],
     excerpt: "Practice an Amazon product management case study: diagnose cart abandonment across the shopping funnel and improve checkout conversion without weakening customer trust.",
-    scenario: "In this practice case, assume cart abandonment has risen over the last three months: customers add products but leave before completing checkout. The task is to identify where and why intent is lost, then improve the purchase journey.",
+    scenario: "Imagine you are a Product Manager at Amazon. Over the last three months, you have noticed that an increasing number of customers are adding products to their shopping carts but leaving the platform without completing their purchases.",
+    question: "How would you identify why customers are abandoning their carts, analyse where they run into problems in the checkout journey, and improve checkout conversion without harming customer trust or experience?",
     users: "Map a returning Prime customer replacing a household item, a first-time buyer comparing prices, and a mobile shopper using a slow connection. Their journey runs from product detail and cart review through delivery choice, address, payment, confirmation, and post-order updates. Compare the promises each user sees with the final total and delivery date.",
     diagnosis: "Build a step-by-step funnel by device, new versus returning customer, category, basket value, delivery promise, and payment method. Compare the current three months with a seasonally appropriate baseline, inspect errors and latency, and review support contacts and customer feedback. Test hypotheses in order: unexpected shipping or fees, delivery dates, stock changes, forced sign-in, payment failures, coupon friction, and trust or policy questions. Separate a rise in low-intent browsing from a checkout regression.",
     priorities: "Prioritise issues by affected orders, evidence strength, customer impact, and time to fix. A confirmed payment error or a fee revealed late in checkout outranks speculative redesign work. Estimate both conversion upside and operational cost; do not use discounts as the default fix when the cause may be reliability or unclear information.",

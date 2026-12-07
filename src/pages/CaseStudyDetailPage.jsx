@@ -73,6 +73,7 @@ const CaseStudyDetailPage = () => {
               <span>Interview-style practice scenario</span>
               <h2 id="case-study-prompt-title">Case study prompt</h2>
               <p>{caseStudy.scenario}</p>
+              {caseStudy.question && <p><strong>{caseStudy.question}</strong></p>}
               <div className="case-study-primary-metric">
                 <span>Primary metric</span>
                 <strong>{caseStudy.primaryMetric}</strong>
