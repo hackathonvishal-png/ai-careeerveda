@@ -53,3 +53,51 @@
     font-size: 0.75rem !important;
   }
 }
+
+/* Phone footer: Discover More and Policies sit side by side, then Contact Us
+   drops below both, centred across the full width. Scoped to phones so the
+   single-column tablet/desktop footer from SplineLanding.css is unchanged. */
+@media (max-width: 767px) {
+  body footer.site-footer.site-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 24px !important;
+    row-gap: 0 !important;
+    text-align: left;
+  }
+
+  body footer.site-footer.site-footer > div:first-child,
+  body footer.site-footer.site-footer small {
+    grid-column: 1 / -1 !important;
+  }
+
+  body footer.site-footer.site-footer > div:first-child {
+    padding-bottom: 24px;
+  }
+
+  body footer.site-footer.site-footer .footer-col--discover,
+  body footer.site-footer.site-footer .footer-col--policies {
+    grid-column: auto !important;
+    min-width: 0;
+  }
+
+  body footer.site-footer.site-footer .footer-col--contact {
+    grid-column: 1 / -1 !important;
+    margin-top: 20px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(16, 42, 92, 0.1);
+    text-align: left;
+  }
+
+  body footer.site-footer.site-footer .footer-col--contact .footer-address {
+    max-width: 34rem;
+    margin-inline: 0;
+  }
+
+  /* Keep the phone number and "Email us" on their own rows, aligned with the
+     section heading instead of stretching across the footer width. */
+  body footer.site-footer.site-footer .footer-col--contact a {
+    display: block;
+    width: fit-content;
+    margin-inline: 0;
+  }
+}
