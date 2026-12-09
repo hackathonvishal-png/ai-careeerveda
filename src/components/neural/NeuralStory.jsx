@@ -42,9 +42,9 @@ const buildTimeline = (track, look, flowState) => {
   // neural-story.css), and skip the blur: a filter repainted every scroll
   // frame is what stutters on phone GPUs.
   const narrow = () => window.matchMedia("(max-width: 899px)").matches;
-  // Function-based so invalidateOnRefresh re-reads the breakpoint: a resize or
+  // Function values, re-read on refresh (invalidateOnRefresh), so a resize or
   // rotation across 900px drops the blur instead of keeping the mount-time one.
-  const blur = (px) => ({filter: () => (narrow() ? "none" : `blur(${px}px)`)});
+  const blur = (px) => () => (narrow() ? "none" : `blur(${px}px)`);
   // Function values, re-read on refresh (invalidateOnRefresh), so a rotated
   // phone re-frames. Narrow: centred, in the band between the header and the
   // copy, and never wider than ~90% of the screen.
@@ -56,9 +56,20 @@ const buildTimeline = (track, look, flowState) => {
     const viewW = 2 * Math.tan((FOV * Math.PI) / 360) * camZ * (stage.clientWidth / stage.clientHeight);
     return Math.min(1, (k * 0.9 * viewW) / BRAIN_SIZE.width);
   };
+  // On narrow screens avoid horizontal offsets (copy is full-width) so text
+  // doesn't slide off-edge; keep a gentle vertical reveal instead.
+  const fromFor = (from) => {
+    if (!narrow()) return from;
+    return {y: typeof from?.y === "number" ? from.y : 28};
+  };
   const show = (target, at, from = {y: 40}) =>
-    tl.fromTo(target, {autoAlpha: 0, ...blur(6), ...from}, {autoAlpha: 1, ...blur(0), x: 0, y: 0, duration: 0.8}, at);
-  const hide = (target, at) => tl.to(target, {autoAlpha: 0, ...blur(6), y: -30, duration: 0.6}, at);
+    tl.fromTo(
+      target,
+      {autoAlpha: 0, filter: blur(6), ...fromFor(from)},
+      {autoAlpha: 1, filter: blur(0), x: 0, y: 0, duration: 0.8},
+      at,
+    );
+  const hide = (target, at) => tl.to(target, {autoAlpha: 0, filter: blur(6), y: -30, duration: 0.6}, at);
 
   // sx is a screen fraction, so each beat's copy and the brain stay on
   // opposite sides at every viewport width.
@@ -118,23 +129,32 @@ const NeuralStory = () => {
   useEffect(() => {
     if (mode.cinematic || !sectionRef.current) return undefined;
     const beats = Array.from(sectionRef.current.querySelectorAll(".ns-beat"));
+    const reveal = (el) => {
+      el.dataset.inView = "true";
+    };
     if (typeof IntersectionObserver === "undefined") {
-      beats.forEach((el) => {
-        el.dataset.inView = "true";
-      });
+      beats.forEach(reveal);
       return undefined;
     }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.dataset.inView = "true";
+          reveal(entry.target);
           observer.unobserve(entry.target);
         });
       },
-      {threshold: 0.15},
+      {threshold: 0.1, rootMargin: "0px 0px -8% 0px"},
     );
-    beats.forEach((el) => observer.observe(el));
+    beats.forEach((el) => {
+      // If it's already in view on mount (e.g. short screens), reveal immediately.
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        reveal(el);
+      } else {
+        observer.observe(el);
+      }
+    });
     return () => observer.disconnect();
   }, [mode]);
 
