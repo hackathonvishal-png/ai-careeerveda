@@ -24,7 +24,7 @@ const {pageMeta, composeTitle, programMeta, blogMeta, caseStudyMeta, DEFAULT_DES
   await load("src/config/pageMeta.js");
 const {programCatalog} = await load("src/data/programCatalog.js");
 const {default: blogPosts} = await load("src/data/blogPosts.js");
-const {default: caseStudies} = await load("src/data/productManagementCaseStudies.js");
+const {default: caseStudies} = await load("src/data/caseStudies.js");
 const {publishedPolicies} = await load("src/data/policies.js");
 
 // "July 2026" -> "2026-07". The sitemap spec accepts a W3C date truncated to
@@ -54,6 +54,8 @@ const STATIC_ROUTES = [
   {loc: "/case-studies", priority: "0.8", changefreq: "weekly"},
   {loc: "/case-studies/product-management", priority: "0.8", changefreq: "weekly"},
   {loc: "/case-studies/generative-ai-agentic-ai", priority: "0.8", changefreq: "weekly"},
+  {loc: "/case-studies/business-analyst", priority: "0.8", changefreq: "weekly"},
+  {loc: "/case-studies/data-analyst", priority: "0.8", changefreq: "weekly"},
   {loc: "/about", priority: "0.6", changefreq: "monthly"},
   {loc: "/contact", priority: "0.6", changefreq: "monthly"},
   {loc: "/enroll", priority: "0.7", changefreq: "monthly"},

@@ -19,7 +19,7 @@ const NAV_ITEMS = [
   ["/alumni", "Alumni"],
   ["/jobs", "Jobs"],
   ["/faculty", "Faculty"],
-  ["/blog", "Blog"],
+  //["/blog", "Blog"],
   ["/case-studies", "Case Studies"],
   ["/about", "About"],
 ];

@@ -52,6 +52,10 @@ describe("program route chunks — one chunk per course surface, shared the same
 
   it("keeps the case study library and each case separate from blog routes", () => {
     expect(loaderForPath("/case-studies")).toBe(loadCaseStudiesPage);
+    expect(loaderForPath("/case-studies/business-analyst")).toBe(loadCaseStudiesPage);
+    expect(loaderForPath("/case-studies/data-analyst/")).toBe(loadCaseStudiesPage);
+    expect(loaderForPath("/case-studies/data-analyst-case-study-sql-sales-decline"))
+      .toBe(loadCaseStudyDetailPage);
     expect(loaderForPath("/case-studies/amazon-cart-abandonment-product-case-study"))
       .toBe(loadCaseStudyDetailPage);
     expect(loaderForPath("/blog/amazon-cart-abandonment-product-case-study"))

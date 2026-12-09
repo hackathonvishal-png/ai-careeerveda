@@ -46,6 +46,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://careerveda.in/case-studies/business-analyst</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://careerveda.in/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -460,6 +470,106 @@
   <url>
     <loc>https://careerveda.in/case-studies/agentic-ai-shopping-assistant-product-management-case-study</loc>
     <lastmod>2026-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-invoice-approval</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/ai-business-analyst-case-study-support-triage</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-sql-sales-decline</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/ai-data-analyst-case-study-customer-churn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-returns-authorization</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-employee-onboarding</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-warehouse-shortages</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-knowledge-assistant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-delivery-escalations</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-contract-intake</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-service-booking</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/business-analyst-case-study-expense-reimbursement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-excel-sales-dashboard</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-sql-funnel-analysis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-power-bi-delivery-dashboard</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-ab-test-analysis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-inventory-stockout-analysis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-python-marketing-attribution</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-support-sla-analysis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/case-studies/data-analyst-case-study-data-quality-reconciliation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

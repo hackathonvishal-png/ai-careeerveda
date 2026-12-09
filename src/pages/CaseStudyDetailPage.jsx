@@ -1,6 +1,6 @@
 import {useEffect} from "react";
 import {Link, Navigate, useParams} from "react-router-dom";
-import caseStudies from "../data/productManagementCaseStudies";
+import caseStudies from "../data/caseStudies";
 import {caseStudyMeta, composeTitle} from "../config/pageMeta";
 import {absoluteUrl, OG_IMAGE} from "../config/siteMeta";
 import {applySeo} from "../lib/seoTags";
@@ -43,7 +43,8 @@ const CaseStudyDetailPage = () => {
 
   if (!caseStudy) return <Navigate to="/case-studies" replace />;
 
-  const related = caseStudies.filter((item) => item.id !== caseStudy.id).slice(0, 3);
+  const related = caseStudies.filter((item) => item.id !== caseStudy.id && item.category === caseStudy.category).slice(0, 3);
+  const practiceLabel = caseStudy.category === "Product Management" ? "PM Practice Case Study" : `${caseStudy.category} Practice Case Study`;
   return (
     <main className="spline-page page-shell blog-article case-study-article">
       <article className="ba-shell">
@@ -58,7 +59,7 @@ const CaseStudyDetailPage = () => {
         <div className="ba-layout">
           <div className="ba-col">
             <header className="ba-head">
-              <span className="ba-tag">PM Practice Case Study · {caseStudy.caseType}</span>
+              <span className="ba-tag">{practiceLabel} · {caseStudy.caseType}</span>
               <h1>{caseStudy.title}</h1>
               <div className="ba-meta">
                 <span className="ba-author">{caseStudy.author}</span>
@@ -95,6 +96,7 @@ const CaseStudyDetailPage = () => {
                 <section key={section.heading} id={slugify(section.heading)}>
                   <h2>{section.heading}</h2>
                   {section.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  {section.code && <pre className="case-study-code"><code>{section.code}</code></pre>}
                 </section>
               ))}
               <aside className="ba-highlights" id="case-study-takeaways">
@@ -124,7 +126,7 @@ const CaseStudyDetailPage = () => {
         <section className="ba-related" aria-labelledby="case-study-related-title">
           <div className="ba-related-head">
             <p className="ba-eyebrow">Keep practising</p>
-            <h2 id="case-study-related-title">More PM case studies</h2>
+            <h2 id="case-study-related-title">More {caseStudy.category === "Product Management" ? "PM" : caseStudy.category} case studies</h2>
           </div>
           <div className="ba-related-grid">
             {related.map((item) => (

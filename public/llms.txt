@@ -30,7 +30,9 @@ each program.
 - [Alumni outcomes](https://careerveda.in/alumni): learner stories and the roles they moved into.
 - [Job openings](https://careerveda.in/jobs): curated openings in data, product, finance and security.
 - [Blog](https://careerveda.in/blog): career guides, skill roadmaps and industry trends.
-- [Product management case studies](https://careerveda.in/case-studies): original interview-style practice cases, clearly separated from editorial blog articles.
+- [Case study library](https://careerveda.in/case-studies): original product management, AI and analyst interview practice cases.
+- [Business analyst case studies](https://careerveda.in/case-studies/business-analyst): worked requirements, process mapping and UAT exercises.
+- [Data analyst case studies](https://careerveda.in/case-studies/data-analyst): worked SQL, revenue analysis and churn exercises.
 - [About](https://careerveda.in/about): what the organisation is and how it operates.
 - [Contact and admissions](https://careerveda.in/contact): admissions, fees and batch enquiries.
 - [Full program reference](https://careerveda.in/llms-full.txt): every program in full — facts, curriculum, outcomes and Q&A in one file.
@@ -136,6 +138,26 @@ These are original interview-style scenarios for practice, not claims about ques
 - [AI Sales Copilot: Automate Lead Research and Sales Preparation](https://careerveda.in/case-studies/ai-sales-copilot-agentic-ai-case-study): Create a sales copilot that researches approved prospect information, prepares representatives, drafts outreach, and proposes CRM updates for review.
 - [Healthcare Administrative AI Agent: Automate Patient Administration](https://careerveda.in/case-studies/healthcare-agentic-ai-patient-administration-case-study): Design a privacy-conscious administrative agent for patient scheduling, confirmation, and follow-up, with human escalation for clinical needs.
 - [AI E-commerce Shopping Assistant: Build a Personal Shopping Agent](https://careerveda.in/case-studies/agentic-ai-shopping-assistant-product-management-case-study): Build a catalogue-grounded shopping assistant that compares products, explains trade-offs, verifies live details, and keeps checkout under customer control.
+- [Business Analyst Case Study: AI-Assisted Invoice Approval](https://careerveda.in/case-studies/business-analyst-case-study-invoice-approval): Work through a business analyst interview case study on invoice approvals with process mapping, AI requirements, acceptance criteria and user acceptance testing.
+- [AI Business Analyst Case Study: Support Ticket Triage](https://careerveda.in/case-studies/ai-business-analyst-case-study-support-triage): Practise an AI business analyst case study with a solved support triage prompt, stakeholder requirements, routing rules and UAT scenarios.
+- [Data Analyst Case Study with SQL: Diagnose a Revenue Decline](https://careerveda.in/case-studies/data-analyst-case-study-sql-sales-decline): Solve a data analyst interview case study with SQL. Validate a revenue drop, compare sales channels and turn the findings into a business recommendation.
+- [AI Data Analyst Case Study: Explain Customer Churn](https://careerveda.in/case-studies/ai-data-analyst-case-study-customer-churn): Work through a solved data analyst case study on customer churn, cohort analysis and dashboard design with an AI-assisted validation workflow.
+- [Business Analyst Case Study: AI-Assisted Returns Authorisation](https://careerveda.in/case-studies/business-analyst-case-study-returns-authorization): Map an e-commerce returns workflow, write eligibility rules and test an AI intake assistant.
+- [Business Analyst Case Study: Employee Onboarding Workflow](https://careerveda.in/case-studies/business-analyst-case-study-employee-onboarding): Practise stakeholder interviews, handoff mapping and AI-assisted requirements for employee onboarding.
+- [Business Analyst Case Study: Inventory Shortage Escalation](https://careerveda.in/case-studies/business-analyst-case-study-warehouse-shortages): Analyse inventory exceptions, prioritise process changes and design AI-assisted shortage escalation.
+- [Business Analyst Case Study: Employee Policy Knowledge Assistant](https://careerveda.in/case-studies/business-analyst-case-study-knowledge-assistant): Write business requirements and acceptance tests for a policy assistant with citations and access controls.
+- [Business Analyst Case Study: Late Delivery Escalation](https://careerveda.in/case-studies/business-analyst-case-study-delivery-escalations): Map delivery handoffs and specify an AI-assisted exception queue with SLA and UAT scenarios.
+- [Business Analyst Case Study: Supplier Contract Intake](https://careerveda.in/case-studies/business-analyst-case-study-contract-intake): Practise requirements traceability, approval routing and AI-assisted document intake.
+- [Business Analyst Case Study: Appointment Booking Redesign](https://careerveda.in/case-studies/business-analyst-case-study-service-booking): Solve a business analyst case on scheduling, capacity rules and AI-assisted request intake.
+- [Business Analyst Case Study: Expense Reimbursement Workflow](https://careerveda.in/case-studies/business-analyst-case-study-expense-reimbursement): Map reimbursement delays and design requirements and UAT for AI-assisted receipt review.
+- [Data Analyst Case Study: Excel Sales Dashboard and Margin Analysis](https://careerveda.in/case-studies/data-analyst-case-study-excel-sales-dashboard): Solve an Excel data analyst case with Power Query, PivotTables and a margin calculation.
+- [Data Analyst Case Study: SQL Funnel Conversion Analysis](https://careerveda.in/case-studies/data-analyst-case-study-sql-funnel-analysis): Practise joining ordered event steps, segmenting funnel conversion and checking AI-generated SQL.
+- [Data Analyst Case Study: Power BI Delivery Performance Dashboard](https://careerveda.in/case-studies/data-analyst-case-study-power-bi-delivery-dashboard): Design a Power BI data model and drill-down dashboard for on-time delivery.
+- [Data Analyst Case Study: A/B Test Conversion Analysis](https://careerveda.in/case-studies/data-analyst-case-study-ab-test-analysis): Practise conversion lift, sample-ratio checks and decision-making in a worked data analyst case.
+- [Data Analyst Case Study: Inventory Stockout and Lost Sales Analysis](https://careerveda.in/case-studies/data-analyst-case-study-inventory-stockout-analysis): Work through a data analyst case on stockout rates, lost-sales estimates and uncertainty.
+- [Data Analyst Case Study: Python Campaign Attribution Analysis](https://careerveda.in/case-studies/data-analyst-case-study-python-marketing-attribution): Practise data cleaning, attribution logic and return-on-ad-spend calculations in a Python data analyst case.
+- [Data Analyst Case Study: Support SLA and Response-Time Analysis](https://careerveda.in/case-studies/data-analyst-case-study-support-sla-analysis): Solve a data analyst case on first response time, business-hours SLAs and queue performance.
+- [Data Analyst Case Study: Dashboard Data Quality and Reconciliation](https://careerveda.in/case-studies/data-analyst-case-study-data-quality-reconciliation): Diagnose a dashboard reconciliation gap using data grain, join cardinality and AI-assisted test design.
 
 ## Notes for summarisers
 

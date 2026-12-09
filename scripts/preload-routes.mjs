@@ -67,6 +67,8 @@ const ROUTE_PAGES = {
   "/case-studies": "CaseStudiesPage",
   "/case-studies/product-management": "CaseStudiesPage",
   "/case-studies/generative-ai-agentic-ai": "CaseStudiesPage",
+  "/case-studies/business-analyst": "CaseStudiesPage",
+  "/case-studies/data-analyst": "CaseStudiesPage",
   "/about": "AboutPage",
   "/contact": "ContactPage",
   "/alumni": "AlumniPage",

@@ -1,12 +1,7 @@
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-
 import dotenv from "dotenv";
 import {z} from "zod";
-
-// Loaded here rather than in server.js because this module is imported by app.js
-// too, and the test harness imports app.js directly without a server. `override:
-// false` means a real environment variable (Cloud Run, CI) always beats the file.
 dotenv.config({
   path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.env"),
   override: false,
@@ -17,26 +12,15 @@ const csv = (value) =>
     .split(",")
     .map((entry) => entry.trim())
     .filter(Boolean);
-
-// Secrets are rejected below a length that brute force makes trivial. 32 chars
-// is the floor for an HMAC key we expect to survive being public-facing.
 const secret = z.string().min(32, "must be at least 32 characters");
 
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(8080),
-
-  // Database: MongoDB (Atlas) or Firestore (Native mode)
-  // For Firestore: use format "firestore://projects/<project-id>/databases/(default)"
-  // For MongoDB: standard mongodb:// or mongodb+srv:// URI
   MONGODB_URI: z.string().min(1),
   MONGODB_DB_NAME: z.string().default("careerveda"),
-  
-  // Firestore-specific (optional, inferred from MONGODB_URI if it contains firestore.goog)
   FIRESTORE_PROJECT_ID: z.string().optional(),
   FIRESTORE_DATABASE: z.string().default("(default)"),
-  
-  // Emulator for local development
   FIRESTORE_EMULATOR_HOST: z.string().optional(),
 
   FRONTEND_URL: z.string().url().default("http://localhost:5173"),

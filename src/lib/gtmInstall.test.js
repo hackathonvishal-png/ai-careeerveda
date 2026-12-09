@@ -1,8 +1,3 @@
-// index.html is the template for the SPA and for every prerendered route, so a
-// single GTM tag there covers the whole site. These guards stop a future edit
-// from duplicating the tag, reintroducing a second dataLayer stub, or loading
-// GA4 twice (directly and from the container).
-
 import {readFileSync} from "node:fs";
 import path from "node:path";
 import {describe, expect, it} from "vitest";
@@ -43,15 +38,11 @@ describe("Google Tag Manager installation", () => {
     expect(head).toContain('gtag("config", "G-1P67KR40MJ", {send_page_view: false})');
     expect(head.match(/gtag\/js\?id=G-1P67KR40MJ/g)).toHaveLength(1);
     expect(head.indexOf("GTM-KMLHFSW4")).toBeLessThan(head.indexOf("gtag/js?id=G-"));
-    // If someone adds a GA4 tag to the container, this guard prevents the
-    // direct loader from firing a second copy of gtag.js.
     expect(head).toContain('script[src*="gtag/js?id=G-"]');
   });
 
   it("loads GA4 for every visitor, not only after an interaction", () => {
     expect(head).toContain('document.addEventListener("DOMContentLoaded", boot, {once: true})');
-    // Waiting for a click/key press or a 30-second timer silently dropped
-    // everyone who bounced without touching the page.
     expect(head).not.toContain("pointerdown");
     expect(head).not.toContain("setTimeout(boot, 30000)");
   });

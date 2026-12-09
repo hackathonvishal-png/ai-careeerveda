@@ -1,13 +1,5 @@
 import {socialLinks} from "../../config/externalLinks.js";
 import {ORGANISATION} from "../../config/siteMeta.js";
-
-/* Serializable copy for the Product Management cinematic page.
-   Every value here can be overridden from Admin → Programs → Cinematic page.
-   Icons and artwork are stored as tokens, never React components, so the object
-   is safe to keep in Mongo and to edit as JSON in the panel. Live facts (batch,
-   seats, modules, salary bands, images) stay on the programme record and are
-   re-applied by productManagement.js after an override is merged. */
-
 const socialHref = (id) => socialLinks.find((link) => link.id === id)?.href || "";
 
 const channels = [

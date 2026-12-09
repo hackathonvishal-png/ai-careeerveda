@@ -46,6 +46,8 @@ const EXACT_ROUTES = {
   "/case-studies/": loadCaseStudiesPage,
   "/case-studies/product-management": loadCaseStudiesPage,
   "/case-studies/generative-ai-agentic-ai": loadCaseStudiesPage,
+  "/case-studies/business-analyst": loadCaseStudiesPage,
+  "/case-studies/data-analyst": loadCaseStudiesPage,
   "/about": loadAboutPage,
   "/contact": loadContactPage,
   "/alumni": loadAlumniPage,
@@ -68,6 +70,8 @@ export const loaderForPath = (pathname) => {
   // /programs/:slug — one chunk shared by every program page.
   if (/^\/programs\/[^/]+\/?$/.test(pathname)) return loadProgramDetailPage;
   if (/^\/blog\/[^/]+\/?$/.test(pathname)) return loadBlogDetailPage;
+  const caseStudyLibrary = EXACT_ROUTES[pathname.replace(/\/$/, "")];
+  if (pathname.startsWith("/case-studies/") && caseStudyLibrary) return caseStudyLibrary;
   if (/^\/case-studies\/[^/]+\/?$/.test(pathname)) return loadCaseStudyDetailPage;
   return null;
 };

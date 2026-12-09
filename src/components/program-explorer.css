@@ -17,12 +17,6 @@
   filter: blur(8px);
   pointer-events: none;
 }
-
-/* ── Explorer shell ──────────────────────── */
-
-/* The studio frame: rail + detail card + highlights panel, softened to the
-   reference's quiet panels — a hairline border, a light card and a very subtle
-   shadow instead of glass and a 34px ring. */
 .program-explorer {
   position: relative;
   z-index: 1;
@@ -40,8 +34,6 @@
   isolation: isolate;
   transform: translateZ(0);
 }
-
-/* ── Sidebar (rail) ──────────────────────── */
 
 .program-sidebar {
   min-height: 780px;
@@ -199,9 +191,6 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-
-/* ── Detail card ─────────────────────────── */
-
 .program-detail-card {
   position: relative;
   min-height: 780px;
@@ -243,7 +232,6 @@
   flex: 1;
 }
 
-/* ── Topline ─────────────────────────────── */
 
 .program-card-topline {
   display: flex;
@@ -276,9 +264,6 @@
   background: #f8fafc;
   color: #1d4ed8;
 }
-
-/* ── Head ────────────────────────────────── */
-
 .program-detail-head {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -301,18 +286,12 @@
   max-width: 700px;
   margin: 6px 0 10px;
   color: #102a5c;
-  /* The title column sits beside the image; at 2.4rem "Management" split
-     mid-word ("Managemen / t"). */
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
-
-/* Two-tone accent — "PG Program in <teal>Product Management</teal>". The rule
-   targets the span itself, so it wins over the parent h2's colour even when a
-   theme layer forces that colour with !important. */
 .program-accent {
   color: #2563eb;
 }

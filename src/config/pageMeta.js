@@ -62,9 +62,9 @@ export const pageMeta = {
       "Career guides, skill trends, interview preparation and learning roadmaps for data science, generative AI, analytics, product management and investment banking.",
   },
   "/case-studies": {
-    title: "Product & AI Case Studies for PM Interviews",
+    title: "Interview Case Studies for Product, AI & Analyst Roles",
     description:
-      "Practice product manager interview questions with case studies on product strategy, metrics, Generative AI, RAG and agentic AI in a focused library.",
+      "Explore worked interview case studies for product managers, business analysts and data analysts, including SQL, requirements, generative AI and agentic AI.",
   },
   "/case-studies/product-management": {
     title: "Product Management Case Studies & Interview Questions",
@@ -75,6 +75,16 @@ export const pageMeta = {
     title: "Generative AI & Agentic AI Product Interview Case Studies",
     description:
       "Practice product interview questions on Generative AI and Agentic AI, including RAG, AI assistants, research agents, coding agents and workflow automation.",
+  },
+  "/case-studies/business-analyst": {
+    title: "Business Analyst Case Studies with Solutions",
+    description:
+      "Practise business analyst interview case studies with worked solutions for requirements gathering, process mapping, AI workflows and user acceptance testing.",
+  },
+  "/case-studies/data-analyst": {
+    title: "Data Analyst Case Studies with SQL and Solutions",
+    description:
+      "Practise data analyst interview case studies with worked SQL, revenue analysis, customer churn and AI-assisted validation examples.",
   },
   "/about": {
     title: "About Us — AI-Powered EdTech Platform",

@@ -47,7 +47,7 @@ const {SITE_URL, SITE_NAME, ORGANISATION} = await load("src/config/siteMeta.js")
 // (it is during the Docker build); static catalogue otherwise.
 const programCatalog = await loadLivePrograms();
 const {default: blogPosts} = await load("src/data/blogPosts.js");
-const {default: caseStudies} = await load("src/data/productManagementCaseStudies.js");
+const {default: caseStudies} = await load("src/data/caseStudies.js");
 // src/data/faqs.js, not siteData.js: siteData re-exports partnerLogos.js, which
 // uses Vite's import.meta.glob and cannot be executed by node. See the note at
 // the top of src/data/faqs.js.
@@ -156,7 +156,9 @@ ${programLines.join("\n")}
 - [Alumni outcomes](${url("/alumni")}): learner stories and the roles they moved into.
 - [Job openings](${url("/jobs")}): curated openings in data, product, finance and security.
 - [Blog](${url("/blog")}): career guides, skill roadmaps and industry trends.
-- [Product management case studies](${url("/case-studies")}): original interview-style practice cases, clearly separated from editorial blog articles.
+- [Case study library](${url("/case-studies")}): original product management, AI and analyst interview practice cases.
+- [Business analyst case studies](${url("/case-studies/business-analyst")}): worked requirements, process mapping and UAT exercises.
+- [Data analyst case studies](${url("/case-studies/data-analyst")}): worked SQL, revenue analysis and churn exercises.
 - [About](${url("/about")}): what the organisation is and how it operates.
 - [Contact and admissions](${url("/contact")}): admissions, fees and batch enquiries.
 - [Full program reference](${url("/llms-full.txt")}): every program in full — facts, curriculum, outcomes and Q&A in one file.

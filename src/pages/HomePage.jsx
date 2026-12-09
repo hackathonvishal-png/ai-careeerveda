@@ -5,10 +5,9 @@ import DeferUntilVisible from "../components/DeferUntilVisible";
 import { Reveal, StaggerGroup, StaggerItem } from "../components/motionPrimitives";
 import { useCinematicInteractions } from "../hooks/useCinematicInteractions";
 import { stats, faqs as staticFaqs } from "../data/siteData";
-import { onlineCourses } from "../data/onlineCourses";
 import { useContentList } from "../hooks/useContent";
 import { adaptFaq, adaptAlumniReview } from "../lib/contentAdapters";
-import { courseCollectionSchema, faqSchema, useJsonLd } from "../lib/structuredData";
+import { faqSchema, useJsonLd } from "../lib/structuredData";
 import BrandWord from "../components/BrandWord";
 import "../components/SplineLanding.css";
 import "../components/careerveda-hero-refinement.css";
@@ -16,7 +15,6 @@ import "../components/cinematic-interactions.css";
 import "../components/shape-grid.css";
 import "./HomePage.css";
 import "../components/website-new-theme.css";
-import OnlineCourses from "../components/OnlineCourses";
 
 /* Only the hero is above the fold. Everything below it is split out and fetched
    as the reader approaches it, so the first paint is the hero and the navigation
@@ -99,10 +97,6 @@ const HomePage = () => {
   // Built from `faqs`, not staticFaqs, so an answer edited in the admin panel
   // updates the markup with the page instead of the two drifting apart.
   useJsonLd("ld-faq", faqs.length ? faqSchema(faqs) : null);
-  // The certificate section's course list, as an ItemList of Course entries.
-  // Built from the same array the section renders, so the markup a crawler
-  // reads cannot describe a course the page does not show.
-  useJsonLd("ld-online-courses", courseCollectionSchema(onlineCourses));
   // The outcome strip is the alumni collection, filtered to the stories an admin
   // ticked "Featured". The full set still lives on /alumni; this is a chosen
   // few, not a listing, because a home page that prints all seventeen is a
@@ -189,13 +183,6 @@ const HomePage = () => {
       <DeferUntilVisible className="home-defer-press">
         <PressSection />
       </DeferUntilVisible>
-
-      {/* Eager, not deferred: Googlebot renders the page but does not scroll it
-          the way a reader does, so a section gated on intersection can be
-          missing from the document Google indexes. The component is light — no
-          animation library, one small stylesheet — and the build's snapshot
-          step writes the same markup for crawlers that do not run JS. */}
-      <OnlineCourses />
 
       <section id="consultation" className="consultation-section">
         {/* Copy and form now share a single unified panel/background instead of

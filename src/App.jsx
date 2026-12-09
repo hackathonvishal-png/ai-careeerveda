@@ -302,6 +302,8 @@ const App = () => {
           <Route path="/case-studies" element={<CaseStudiesPage />} />
           <Route path="/case-studies/product-management" element={<CaseStudiesPage />} />
           <Route path="/case-studies/generative-ai-agentic-ai" element={<CaseStudiesPage />} />
+          <Route path="/case-studies/business-analyst" element={<CaseStudiesPage />} />
+          <Route path="/case-studies/data-analyst" element={<CaseStudiesPage />} />
           <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
