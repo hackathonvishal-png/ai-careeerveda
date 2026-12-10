@@ -537,6 +537,18 @@
   }
 }
 
+/* ── Narrow phones (≤ 400px) ────────────────────────────────────────────────
+   The metrics panel is two columns on mobile. At the 36px display size the
+   widest figure ("13,000+") is ~142px, while a half-width cell at 320–380px is
+   only ~118–140px — the number painted over the next column ("13,000+900+").
+   Scale the figures with the viewport so the widest one always fits its cell;
+   the labels keep their size and continue to wrap. */
+@media (max-width: 400px) {
+  .learner-metric dd {
+    font-size: clamp(1.4rem, 7.6vw, 2.25rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .learner-story--secondary .learner-story-inner,
   .learner-story--featured .learner-story-inner {

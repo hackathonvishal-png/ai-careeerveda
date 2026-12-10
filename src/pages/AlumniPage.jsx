@@ -10,6 +10,7 @@ import {cdnImage} from "../lib/imageCdn";
 import BrandLogo from "../components/BrandLogo";
 import BrandWord from "../components/BrandWord";
 import {trackApplyNow} from "../lib/analytics";
+import "./AlumniPage.css";
 
 // The dome gallery renders every alumni portrait at once and drags them around in
 // 3D; the partner trail runs its own GSAP loop. Both sit well below the hero.
@@ -36,7 +37,7 @@ const AlumniPage = () => {
   });
 
   return (
-    <main className="spline-page page-shell">
+    <main className="spline-page page-shell alumni-page">
       <PageHero
         eyebrow="Alumni Network"
         title={<>A community that keeps <span className="accent">growing together</span></>}

@@ -92,6 +92,9 @@
   width: 100%;
   min-height: 62px;
   padding: 12px;
+  /* Keep the full card height when the rail has to scroll (short landscape
+     viewports): without this the buttons compress and their titles overlap. */
+  flex-shrink: 0;
   border: 1px solid transparent;
   border-radius: 14px;
   background: transparent;

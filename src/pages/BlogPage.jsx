@@ -38,7 +38,7 @@ const BlogPage = () => {
   const filtered = active === "All" ? blogPosts : blogPosts.filter((p) => p.category === active);
 
   return (
-    <main className="spline-page page-shell">
+    <main className="spline-page page-shell blog-page">
       <PageHero
         eyebrow="Our Blog"
         title={<>Insights from <span className="accent">CareerVeda</span></>}

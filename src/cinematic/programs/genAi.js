@@ -9,12 +9,6 @@ import {
   toSerializableCopy,
   withFallback,
 } from "./cinematicCopy";
-
-/* The Gen AI & Agentic AI flagship keeps its hand-written cinematic voice, but
-   it now goes through the same admin-override pipeline as every other
-   cinematic programme: `cinematic` from the record is merged section by section,
-   then the facts printed on the page are re-applied from the record itself. */
-
 const fallbackProgram = getProgram("gen-ai-agentic-ai");
 const serialisableCopy = toSerializableCopy(genAiContent);
 const ROLE_FACT_KEYS = [
@@ -115,9 +109,6 @@ export const buildGenAiContent = (program = fallbackProgram) => {
   };
 
   const content = applyOverrides(base, record.cinematic);
-
-  // Facts win again after the merge. The roadmap, credo and module story stay
-  // editable; the batch, seats, image, icons and structural numbers do not.
   content.hero.ariaLabel = record.title;
   content.hero.stats = base.hero.stats;
   content.hero.metaRight = record.nextBatch ? `Next batch · ${record.nextBatch}` : genAiContent.hero.metaRight;

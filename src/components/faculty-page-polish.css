@@ -80,3 +80,13 @@ body #faculty.dark-section {
     padding-top: 68px;
   }
 }
+
+/* Phones: the page already offsets the fixed header, so the navbar-clearance
+   padding above the "What Makes CareerVeda Different?" eyebrow reads as a
+   67–75px dead band under the header. Same phone lead-in as the Programs and
+   Alumni routes; the 981px+ spacing is untouched. */
+@media (max-width: 768px) {
+  body #faculty.dark-section {
+    padding-top: clamp(24px, 4.5vw, 34px) !important;
+  }
+}

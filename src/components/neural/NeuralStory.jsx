@@ -161,7 +161,12 @@ const NeuralStory = () => {
   useEffect(() => {
     if (!mode.cinematic) return undefined;
     const mm = gsap.matchMedia();
-    mm.add(MQ_MOTION, () => {
+    // One context per side of the 899px layout switch, not a single context
+    // for motion alone. The timeline bakes the narrow layout's from-values (no
+    // x offsets) when it is built, so crossing the breakpoint used to keep
+    // desktop slide offsets on the phone copy. Rebuilding on the crossing
+    // re-reads them for the layout that is actually on screen.
+    const build = () => {
       buildTimeline(trackRef.current, look, flow.state);
       return () => {
         // Defensive clear on top of mm.revert(): switching to reduced motion
@@ -173,7 +178,9 @@ const NeuralStory = () => {
           el.style.removeProperty("filter");
         });
       };
-    });
+    };
+    mm.add(`(min-width: 900px) and ${MQ_MOTION}`, build);
+    mm.add(`(max-width: 899px) and ${MQ_MOTION}`, build);
     // The page grew when this chunk arrived; re-measure every trigger.
     ScrollTrigger.refresh();
     return () => mm.revert();

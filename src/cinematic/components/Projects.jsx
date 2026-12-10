@@ -65,9 +65,6 @@ const GalleryCard = ({project, index, state, category}) => {
         <span className="ga-gallery-num">{num}</span>
         <h3>{project.name}</h3>
       </div>
-      <span className="ga-gallery-cta">
-        View project <em aria-hidden="true">→</em>
-      </span>
       <span className="ga-gallery-edge" aria-hidden="true" />
     </div>
   );

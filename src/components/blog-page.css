@@ -253,3 +253,12 @@
     padding: 18px;
   }
 }
+
+/* Phones: the page already offsets the fixed header, so the shared page-hero
+   reservation (clamp(120px, 15vw, 190px)) leaves a ~119px dead band above the
+   "Our Blog" eyebrow. Same phone lead-in as Programs, Alumni and Faculty. */
+@media (max-width: 768px) {
+  .blog-page .page-hero {
+    padding-top: clamp(24px, 4.5vw, 34px) !important;
+  }
+}

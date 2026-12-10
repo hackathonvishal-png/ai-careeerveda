@@ -1,8 +1,3 @@
-/*
-  Programs route responsive corrections;
-  This file is loaded only by ProgramsPage and deliberately overrides the older
-  component breakpoints without changing desktop behaviour or content logic;
-*/
 
 @media (max-width: 980px) {
   .program-showcase-section {
@@ -10,16 +5,13 @@
   }
 
   .program-showcase-section > .section-heading {
-    width: 100%; /* the section-block already applies the site gutter */
+    width: 100%;
     margin-inline: auto;
   }
 
   .program-explorer {
     margin-top: 28px;
   }
-
-  /* A one-item rail is navigation theatre. Let the actual program card use the
-     space until more published records exist. */
   .program-explorer:has(.program-track-item:only-child) {
     grid-template-columns: 1fr;
   }
@@ -129,7 +121,9 @@
   }
 
   .program-track-item {
-    min-width: min(80vw, 280px);
+    /* No min-width: at this width the rail is vertical (the horizontal
+       min-width rule belongs to the ≤880px swipe rail). 280px inside a 240px
+       sidebar cut ~34-70px off every title. */
     padding: 10px;
     border-radius: 16px;
   }
@@ -398,8 +392,6 @@
     font-size: 0.85rem;
     min-height: 46px;
   }
-
-  /* Recommended courses: slightly tighter */
   .recommended-courses-section {
     margin-top: 48px;
   }
@@ -504,13 +496,9 @@
   .project-number span {
     font-size: clamp(18px, 3.5vw, 22px);
   }
-
-  /* Footer */
   .site-footer {
     padding-bottom: 80px;
   }
-
-
 @media (max-width: 680px) {
   .program-showcase-section {
     padding-top: 78px !important;
@@ -521,9 +509,21 @@
     text-align: left;
   }
 
-  .program-showcase-section > .section-heading :is(h1, h2) {
-    font-size: clamp(2rem, 10vw, 3rem);
-    line-height: 1.02;
+  body .program-showcase-section > .section-heading :is(h1, h2) {
+    /* The global stability sheet pins every section h1 to 30–44px with
+       !important. This body-prefixed rule out-specifies it for the programs
+       page only, so the long two-line headline can breathe on a phone instead
+       of stacking into five cramped lines. */
+    font-size: clamp(1.7rem, 7.8vw, 2.4rem) !important;
+    line-height: 1.14 !important;
+    letter-spacing: -0.02em !important;
+    text-wrap: balance;
+  }
+
+  body .program-showcase-section > .section-heading p:last-child {
+    font-size: 0.95rem;
+    line-height: 1.68;
+    max-width: 46ch;
   }
 
   .program-explorer {
@@ -1544,5 +1544,77 @@
   .program-showcase-section .program-meta-item small {
     font-size: 0.66rem;
     letter-spacing: 0.03em;
+  }
+}
+
+/* Phone lead-in. The page already clears the sticky header, so the route's old
+   navbar-clearance padding (78–100px, still set in several breakpoints above)
+   reads as a dead band between the header's "Enroll Now" and the "Discover
+   CareerVeda Learning Pathways" label. Keep a normal editorial lead-in on
+   phones only; tablet/desktop spacing is untouched. */
+@media (max-width: 680px) {
+  .program-showcase-section {
+    padding-top: clamp(24px, 4.5vw, 34px) !important;
+  }
+}
+
+/* Keep the three-column explorer comfortable on laptop widths. */
+@media (min-width: 1200px) and (max-width: 1799px) {
+  .program-explorer {
+    grid-template-columns: 236px minmax(0, 1fr) 228px;
+    gap: 22px;
+    padding: 14px;
+  }
+
+  .program-sidebar {
+    padding: 14px;
+  }
+
+  .program-detail-card {
+    padding: 24px;
+  }
+}
+
+/* Four KPI tiles need ~165px each for "MENTORSHIP" at 0.08em tracking. Below
+   1400px the detail card only supplies ~130-150px per tile, which split the
+   label mid-word; stack them 2×2 instead (the same shape phones use). */
+@media (max-width: 1399px) {
+  .program-showcase-section .program-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The active rail card slides 4-6px to the right; the rail's scroll container
+   otherwise clips the card's right edge. Give it that little runway without
+   changing the rail width. (The horizontal swipe rail only exists ≤880px.) */
+@media (min-width: 881px) {
+  .program-track-list {
+    padding-right: 6px;
+  }
+}
+
+/* Align the cards while keeping the detail sections together. */
+@media (min-width: 881px) {
+  .program-showcase-section .program-detail-card {
+    --program-card-section-space: clamp(12px, 1.2vw, 16px);
+    min-height: 0;
+  }
+
+  .program-showcase-section :is(.program-card-topline, .program-detail-head, .program-kpi-strip, .program-tabs) {
+    margin-bottom: var(--program-card-section-space);
+  }
+
+  .program-showcase-section .program-detail-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--program-card-section-space);
+  }
+
+  .program-showcase-section .program-head-aside {
+    width: 100%;
+  }
+
+  .program-showcase-section .program-head-media img {
+    aspect-ratio: 16 / 9;
+    max-height: 360px;
   }
 }

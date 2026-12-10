@@ -187,9 +187,6 @@ export const useContentMap = (resource, {fallback = {}, adapt, toMap} = {}) => {
 
     fetchList(resource, {signal: controller.signal}).then(({reachable, items: records}) => {
       if (controller.signal.aborted) return;
-
-      // Answered either way — an unreachable server is still a settled question
-      // for the purpose of "should this page keep waiting?".
       setAnswered(true);
       if (!reachable) return;
 

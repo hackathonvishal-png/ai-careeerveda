@@ -1,7 +1,3 @@
-/* NeuralStory: the midnight scroll stage under the home hero. Everything is
-   under .ns. Two layouts share one DOM: .ns--cinematic (sticky stage, beats
-   layered over the canvas, GSAP drives their opacity) and .ns--static (phones
-   and reduced motion: canvas, then the beats stacked as ordinary content). */
 
 .ns {
   --ns-night: #040a1c;
@@ -32,8 +28,6 @@
 .ns-beat,
 .ns-laptop { min-width: 0; }
 
-/* Cinematic: the midnight and the brain are NeuralFlow's shared stage behind
-   this one, so here it is only the layer the copy sits on. */
 .ns--static .ns-stage {
   background:
     radial-gradient(ellipse 55% 60% at 50% 50%, #0d2152 0%, rgba(13, 33, 82, 0) 70%),
@@ -53,11 +47,9 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
-
-/* The page dissolves into midnight above the stage and back out below it. */
 .ns-fade {
   height: 160px;
-  /* Through blue rather than grey on the way between navy and white. */
+ 
   background: linear-gradient(var(--ns-night), rgba(29, 78, 216, 0.22) 60%, transparent);
 }
 
@@ -221,11 +213,18 @@
 }
 
 .ns--cinematic .ns-beat--open {
-  left: 50%;
+  /* Centre with insets, NOT `left: 50%` + `translate: -50%`. GSAP folds that
+     percentage into the inline transform it writes and re-applies it on every
+     refresh; after a live resize (or device-toolbar switch) into the phone
+     layout the beat kept a half-width offset and its copy was sliced off the
+     left edge. Insets leave GSAP nothing to carry across breakpoints. */
+  left: 7vw;
+  right: 7vw;
   bottom: 12vh;
-  width: min(820px, 86vw);
+  width: auto;
+  max-width: 820px;
+  margin-inline: auto;
   text-align: center;
-  translate: -50% 0;
 }
 
 .ns--cinematic .ns-beat--approach,
@@ -244,14 +243,18 @@
 }
 
 .ns--cinematic .ns-beat--device {
-  left: 50%;
+  left: 0;
+  right: 0;
   top: 50%;
   display: grid;
   justify-items: center;
   gap: 28px;
   width: min(760px, 58vw, 92vh);
+  margin-inline: auto;
   text-align: center;
-  translate: -50% -46%;
+  /* Vertical centring only: an x percentage here gets folded into GSAP's
+     inline transform and survives a resize into the phone layout. */
+  translate: 0 -46%;
   perspective: 1600px;
 }
 
@@ -400,7 +403,7 @@
     width: min(calc(100% - 1.5rem), 32.5rem);
     max-width: calc(100% - 1.5rem);
     gap: clamp(0.75rem, 3vh, 1.25rem);
-    translate: -50% -50%;
+    translate: 0 -50%;
   }
 
   .ns--cinematic .ns-beat--device .ns-copy {

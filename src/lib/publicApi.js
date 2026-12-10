@@ -1,44 +1,11 @@
-// The public site's one door to the backend.
-//
-// Everything the admin panel publishes reaches the browser through here:
-// /api/v1/public/<resource> is the same registry (backend/src/config/resources.js)
-// the admin CRUD routes are built from, so a resource that exists in the panel
-// exists here without a second list to keep in step.
-//
-// No credentials, no tokens. These are cacheable GETs of published content —
-// the one exception is submitLead, which is the API's only unauthenticated
-// write and is rate-limited server-side.
-
-// In dev the site calls the Vite server same-origin and Vite proxies /api to the
-// backend (see vite.config.js). Production deployments are typically served
-// behind the same-origin /api proxy too, so default to /api/v1 unless an
-// explicit absolute API URL is provided.
 const DEFAULT_BASE = "/api/v1";
-
-// Trailing slashes are stripped so `${BASE}/public/programs` never doubles up.
 export const API_BASE = String(import.meta.env.VITE_PUBLIC_API_BASE_URL || DEFAULT_BASE).replace(
   /\/+$/,
   "",
 );
-
-// Admin-managed content (policies, programs, etc.) is served by the backend.
-// Keep this truthy with the default base so the site fetches live content instead
-// of silently rendering bundled static copies that can drift from the admin panel.
 export const isApiConfigured = Boolean(API_BASE);
 
-// A slow API must never hold a page hostage — the static fallback is already on
-// screen, so an unanswered request is simply abandoned.
 const TIMEOUT_MS = 8000;
-
-// Every read reports two different things, and conflating them is what makes a
-// deleted record refuse to disappear:
-//
-//   reachable: false  the server did not answer (down, CORS, offline, timeout).
-//                     We know nothing, so the caller keeps its static copy.
-//   reachable: true   the server answered. Its answer is the truth — including
-//                     "no such record" and "the list is empty", which is what an
-//                     admin unpublishing or deleting something looks like from
-//                     out here.
 const UNREACHABLE = {reachable: false, data: null};
 
 const requestJson = async (path, {params, signal} = {}) => {

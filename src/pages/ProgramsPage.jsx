@@ -62,7 +62,7 @@ const ProgramsPage = () => {
             selectors is the same (0,0,1) the bare `h2` had. */}
         <Reveal className="section-heading">
           <p className="section-label">Discover CareerVeda Learning Pathways</p>
-          <h1>Explore every career track through an interactive program studio.</h1>
+          <h1>Explore every career track </h1>
           <p>
             Choose a practical pathway across analytics, product, data science,
             investment banking, backend engineering, and generative AI.

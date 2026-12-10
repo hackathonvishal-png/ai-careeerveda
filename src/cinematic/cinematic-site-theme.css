@@ -1821,6 +1821,36 @@ stat tiles and job-card careers.
   font-weight: 400;
 }
 
+/* Phones (320–430px): the stat grid is two columns, so each tile is only about
+   half the screen. Trim the card inset and the label tracking instead of the
+   type size — the 11px --ga-fs-floor stays intact — so a long uppercase word
+   such as ASSIGNMENTS cannot force a column wider than the viewport. */
+@media (max-width: 430px) {
+  .ga-stats {
+    padding-inline: 1rem;
+  }
+
+  .ga-stat {
+    min-width: 0;
+    padding: 1.35rem 0.95rem 1.15rem;
+  }
+
+  .ga-stat-label {
+    overflow-wrap: break-word;
+    letter-spacing: 0.1em;
+  }
+
+  .ga-stat-note {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 330px) {
+  .ga-stat {
+    padding: 1.2rem 0.8rem 1.05rem;
+  }
+}
+
 /* ── Learning → numbered cards with chip index ────────────────────────────── */
 .ga-learning-index {
   display: inline-flex;

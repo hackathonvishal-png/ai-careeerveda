@@ -33,9 +33,6 @@ const Forbidden = () => (
   </div>
 );
 
-// Guards a route on the permission the server will check anyway. The point is
-// to show a clear 403 rather than let the screen mount and fill with failed
-// requests — not to be the security boundary, which lives in the API.
 const Guarded = ({permission, children}) => {
   const {can} = useAuth();
   if (permission && !can(permission)) return <Forbidden />;
@@ -45,8 +42,6 @@ const Guarded = ({permission, children}) => {
 const Shell = () => {
   const {admin, restoring, signOut} = useAuth();
 
-  // Neither signed in nor signed out yet. Rendering the login form here would
-  // flash it at someone whose session is about to be restored.
   if (restoring) {
     return (
       <div className="boot" role="status" aria-live="polite">
@@ -57,10 +52,6 @@ const Shell = () => {
   }
 
   if (!admin) return <Login />;
-
-  // The API refuses everything outside /auth until an account has two-factor
-  // on (MFA_ENROLLMENT_REQUIRED), so rather than mount screens full of 403s,
-  // enrolment is the only thing shown.
   if (admin.mfaRequired && !admin.mfaEnabled) {
     return (
       <main className="auth-screen">

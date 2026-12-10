@@ -2554,11 +2554,10 @@ body.ga-gallery-active .ga-burger {
 }
 
 /* Loaded after cinematic.css, so this wins on specificity and order. Reduced
-   motion keeps the hover colour/shadow feedback but drops the instant card and
-   arrow jumps that remained after the main reduced-motion block. */
+   motion keeps the hover colour/shadow feedback but drops the instant card
+   jump that remained after the main reduced-motion block. */
 @media (prefers-reduced-motion: reduce) {
-  .ga-page .ga-gallery-card:hover .ga-gallery-card-inner,
-  .ga-page .ga-gallery-card:hover .ga-gallery-cta em {
+  .ga-page .ga-gallery-card:hover .ga-gallery-card-inner {
     transform: none;
   }
 }

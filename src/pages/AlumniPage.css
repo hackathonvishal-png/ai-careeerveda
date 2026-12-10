@@ -1,0 +1,13 @@
+/* ── Alumni route: phone lead-in ─────────────────────────────────────────────
+   page-shell heroes reserve clamp(120px, 15vw, 190px) at the top for a
+   transparent landing header. On the Alumni route the sticky site header
+   already offsets the page, so on phones that reservation reads as a dead band
+   between the header's "Enroll Now" and the "Alumni Network" eyebrow (~119px
+   at 320–768px). Mirror the Programs page's phone spacing; tablet/desktop are
+   untouched. */
+
+@media (max-width: 768px) {
+  .alumni-page .page-hero {
+    padding-top: clamp(24px, 4.5vw, 34px) !important;
+  }
+}

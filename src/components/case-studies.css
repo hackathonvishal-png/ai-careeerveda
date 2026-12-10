@@ -549,3 +549,13 @@
   .case-library-track-grid { grid-template-columns: 1fr; }
   .case-library-track-card > a { min-height: 0; }
 }
+
+/* Phones: the breadcrumb already sits just under the fixed header, so the
+   shared page-hero reservation (clamp(120px, 15vw, 190px)) leaves a ~120px
+   dead band between "Home / Case Studies" and the "CareerVeda Case Study
+   Library" eyebrow. Same phone lead-in as the other page-shell routes. */
+@media (max-width: 768px) {
+  .case-library .page-hero {
+    padding-top: clamp(20px, 4vw, 28px) !important;
+  }
+}
