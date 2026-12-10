@@ -184,6 +184,7 @@ const CaseStudiesPage = () => {
                   description={description}
                   href={path}
                   count={caseStudies.filter((item) => item.category === name).length}
+                  number={String(index + 3).padStart(2, "0")}
                   Icon={Icon}
                   folderColor={index === 0 ? "#2f8f83" : "#d97745"}
                   topics={topics}
