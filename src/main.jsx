@@ -3,6 +3,8 @@ import {initAdsense} from "./lib/adsense";
 import App from "./App.jsx";
 import "./styles.css";
 import "./components/mobile-navbar-premium.css";
+// The prerendered program hero needs its viewport layout before React mounts.
+import "./cinematic/components/mobile-program-hero.css";
 
 const rootElement = document.getElementById("root");
 

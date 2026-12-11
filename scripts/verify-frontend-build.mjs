@@ -48,6 +48,9 @@ for (const page of pages) {
     if (html.includes("Next batch · ")) {
       throw new Error(`${relative} embeds a batch date that must come from the live API`);
     }
+    if (html.includes('id="ga-top"') && !html.includes('class="ga-mobile-program-highlights"')) {
+      throw new Error(`${relative} is missing the mobile highlights in its prerendered hero`);
+    }
   }
 }
 

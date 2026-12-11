@@ -1,5 +1,20 @@
 /* Mobile program hero: consistent intro, video backdrop, facts and CTA. */
+@media (min-width: 768px) {
+  .ga-mobile-program-highlights,
+  .ga-mobile-program-batch,
+  .ga-mobile-program-arrow {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
+.ga-page .ga-hero.ga-hero--mobile-program :is(
+  .ga-hero-badges, .ga-hero-stats, .ga-hero-extra, .ga-hero-desktop-arrow,
+  .ga-hero-video, .ga-hero-scrim, .ga-hero-side-image
+) {
+  display: none;
+}
+
 .ga-page .ga-hero.ga-hero--mobile-program {
   position: relative;
   isolation: isolate;
@@ -67,6 +82,7 @@
   font-size: clamp(1rem, 1.6vw, 1.25rem);
   font-weight: 700;
   line-height: 1.3;
+  letter-spacing: normal;
 }
 
 .ga-page .ga-hero.ga-hero--mobile-program .ga-mobile-program-title .ga-hero-line {

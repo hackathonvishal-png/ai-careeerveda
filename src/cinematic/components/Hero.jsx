@@ -6,7 +6,6 @@ import {useMagneticHover} from "../fx/hooks";
 import {ArrowDownRight, ArrowRight} from "lucide-react";
 import {useCinematic} from "../content";
 import {isHighlightedProgram, programSlugFromPath} from "../highlightedPrograms";
-import "./mobile-program-hero.css";
 const PREFIX = /^((?:PG|Post Graduate) Program in)\s+(.+)$/i;
 
 const heroTitle = (hero) => {
@@ -26,13 +25,14 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
   const hasVideo = Boolean(hero.video || hero.mobileVideo);
   const heroImage = showImage && !isGenAiRoute && !hasVideo ? hero.image : undefined;
   const [isPhone, setIsPhone] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
-  const isMobileProgramHero = Boolean(slug) && isPhone;
+  const isProgramHero = Boolean(slug);
+  const isMobileProgramHero = isProgramHero && isPhone;
   const activeHeroVideo = isPhone
     ? hero.mobileVideo || hero.video
     : hero.video || hero.mobileVideo;
   const [failedVideoSource, setFailedVideoSource] = useState(null);
   const [failedImageSource, setFailedImageSource] = useState(null);
-  const batch = showBatch ? hero.metaRight : "Batch date to be confirmed";
+  const batch = showBatch ? hero.metaRight : null;
   const isHighlightedRoute = isHighlightedProgram(slug);
   const showSideImage = !isMobileProgramHero && heroImage;
   const title = heroTitle(hero);
@@ -47,6 +47,7 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
   const extraLeft = useRef(null);
   const extraRight = useRef(null);
   const statsRef = useRef(null);
+  const mobileStatsRef = useRef(null);
   const magneticA = useMagneticHover(0.35);
 
   useEffect(() => {
@@ -71,6 +72,7 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
       badgesRef.current,
       ctaRef.current,
       statsRef.current,
+      mobileStatsRef.current,
       extraLeft.current,
       extraRight.current,
     ].filter(Boolean);
@@ -105,7 +107,7 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
   };
 
   return (
-    <section className={`ga-hero${hasVideo ? " ga-hero--video" : ""}${hero.mobileVideo ? " ga-hero--mobile-video" : ""}${isMobileProgramHero ? " ga-hero--mobile-program" : ""}`} id="ga-top" ref={rootRef}>
+    <section className={`ga-hero${hasVideo ? " ga-hero--video" : ""}${hero.mobileVideo ? " ga-hero--mobile-video" : ""}${isProgramHero ? " ga-hero--mobile-program" : ""}`} id="ga-top" ref={rootRef}>
       <div className="ga-hero-bg" ref={bgRef}>
         {!isMobileProgramHero && hasVideo ? (
           <>
@@ -155,18 +157,16 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
 
       <div className="ga-hero-streak" ref={streakRef} aria-hidden="true" />
 
-      {!isMobileProgramHero && (
-        <>
-          <div className="ga-hero-extra ga-hero-extra-l" ref={extraLeft}>
-            <span className="ga-meta">{hero.metaLeft}</span>
-            <span className="ga-hero-rule" />
-          </div>
-          <div className="ga-hero-extra ga-hero-extra-r" ref={extraRight}>
-            <span className={`ga-meta${isHighlightedRoute ? " ga-hero-batch-highlight" : ""}`}>
-              {batch}
-            </span>
-          </div>
-        </>
+      <div className="ga-hero-extra ga-hero-extra-l" ref={extraLeft}>
+        <span className="ga-meta">{hero.metaLeft}</span>
+        <span className="ga-hero-rule" />
+      </div>
+      {batch && (
+        <div className="ga-hero-extra ga-hero-extra-r" ref={extraRight}>
+          <span className={`ga-meta${isHighlightedRoute ? " ga-hero-batch-highlight" : ""}`}>
+            {batch}
+          </span>
+        </div>
       )}
 
       <div className="ga-hero-content">
@@ -175,91 +175,65 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
           <span>{hero.eyebrow}</span>
         </div>
 
-        {isMobileProgramHero ? (
-          <h1 className="ga-hero-title ga-mobile-program-title" aria-label={hero.ariaLabel}>
-            {title.lead && <span className="ga-mobile-program-prefix">{title.lead}</span>}
-            {title.lines.map((line, i) => (
-              <span
-                key={`line-${i}`}
-                className={`ga-hero-line${i === 1 ? " ga-hero-line-italic" : ""}`}
-                ref={(el) => {
-                  if (el) linesRef.current[i] = el;
-                }}
-              >
-                {line}
-              </span>
-            ))}
-          </h1>
-        ) : (
-          <>
-            {/* Visual only: the h1's aria-label already carries the full name. */}
-            {title.lead && (
-              <p className="ga-hero-lead" aria-hidden="true">
-                {title.lead}
-              </p>
-            )}
-
-            <h1 className="ga-hero-title" aria-label={hero.ariaLabel}>
-              {title.lines.map((line, i) => (
-                <span
-                  key={`line-${i}`}
-                  className={`ga-hero-line${i === 1 ? " ga-hero-line-italic" : ""}`}
-                  ref={(el) => {
-                    if (el) linesRef.current[i] = el;
-                  }}
-                >
-                  {line}
-                </span>
-              ))}
-            </h1>
-          </>
+        {title.lead && (
+          <p className={`ga-hero-lead${isProgramHero ? " ga-mobile-program-prefix" : ""}`} aria-hidden="true">
+            {title.lead}
+          </p>
         )}
+        <h1 className={`ga-hero-title${isProgramHero ? " ga-mobile-program-title" : ""}`} aria-label={hero.ariaLabel}>
+          {title.lines.map((line, i) => (
+            <span
+              key={`line-${i}`}
+              className={`ga-hero-line${i === 1 ? " ga-hero-line-italic" : ""}`}
+              ref={(el) => {
+                if (el) linesRef.current[i] = el;
+              }}
+            >
+              {line}
+            </span>
+          ))}
+        </h1>
 
         <p className="ga-hero-sub" ref={subRef}>
           {hero.sub}
         </p>
 
-        {isMobileProgramHero && batch && (
+        {isProgramHero && batch && (
           <p className="ga-mobile-program-batch">{batch}</p>
         )}
 
-        {isMobileProgramHero ? (
-          <>
-            <section className="ga-mobile-program-highlights" aria-labelledby="ga-mobile-program-highlights-title">
-              <h2 id="ga-mobile-program-highlights-title">Program Highlights</h2>
-              <div className="ga-mobile-program-highlight-grid" ref={statsRef}>
-                {(hero.stats || []).map(([value, label]) => (
-                  <article className="ga-mobile-program-highlight" key={label}>
-                    <strong>{value}</strong>
-                    <span>{label}</span>
-                  </article>
-                ))}
-              </div>
-            </section>
-          </>
-        ) : (
-          <>
-            <div className="ga-hero-badges" ref={badgesRef} aria-hidden="true">
-              {hero.badges.map((b) => <span key={b}>{b}</span>)}
-            </div>
-
-            <div className="ga-hero-stats" ref={statsRef}>
+        {isProgramHero && (
+          <section className="ga-mobile-program-highlights" aria-labelledby="ga-mobile-program-highlights-title">
+            <h2 id="ga-mobile-program-highlights-title">Program Highlights</h2>
+            <div className="ga-mobile-program-highlight-grid" ref={mobileStatsRef}>
               {hero.stats.map(([value, label]) => (
-                <span className="ga-hero-stat" key={label}>
+                <article className="ga-mobile-program-highlight" key={label}>
                   <strong>{value}</strong>
-                  <em>{label}</em>
-                </span>
+                  <span>{label}</span>
+                </article>
               ))}
             </div>
-          </>
+          </section>
         )}
+
+        <div className="ga-hero-badges" ref={badgesRef} aria-hidden="true">
+          {hero.badges.map((b) => <span key={b}>{b}</span>)}
+        </div>
+
+        <div className="ga-hero-stats" ref={statsRef}>
+          {hero.stats.map(([value, label]) => (
+            <span className="ga-hero-stat" key={label}>
+              <strong>{value}</strong>
+              <em>{label}</em>
+            </span>
+          ))}
+        </div>
 
         <div className="ga-hero-ctas" ref={ctaRef}>
           <button type="button" className="ga-btn ga-btn-solid" data-cursor="cta" ref={magneticA} onClick={scrollTo("ga-architecture")}>
             <span>Explore Program</span>
-            {isMobileProgramHero
-              ? <ArrowRight size={17} aria-hidden="true" />
-              : <ArrowDownRight size={17} aria-hidden="true" />}
+            {isProgramHero && <ArrowRight className="ga-mobile-program-arrow" size={17} aria-hidden="true" />}
+            <ArrowDownRight className="ga-hero-desktop-arrow" size={17} aria-hidden="true" />
           </button>
         </div>
       </div>
