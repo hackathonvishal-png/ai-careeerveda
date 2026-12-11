@@ -5,8 +5,9 @@ import {SectionLabel} from "./Atmosphere";
 import {Lines, useCinematic} from "../content";
 import {trackApplyNow} from "../../lib/analytics";
 
-export const FinalCTA = () => {
+export const FinalCTA = ({showBatch = true}) => {
   const {cta} = useCinematic();
+  const meta = showBatch ? cta.meta : cta.meta.filter((item) => !item.startsWith("Next batch · "));
   const streakRef = useRef(null);
   const magA = useMagneticHover(0.32);
 
@@ -57,7 +58,7 @@ export const FinalCTA = () => {
 
         </div>
         <span className="ga-cta-meta">
-          {cta.meta.map((m, i) => (
+          {meta.map((m, i) => (
             <Fragment key={m}>
               {i > 0 && " · "}
               <span>{m}</span>

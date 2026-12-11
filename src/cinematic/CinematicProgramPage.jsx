@@ -9,7 +9,7 @@ import {buildCinematicContent} from "./programs/fromCatalog";
 import {CINEMATIC_COPY} from "./programs/catalogPrograms";
 export default function CinematicProgramPage({programId}) {
   const fallback = getProgram(programId);
-  const {item, isPending} = useContentItem("programs", programId, {
+  const {item, isLive, isPending} = useContentItem("programs", programId, {
     fallback,
     adapt: adaptProgram,
   });
@@ -24,5 +24,12 @@ export default function CinematicProgramPage({programId}) {
 
   useProgramSeo(program);
   if (!program || !content) return null;
-  return <GenerativeAIPage key={programId} content={content} isPending={isPending} />;
+  return (
+    <GenerativeAIPage
+      key={programId}
+      content={content}
+      isPending={isPending}
+      showBatch={isLive && Boolean(program.nextBatch)}
+    />
+  );
 }

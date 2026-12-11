@@ -84,7 +84,7 @@ export const pageMeta = {
   "/case-studies/data-analyst": {
     title: "Data Analyst Case Studies with SQL and Solutions",
     description:
-      "Practise data analyst interview case studies with worked SQL, revenue analysis, customer churn and AI-assisted validation examples.",
+      "Practise data analyst interview case studies with step-by-step solutions for SQL, revenue analysis, customer churn and AI-assisted data validation.",
   },
   "/about": {
     title: "About Us — AI-Powered EdTech Platform",

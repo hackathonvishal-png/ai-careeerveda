@@ -18,7 +18,7 @@ flock -n 9 || { log "Another deploy is running; skipping"; exit 0; }
 
 cd "$APP_DIR"
 git fetch origin "$BRANCH" --quiet
-REMOTE_SHA="$(git rev-parse "origin/$BRANCH")"
+REMOTE_SHA="$(git rev-parse FETCH_HEAD)"
 DEPLOYED_SHA="$(cat "$STATE_DIR/deployed-sha" 2>/dev/null || true)"
 
 if [ "$REMOTE_SHA" = "$DEPLOYED_SHA" ] && [ "${FORCE:-0}" != "1" ]; then
@@ -26,7 +26,7 @@ if [ "$REMOTE_SHA" = "$DEPLOYED_SHA" ] && [ "${FORCE:-0}" != "1" ]; then
 fi
 
 log "Deploying ${REMOTE_SHA:0:12} (live: ${DEPLOYED_SHA:0:12})"
-git reset --hard "origin/$BRANCH" --quiet
+git reset --hard "$REMOTE_SHA" --quiet
 
 # Build-time settings: Vite bakes VITE_* into the bundles, so they must be set
 # here, not on the server process. Kept outside the repo so `git reset` never
@@ -49,6 +49,7 @@ npm ci --no-audit --no-fund
 npx playwright install chromium >/dev/null
 npm run build
 [ -s dist/index.html ] && [ -s dist/sitemap.xml ] || fail "site build produced no index.html/sitemap.xml"
+printf '%s\n' "$REMOTE_SHA" > dist/release-sha.txt
 
 # ── 2. Admin panel ────────────────────────────────────────────────────────────
 log "Building admin panel"
@@ -80,12 +81,20 @@ publish() {
   mkdir -p "$dest/assets"
   rsync -a "$src/assets/" "$dest/assets/"
   rsync -a --delete --exclude /assets/ "$src/" "$dest/"
-  find "$dest/assets" -type f -mtime +14 -delete
+  # rsync preserves timestamps. An old timestamp alone cannot tell whether
+  # an unchanged asset is still referenced by the build we just published.
+  find "$dest/assets" -type f -mtime +14 -print0 |
+    while IFS= read -r -d '' asset; do
+      if [ ! -f "$src/${asset#"$dest/"}" ]; then
+        rm -- "$asset"
+      fi
+    done
 }
 log "Publishing static files"
 publish dist "$WEB_ROOT/site"
 publish admin/dist "$WEB_ROOT/admin"
-nginx -t -q && systemctl reload nginx
+nginx -t -q
+systemctl reload nginx
 
 echo "$REMOTE_SHA" > "$STATE_DIR/deployed-sha"
 log "Deploy complete: ${REMOTE_SHA:0:12} is live"

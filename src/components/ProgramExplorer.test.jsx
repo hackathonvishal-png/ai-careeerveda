@@ -3,12 +3,14 @@ import {MemoryRouter} from "react-router-dom";
 import {afterEach, describe, expect, it, vi} from "vitest";
 
 import {programCatalog} from "../data/programCatalog";
+import {prefetchRoute} from "../lib/routeChunks";
 import ProgramExplorer from "./ProgramExplorer";
 
 // The static catalogue stands in for the API list.
 vi.mock("../hooks/useContent", () => ({
   useContentList: (_name, {fallback}) => ({items: fallback}),
 }));
+vi.mock("../lib/routeChunks", () => ({prefetchRoute: vi.fn()}));
 
 // jsdom has no layout: no scrollIntoView, and nothing for useScroll to track.
 vi.mock("framer-motion", async (importOriginal) => {
@@ -17,7 +19,10 @@ vi.mock("framer-motion", async (importOriginal) => {
 });
 Element.prototype.scrollIntoView ??= () => {};
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
 
 const renderExplorer = () =>
   render(
@@ -47,6 +52,15 @@ describe("ProgramExplorer", () => {
 
     await act(async () => fireEvent.click(screen.getByRole("tab", {name: "FAQs"})));
     await waitFor(() => expect(document.querySelector(".program-faq-mini")).toBeTruthy());
+  });
+
+  it("starts loading the detail route when the user presses a program tab", () => {
+    renderExplorer();
+    const program = programCatalog[1];
+    const button = document.querySelector(`[data-program-id="${program.id}"]`);
+    fireEvent.pointerDown(button);
+    expect(prefetchRoute).toHaveBeenCalledWith(program.landingPath || `/programs/${program.id}`);
+    expect(button.getAttribute("aria-selected")).toBe("false");
   });
 
   it("shows the fee tab and highlight only for a program with a published fee", async () => {

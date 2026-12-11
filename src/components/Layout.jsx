@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import SiteNavbar from "./SiteNavbar";
 import SocialLinks from "./SocialLinks";
 import WhatsAppButton from "./WhatsAppButton";
@@ -7,7 +7,6 @@ import HireFromUsDialog from "./HireFromUsDialog";
 import ConsentBanner from "./ConsentBanner";
 import CareerVedaBackground from "./background/CareerVedaBackground";
 import { navItems } from "../data/siteData";
-import { Link } from "react-router-dom";
 import BrandLockup from "./BrandLockup";
 import { externalLinks } from "../config/externalLinks";
 import { useContentList } from "../hooks/useContent";

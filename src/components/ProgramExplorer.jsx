@@ -7,6 +7,7 @@ import {useContentList} from "../hooks/useContent";
 import {adaptProgram} from "../lib/contentAdapters";
 import {downloadBrochure} from "../lib/brochureDownload";
 import {cdnImage} from "../lib/imageCdn";
+import {prefetchRoute} from "../lib/routeChunks";
 import {titleParts} from "./program-detail/programAssist";
 import {matchJobs} from "./program-detail/jobTracks";
 import SkillMark from "./SkillMark";
@@ -53,10 +54,13 @@ const MetaStripIcon = ({name}) => (
   </svg>
 );
 
-// Everything the card and the highlights panel say about a program, read off
-// the record's own fields; nothing here is invented. 100% Placement comes
-// from the badges the catalog already carries, so a program without it simply
-// omits the row.
+const programPath = (program) =>
+  program.landingPath ||
+  programCatalog.find((entry) => entry.id === program.id)?.landingPath ||
+  `/programs/${program.id}`;
+
+// Read the card and highlights from the program record. If a program has no
+// placement badge, omit that row.
 const programFacts = (program) => {
   const placementBadge = Array.isArray(program.badges)
     ? program.badges.find((b) => b.includes("Placement"))
@@ -97,10 +101,7 @@ const programFacts = (program) => {
     // The explorer's primary CTA follows it there; the fee tab stays on the full
     // detail page, which is the only page that carries the price breakdown it
     // links to. No programme declares one today, so the CTA uses /programs/:slug.
-    explorePath:
-      program.landingPath ||
-      programCatalog.find((entry) => entry.id === program.id)?.landingPath ||
-      `/programs/${program.id}`,
+    explorePath: programPath(program),
   };
 };
 
@@ -108,15 +109,24 @@ const TrackButton = ({program, index, isActive, isPreviewed, onSelect, onPreview
   // The shared "PG Program in" prefix gets its own span so the phone grid can
   // drop it and fit every track name on screen.
   const trackTitle = titleParts(program.title);
+  const warm = () => prefetchRoute(programPath(program));
+  const preview = () => {
+    warm();
+    onPreview(program.id);
+  };
   return (
     <button
       data-program-id={program.id}
       aria-selected={isActive}
       className={`program-track-item ${isActive ? "is-active" : ""} ${isPreviewed ? "is-previewed" : ""}`}
-      onClick={() => onSelect(program.id)}
-      onMouseEnter={() => onPreview(program.id)}
+      onPointerDown={warm}
+      onClick={() => {
+        warm();
+        onSelect(program.id);
+      }}
+      onMouseEnter={preview}
       onMouseLeave={onPreviewEnd}
-      onFocus={() => onPreview(program.id)}
+      onFocus={preview}
       onBlur={onPreviewEnd}
       type="button"
       role="tab"
@@ -471,90 +481,87 @@ const ProgramExplorer = () => {
         </div>
 
         <div className="program-card-body">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={displayId}
-              variants={contentVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{duration: 0.4, ease: "easeOut"}}
-              className="program-card-content"
-            >
-              <div className="program-detail-head">
-                <div className="program-head-text">
-                  <p className="section-label">CareerVeda Program Studio</p>
+          <motion.div
+            key={displayId}
+            variants={contentVariants}
+            initial={prefersReducedMotion ? false : "enter"}
+            animate="center"
+            transition={{duration: 0.18, ease: "easeOut"}}
+            className="program-card-content"
+          >
+            <div className="program-detail-head">
+              <div className="program-head-text">
+                <p className="section-label">CareerVeda Program Studio</p>
 {/* h2, not h3: the explorer sits directly under the page's
-                        h1 with no intermediate section heading, so a h3 skipped
-                        a level and Lighthouse failed /programs on heading-order. */}
-                  <h2>
-                    {prefix}
-                    {keyword && <span className="program-accent">{keyword}</span>}
-                  </h2>
-                  <strong className="program-subtitle">{activeProgram.subtitle}</strong>
-                  {/* The description belongs beside the artwork, not beneath it:
-                      as a sibling of the head it spanned the full card width and
-                      ran under the image, leaving a ragged L-shaped block. */}
-                  <p className="program-description">{activeProgram.description}</p>
+                      h1 with no intermediate section heading, so a h3 skipped
+                      a level and Lighthouse failed /programs on heading-order. */}
+                <h2>
+                  {prefix}
+                  {keyword && <span className="program-accent">{keyword}</span>}
+                </h2>
+                <strong className="program-subtitle">{activeProgram.subtitle}</strong>
+                {/* The description belongs beside the artwork, not beneath it:
+                    as a sibling of the head it spanned the full card width and
+                    ran under the image, leaving a ragged L-shaped block. */}
+                <p className="program-description">{activeProgram.description}</p>
+              </div>
+              <div className="program-head-aside">
+                <ProgramArtwork
+                  program={activeProgram}
+                  parallaxStyle={parallaxMediaStyle}
+                  reducedMotion={prefersReducedMotion}
+                />
+              </div>
+            </div>
+
+            {/* The four facts read as a KPI band across the bottom of the
+                card: below the copy and the photo, above the tabs. */}
+            <div className="program-meta-strip program-kpi-strip">
+              {facts.metaItems.map((item) => (
+                <div className="program-meta-item" key={item.label}>
+                  <MetaStripIcon name={item.icon} />
+                  <span>
+                    <strong>{item.value}</strong>
+                    <small>{item.label}</small>
+                  </span>
                 </div>
-                <div className="program-head-aside">
-                  <ProgramArtwork
-                    program={activeProgram}
-                    parallaxStyle={parallaxMediaStyle}
-                    reducedMotion={prefersReducedMotion}
-                  />
-                </div>
-              </div>
+              ))}
+            </div>
 
-              {/* The four facts read as a KPI band across the bottom of the
-                  card: below the copy and the photo, above the tabs. */}
-              <div className="program-meta-strip program-kpi-strip">
-                {facts.metaItems.map((item) => (
-                  <div className="program-meta-item" key={item.label}>
-                    <MetaStripIcon name={item.icon} />
-                    <span>
-                      <strong>{item.value}</strong>
-                      <small>{item.label}</small>
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="program-tabs" role="tablist" aria-label="Program details">
-                {tabs.map((tab) => (
-                  <button
-                    key={tab}
-                    aria-selected={activeTab === tab}
-                    className={`tab-pill ${activeTab === tab ? "is-active" : ""}`}
-                    onClick={() => handleTab(tab)}
-                    role="tab"
-                    type="button"
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-
-              {/* Its own AnimatePresence, keyed on the tab: switching tabs swaps
-                  only this list. Keying the whole card on the tab remounted the
-                  title, artwork and meta grid on every tab click. */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${activeProgram.id}-${activeTab}`}
-                  variants={contentVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{duration: 0.2, ease: "easeOut"}}
-                  className="program-tab-pane"
+            <div className="program-tabs" role="tablist" aria-label="Program details">
+              {tabs.map((tab) => (
+                <button
+                  key={tab}
+                  aria-selected={activeTab === tab}
+                  className={`tab-pill ${activeTab === tab ? "is-active" : ""}`}
+                  onClick={() => handleTab(tab)}
+                  role="tab"
+                  type="button"
                 >
-                  <TabPane tab={activeTab} program={activeProgram} jobs={matchedJobs} facts={facts} />
-                </motion.div>
-              </AnimatePresence>
+                  {tab}
+                </button>
+              ))}
+            </div>
 
-              <SkillChips skills={activeProgram.skills} />
-            </motion.div>
-          </AnimatePresence>
+            {/* Its own AnimatePresence, keyed on the tab: switching tabs swaps
+                only this list. Keying the whole card on the tab remounted the
+                title, artwork and meta grid on every tab click. */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${activeProgram.id}-${activeTab}`}
+                variants={contentVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{duration: 0.2, ease: "easeOut"}}
+                className="program-tab-pane"
+              >
+                <TabPane tab={activeTab} program={activeProgram} jobs={matchedJobs} facts={facts} />
+              </motion.div>
+            </AnimatePresence>
+
+            <SkillChips skills={activeProgram.skills} />
+          </motion.div>
         </div>
 
         </article>

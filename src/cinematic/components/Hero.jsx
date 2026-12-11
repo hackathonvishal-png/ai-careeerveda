@@ -18,11 +18,12 @@ const heroTitle = (hero) => {
   return {lead: match[1], lines: at > 0 ? [name.slice(0, at), name.slice(at + 1)] : [name]};
 };
 
-export const HeroSection = () => {
+export const HeroSection = ({showBatch = true}) => {
   const {hero} = useCinematic();
   const {pathname} = useLocation();
   const slug = programSlugFromPath(pathname);
   const isGenAiRoute = slug === "gen-ai-agentic-ai";
+  const heroImage = isGenAiRoute ? undefined : hero.image;
   const [isPhone, setIsPhone] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
   const isMobileProgramHero = Boolean(slug) && isPhone;
   const activeHeroVideo = isMobileProgramHero
@@ -30,10 +31,9 @@ export const HeroSection = () => {
     : isPhone ? hero.mobileVideo : hero.video;
   const [failedVideoSource, setFailedVideoSource] = useState(null);
   const [failedImageSource, setFailedImageSource] = useState(null);
-  // The batch text is hero.metaRight, rebuilt from the admin record's
-  // `nextBatch` on every load, so the pill always shows the published date.
+  const batch = showBatch ? hero.metaRight : "Batch date to be confirmed";
   const isHighlightedRoute = isHighlightedProgram(slug);
-  const showSideImage = !isMobileProgramHero && !isGenAiRoute && !hero.video;
+  const showSideImage = !isMobileProgramHero && heroImage && !hero.video;
   const title = heroTitle(hero);
   const rootRef = useRef(null);
   const bgRef = useRef(null);
@@ -111,7 +111,7 @@ export const HeroSection = () => {
             {/* Use a separate portrait clip on phones when provided. Otherwise
                 show the configured hero image there instead of cropping the
                 desktop video into an unsuitable frame. */}
-            {hero.image && <img className="ga-hero-mobile-poster" src={hero.image} alt="" aria-hidden="true" />}
+            {heroImage && <img className="ga-hero-mobile-poster" src={heroImage} alt="" aria-hidden="true" />}
             <video
               ref={videoRef}
               className="ga-hero-video"
@@ -141,7 +141,7 @@ export const HeroSection = () => {
               ref={videoRef}
               className="ga-mobile-program-video-media"
               src={activeHeroVideo}
-              poster={hero.image || undefined}
+              poster={heroImage || undefined}
               autoPlay={!reducedMotionNow()}
               muted
               loop
@@ -152,7 +152,7 @@ export const HeroSection = () => {
               onError={() => setFailedVideoSource(activeHeroVideo)}
             />
           ) : (
-            hero.image && failedImageSource !== hero.image && <img className="ga-mobile-program-video-fallback" src={hero.image} alt="" aria-hidden="true" onError={() => setFailedImageSource(hero.image)} />
+            heroImage && failedImageSource !== heroImage && <img className="ga-mobile-program-video-fallback" src={heroImage} alt="" aria-hidden="true" onError={() => setFailedImageSource(heroImage)} />
           )}
         </figure>
       )}
@@ -167,7 +167,7 @@ export const HeroSection = () => {
           </div>
           <div className="ga-hero-extra ga-hero-extra-r" ref={extraRight}>
             <span className={`ga-meta${isHighlightedRoute ? " ga-hero-batch-highlight" : ""}`}>
-              {hero.metaRight}
+              {batch}
             </span>
           </div>
         </>
@@ -223,8 +223,8 @@ export const HeroSection = () => {
           {hero.sub}
         </p>
 
-        {isMobileProgramHero && hero.metaRight && (
-          <p className="ga-mobile-program-batch">{hero.metaRight}</p>
+        {isMobileProgramHero && batch && (
+          <p className="ga-mobile-program-batch">{batch}</p>
         )}
 
         {isMobileProgramHero ? (
@@ -271,7 +271,7 @@ export const HeroSection = () => {
       {showSideImage && (
         <img
           className="ga-hero-side-image"
-          src={hero.image}
+          src={heroImage}
           alt=""
           width="1600"
           height="1200"

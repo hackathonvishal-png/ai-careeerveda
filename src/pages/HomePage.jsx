@@ -14,7 +14,6 @@ import "../components/careerveda-hero-refinement.css";
 import "../components/cinematic-interactions.css";
 import "../components/shape-grid.css";
 import "./HomePage.css";
-import "../components/website-new-theme.css";
 
 /* Only the hero is above the fold. Everything below it is split out and fetched
    as the reader approaches it, so the first paint is the hero and the navigation

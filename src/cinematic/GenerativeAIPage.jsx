@@ -36,7 +36,7 @@ import "./cinematic-2026-light.css";
 
 const MQ_MOBILE_MOTION = "(max-width: 850px) and (prefers-reduced-motion: no-preference)";
 
-export function GenerativeAIPage({content = genAiContent, isPending = false}) {
+export function GenerativeAIPage({content = genAiContent, isPending = false, showBatch = true}) {
   const lenis = useLenis();
   const [mobileMotion, setMobileMotion] = useState(false);
 
@@ -176,7 +176,7 @@ export function GenerativeAIPage({content = genAiContent, isPending = false}) {
       </div>
 
       <main>
-        <HeroSection />
+        <HeroSection showBatch={showBatch} />
         <TimelineSection />
         <SkillsSection />
         <AIQuote />
@@ -189,7 +189,7 @@ export function GenerativeAIPage({content = genAiContent, isPending = false}) {
         <StatisticsSection />
         <LearningExperience />
         <CertificationSection />
-        <FinalCTA />
+        <FinalCTA showBatch={showBatch} />
       </main>
 
       <GaFooter />

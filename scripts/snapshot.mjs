@@ -66,6 +66,7 @@ import {fileURLToPath} from "node:url";
 
 import {collectRoutes} from "./routes.mjs";
 import {loadLivePrograms} from "./live-programs.mjs";
+import {CINEMATIC_PROGRAMS} from "../src/lib/routeChunks.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -373,10 +374,15 @@ await context.route("**://*.googletagmanager.com/**", (route) => route.abort());
 // what a non-JS crawler reads in the body matches what it reads in the head.
 const programBySlug = new Map(livePrograms.map((p) => [p.slug || p.id, p]));
 const asApiRecord = (p) => ({slug: p.slug || p.id, ...p});
+const liveBatchSlugs = new Set(["gen-ai-agentic-ai", ...CINEMATIC_PROGRAMS]);
 await context.route(/\/public\/programs(?:\/[^?]*)?(?:\?.*)?$/, async (route) => {
   const match = new URL(route.request().url()).pathname.match(/\/public\/programs\/([^/]+)/);
   if (match) {
-    const record = programBySlug.get(decodeURIComponent(match[1]));
+    const slug = decodeURIComponent(match[1]);
+    const program = programBySlug.get(slug);
+    // These pages display batch dates from a fresh detail request. A deploy-time
+    // date in the static HTML can be out of date before the next deploy runs.
+    const record = program && liveBatchSlugs.has(slug) ? {...program, nextBatch: undefined} : program;
     await route.fulfill({
       status: record ? 200 : 404,
       contentType: "application/json",

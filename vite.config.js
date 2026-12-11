@@ -70,10 +70,8 @@ export default defineConfig(({mode}) => {
     },
 
     build: {
-      // Emits dist/.vite/manifest.json: the exact hashed asset names per module,
-      // including every lazy route chunk and its CSS. scripts/preload-routes.mjs
-      // reads it after the build to give each prerendered route a modulepreload
-      // of its own chunk — without the manifest those names are unknowable.
+      emptyOutDir: true,
+      // The prerenderer and build validator use the manifest's hashed paths.
       manifest: true,
       rollupOptions: {
         output: {

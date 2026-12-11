@@ -84,7 +84,9 @@ for (const vp of viewports) {
     const shotPath = path.join(OUT, shotName);
     try {
       await page.screenshot({path: shotPath, fullPage: true});
-    } catch {}
+    } catch {
+      // Keep collecting layout metrics if the optional screenshot fails.
+    }
 
     const metrics = await page.evaluate(() => {
       const doc = document.documentElement;

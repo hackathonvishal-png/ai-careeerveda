@@ -44,6 +44,12 @@ export default [
   js.configs.recommended,
 
   {
+    // These QA scripts execute their DOM probes inside Playwright's page.
+    files: ["measure-brand.cjs", "measure-footer.cjs", "measure-original-logo.cjs", "scripts/mobile-qa-audit.mjs"],
+    languageOptions: {globals: globals.browser},
+  },
+
+  {
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: "module",
@@ -94,6 +100,7 @@ export default [
     languageOptions: {globals: globals.browser},
     plugins: {"react-hooks": reactHooks},
     rules: {
+      "no-duplicate-imports": "error",
       // The rule set that actually catches bugs in this codebase: a hook called
       // conditionally, or an effect whose dependency list has drifted from what
       // it reads. Both fail at runtime in ways a unit test rarely reproduces.

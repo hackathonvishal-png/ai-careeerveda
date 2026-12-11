@@ -7,15 +7,11 @@
 @import "./components/site-theme.css";
 @import "./components/remove-hero-word.css";
 @import "./components/real-careerveda-palette.css";
-@import "./components/professional-hero-sizing.css";
-@import "./components/hero-alignment-fix.css";
 @import "./components/final-alignment-polish.css";
 @import "./components/difference-section-polish.css";
 @import "./components/strategy-section-polish.css";
 @import "./components/navbar-interaction-fix.css";
 @import "./components/strategy-final-polish.css";
-@import "./components/landing-visibility-fix.css";
-@import "./components/remove-hero-side-shadow.css";
 @import "./components/image-position-fix.css";
 @import "./components/career-advantage-section.css";
 @import "./components/stacked-services-section.css";
@@ -25,24 +21,8 @@
 @import "./components/slate-color-system.css";
 @import "./components/brand-logo.css";
 @import "./components/brand-wordmark.css";
-/* partner-logos.css was imported here, last, so it could out-specify
-   strategy-outcome-exact.css. It styled <PartnerTrail>, which TrustedCompanies
-   replaced — nothing had rendered .partner-band or .partner-trail for a while, so
-   all 10.8 KiB of it was render-blocking CSS for markup that no longer existed.
-   Deleted along with PartnerTrail and the LogoLoop/ImageTrail it pulled in. */
-/* Very last: mobile-responsiveness.css touches only max-width media queries.
-   These responsive overrides are intentionally disabled. */
-/* @import "./components/mobile-responsiveness.css"; */
-/* Comprehensive responsive design system — every device tier from 320px to
-   4K+, fluid typography, overflow guards, media queries, tables/dashboards,
-   modals, cards, grids, and floating elements. Loaded after mobile-specific
-   overrides so its wider breakpoints and fluid rules can layer correctly. */
-/* @import "./components/responsive-comprehensive.css"; */
-/* And after even that: navbar-hero-merge.css coordinates the navbar's height
-   (declared in slate-color-system.css and mobile-responsiveness.css) with the
-   hero's padding (final-alignment-polish.css, slate-color-system.css), pulling
-   the hero up behind a chrome-less navbar so one grid runs through both. See
-   the header comment in that file. */
+
+/* Shared theme overrides follow the base styles in cascade order. */
 @import "./components/navbar-hero-merge.css";
 @import "./components/website-new-theme.css";
 

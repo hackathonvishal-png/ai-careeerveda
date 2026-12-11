@@ -25,15 +25,13 @@
 // into that route's <head>. The downloads then race the app boot instead of
 // following it; the chunk is in cache by the time the router asks for it.
 //
-// The mapping below must cover the same routes as EXACT_ROUTES /
-// loaderForPath in src/lib/routeChunks.js. It is duplicated here because the
-// loaders are functions of the client bundle, while this runs over built
-// files — change one, change the other.
+// Use the same route resolver as client-side prefetch.
 
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
+import {loaderForPath, loadPolicyPage} from "../src/lib/routeChunks.js";
 import {collectRoutes} from "./routes.mjs";
 import {loadLivePrograms} from "./live-programs.mjs";
 
@@ -48,36 +46,13 @@ if (!fs.existsSync(manifestPath)) {
 
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 
-// Lazy page component → its chunk entry in the manifest.
-const pageChunks = {};
-for (const [id, entry] of Object.entries(manifest)) {
-  const match = /pages\/([A-Za-z]+)\.jsx$/.exec(id);
-  if (match && entry.isDynamicEntry) pageChunks[match[1]] = entry;
+// JobsPage can lack a source path when Rollup also imports it statically.
+const pageChunks = new Map();
+for (const entry of Object.values(manifest)) {
+  if (!entry.isDynamicEntry) continue;
+  if (pageChunks.has(entry.name)) throw new Error("Duplicate dynamic entry: " + entry.name);
+  pageChunks.set(entry.name, entry);
 }
-
-// route.loc → the page component whose chunk the route needs. "/" boots with
-// the entry itself and needs nothing here; catch-all "/:slug" is PolicyPage,
-// mirroring the <Route path="/:slug"> in App.jsx.
-const ROUTE_PAGES = {
-  "/programs": "ProgramsPage",
-  "/jobs": "JobsPage",
-  "/achievers": "JobsPage", // redirects to /jobs — warm what it lands on
-  "/faculty": "FacultyPage",
-  "/blog": "BlogPage",
-  "/case-studies": "CaseStudiesPage",
-  "/case-studies/product-management": "CaseStudiesPage",
-  "/case-studies/generative-ai-agentic-ai": "CaseStudiesPage",
-  "/case-studies/business-analyst": "CaseStudiesPage",
-  "/case-studies/data-analyst": "CaseStudiesPage",
-  "/about": "AboutPage",
-  "/contact": "ContactPage",
-  "/alumni": "AlumniPage",
-  "/enroll": "EnrollPage",
-  "/privacy-policy": "PolicyPage",
-  "/refund-policy": "PolicyPage",
-  "/terms": "PolicyPage",
-  "/escalation-policy": "PolicyPage",
-};
 
 // Lazy chunks a route needs on screen at boot, beyond its page. The home
 // page's consultation form is its own chunk (so its CSS keeps loading after the
@@ -86,15 +61,6 @@ const ROUTE_PAGES = {
 // the card they were looking at blanks until it lands.
 const ROUTE_EXTRA_CHUNKS = {
   "/": ["src/components/ConsultationForm.jsx"],
-};
-
-const pageForRoute = (loc) => {
-  if (ROUTE_PAGES[loc]) return ROUTE_PAGES[loc];
-  if (/^\/programs\/[^/]+\/?$/.test(loc)) return "ProgramDetailPage";
-  if (/^\/blog\/[^/]+\/?$/.test(loc)) return "BlogDetailPage";
-  if (/^\/case-studies\/[^/]+\/?$/.test(loc)) return "CaseStudyDetailPage";
-  if (/^\/[^/]+\/?$/.test(loc)) return "PolicyPage";
-  return null;
 };
 
 // Collects a chunk's own file plus its css, and recurses into shared chunks
@@ -116,11 +82,16 @@ const routes = collectRoutes(await loadLivePrograms());
 let injected = 0;
 
 for (const route of routes) {
-  const page = pageForRoute(route.loc);
-  const entries = [
-    page && pageChunks[page],
-    ...(ROUTE_EXTRA_CHUNKS[route.loc] ?? []).map((id) => manifest[id]),
-  ].filter(Boolean);
+  const loader = loaderForPath(route.loc) ?? (route.loc.split("/").filter(Boolean).length === 1 ? loadPolicyPage : null);
+  const entries = (ROUTE_EXTRA_CHUNKS[route.loc] ?? []).map((id) => {
+    if (!manifest[id]) throw new Error("Missing preload entry " + id + " for " + route.loc);
+    return manifest[id];
+  });
+  if (loader) {
+    const entry = pageChunks.get(loader.name.slice("load".length));
+    if (!entry) throw new Error("Missing page chunk for " + route.loc + " (" + loader.name + ")");
+    entries.unshift(entry);
+  }
   if (entries.length === 0) continue;
 
   const target =
@@ -144,7 +115,7 @@ for (const route of routes) {
   // the entry stylesheet. Repeating those here only bloats the head (and on a
   // slow connection, the duplicate requests queued ahead of the real work).
   const alreadyLinked = new Set(
-    [...html.matchAll(/<link[^>]+href=["']([^"']+)["'][^>]*>/g)].map((match) => match[1]),
+    [...html.matchAll(/<(?:link|script)\b[^>]*\s(?:href|src)=["']([^"']+)["']/g)].map((match) => match[1]),
   );
   const unlink = (file) => !alreadyLinked.has(`/${file}`);
 

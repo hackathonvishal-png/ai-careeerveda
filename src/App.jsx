@@ -1,6 +1,5 @@
 import {useEffect, useRef, lazy} from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { Navigate } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import {getAnchorOffset} from "./lib/anchorOffset";
 import {SmoothScrollProvider, useLenis} from "./lib/smoothScroll";
