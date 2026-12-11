@@ -3,6 +3,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 
 import {loadCinematicProgramPage, loadGenAiProgramPage, loaderForPath} from "../src/lib/routeChunks.js";
+import {collectPrerenderRoutes} from "./routes.mjs";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, ".vite/manifest.json"), "utf8"));
@@ -18,6 +19,14 @@ for (const bundle of bundles) {
 
 const pages = fs.readdirSync(dist, {recursive: true, withFileTypes: true})
   .filter((file) => file.isFile() && file.name === "index.html");
+for (const {loc} of collectPrerenderRoutes([])) {
+  const loader = loaderForPath(loc);
+  if ((loader === loadCinematicProgramPage || loader === loadGenAiProgramPage) &&
+      !fs.existsSync(path.join(dist, loc, "index.html"))) {
+    throw new Error(`Missing prerendered program page: ${loc}`);
+  }
+}
+
 for (const page of pages) {
   const file = path.join(page.parentPath, page.name);
   const relative = path.relative(dist, file);

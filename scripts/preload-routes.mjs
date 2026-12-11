@@ -32,7 +32,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 
 import {loaderForPath, loadPolicyPage} from "../src/lib/routeChunks.js";
-import {collectRoutes} from "./routes.mjs";
+import {collectPrerenderRoutes} from "./routes.mjs";
 import {loadLivePrograms} from "./live-programs.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -78,7 +78,7 @@ function assetsFor(entry, seen = new Set()) {
   return {files, css};
 }
 
-const routes = collectRoutes(await loadLivePrograms());
+const routes = collectPrerenderRoutes(await loadLivePrograms());
 let injected = 0;
 
 for (const route of routes) {

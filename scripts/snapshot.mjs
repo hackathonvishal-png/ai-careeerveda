@@ -64,7 +64,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
-import {collectRoutes} from "./routes.mjs";
+import {collectPrerenderRoutes} from "./routes.mjs";
 import {loadLivePrograms} from "./live-programs.mjs";
 import {CINEMATIC_PROGRAMS} from "../src/lib/routeChunks.js";
 
@@ -333,7 +333,7 @@ function inject(html, {body, jsonLd, stylesheets = []}) {
 // ── Run ──────────────────────────────────────────────────────────────────────
 
 const livePrograms = await loadLivePrograms();
-const routes = collectRoutes(livePrograms);
+const routes = collectPrerenderRoutes(livePrograms);
 let server;
 let browser;
 let written = 0;

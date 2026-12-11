@@ -13,6 +13,7 @@
 
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {CINEMATIC_PROGRAMS} from "../src/lib/routeChunks.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -84,9 +85,7 @@ export function collectRoutes(programs = programCatalog) {
   for (const program of programs) {
     const meta = programMeta(program);
     routes.push({
-      // A program may declare a cinematic landing of its own (the Gen AI &
-      // Agentic AI flagship lives at /generative-ai) — that is the URL every
-      // card uses, so it is also the URL sitemaps and previews should cite.
+      // Match the destination used by the catalogue and program cards.
       loc: program.landingPath || `/programs/${program.id}`,
       priority: "0.9",
       changefreq: "monthly",
@@ -154,5 +153,20 @@ export function collectRoutes(programs = programCatalog) {
 
   // /achievers is deliberately absent: it is a permanent redirect to /jobs, and
   // a sitemap should list destinations, not the URLs that bounce to them.
+  return routes;
+}
+
+// Fixed cinematic routes still render catalogue content when the public
+// listing omits a record. Give those URLs their own HTML so a direct visit
+// starts on the program rather than showing the homepage snapshot.
+export function collectPrerenderRoutes(programs = programCatalog) {
+  const publishedIds = new Set(programs.map(({id}) => id));
+  const fixedIds = new Set(["gen-ai-agentic-ai", ...CINEMATIC_PROGRAMS]);
+  const catalogueFallbacks = programCatalog.filter(({id}) => fixedIds.has(id) && !publishedIds.has(id));
+  const routes = collectRoutes([...programs, ...catalogueFallbacks]);
+  const flagship = routes.find(({loc}) => loc === "/programs/gen-ai-agentic-ai");
+  if (flagship && !routes.some(({loc}) => loc === "/generative-ai")) {
+    routes.push({...flagship, loc: "/generative-ai", canonicalPath: flagship.loc});
+  }
   return routes;
 }

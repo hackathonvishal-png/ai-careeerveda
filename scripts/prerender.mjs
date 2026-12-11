@@ -41,7 +41,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
-import {collectRoutes} from "./routes.mjs";
+import {collectPrerenderRoutes} from "./routes.mjs";
 import {loadLivePrograms} from "./live-programs.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -80,7 +80,8 @@ function replaceMeta(html, attr, key, content) {
 }
 
 function render(route) {
-  const url = route.loc === "/" ? SITE_URL : `${SITE_URL}${route.loc}`;
+  const canonicalPath = route.canonicalPath || route.loc;
+  const url = canonicalPath === "/" ? SITE_URL : `${SITE_URL}${canonicalPath}`;
   let html = template;
 
   html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escape(route.title)}</title>`);
@@ -106,7 +107,7 @@ function render(route) {
   return html;
 }
 
-const routes = collectRoutes(await loadLivePrograms());
+const routes = collectPrerenderRoutes(await loadLivePrograms());
 let written = 0;
 
 for (const route of routes) {
