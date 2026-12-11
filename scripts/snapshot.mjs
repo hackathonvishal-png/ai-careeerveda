@@ -238,7 +238,14 @@ async function snapshot(context, route) {
     // dead time — the content is already rendered by the time this is reached.
     await page.waitForLoadState("networkidle", {timeout: 8000}).catch(() => {});
 
-    const body = await page.$eval("#root", (el) => el.innerHTML);
+    const body = await page.$eval("#root", (el) => {
+      if (!el.querySelector(".ga-hero img")) return el.innerHTML;
+      // The admin may add a video after this snapshot was generated. Leave
+      // hero images to the live page so a refresh can never flash an old still.
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll(".ga-hero img").forEach((image) => image.remove());
+      return copy.innerHTML;
+    });
     // A page that rendered an error boundary or an empty shell is not worth
     // writing over the file that is at least correct in its head.
     if (!body || body.length < 500) throw new Error(`rendered body too small (${body.length} bytes)`);

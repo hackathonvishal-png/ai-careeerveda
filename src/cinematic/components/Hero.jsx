@@ -18,22 +18,23 @@ const heroTitle = (hero) => {
   return {lead: match[1], lines: at > 0 ? [name.slice(0, at), name.slice(at + 1)] : [name]};
 };
 
-export const HeroSection = ({showBatch = true}) => {
+export const HeroSection = ({showBatch = true, showImage = true}) => {
   const {hero} = useCinematic();
   const {pathname} = useLocation();
   const slug = programSlugFromPath(pathname);
   const isGenAiRoute = slug === "gen-ai-agentic-ai";
-  const heroImage = isGenAiRoute ? undefined : hero.image;
+  const hasVideo = Boolean(hero.video || hero.mobileVideo);
+  const heroImage = showImage && !isGenAiRoute && !hasVideo ? hero.image : undefined;
   const [isPhone, setIsPhone] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
   const isMobileProgramHero = Boolean(slug) && isPhone;
-  const activeHeroVideo = isMobileProgramHero
+  const activeHeroVideo = isPhone
     ? hero.mobileVideo || hero.video
-    : isPhone ? hero.mobileVideo : hero.video;
+    : hero.video || hero.mobileVideo;
   const [failedVideoSource, setFailedVideoSource] = useState(null);
   const [failedImageSource, setFailedImageSource] = useState(null);
   const batch = showBatch ? hero.metaRight : "Batch date to be confirmed";
   const isHighlightedRoute = isHighlightedProgram(slug);
-  const showSideImage = !isMobileProgramHero && heroImage && !hero.video;
+  const showSideImage = !isMobileProgramHero && heroImage;
   const title = heroTitle(hero);
   const rootRef = useRef(null);
   const bgRef = useRef(null);
@@ -104,14 +105,10 @@ export const HeroSection = ({showBatch = true}) => {
   };
 
   return (
-    <section className={`ga-hero${hero.video || hero.mobileVideo ? " ga-hero--video" : ""}${hero.mobileVideo ? " ga-hero--mobile-video" : ""}${hero.mobileVideo && !hero.video ? " ga-hero--mobile-video-only" : ""}${isMobileProgramHero ? " ga-hero--mobile-program" : ""}`} id="ga-top" ref={rootRef}>
+    <section className={`ga-hero${hasVideo ? " ga-hero--video" : ""}${hero.mobileVideo ? " ga-hero--mobile-video" : ""}${isMobileProgramHero ? " ga-hero--mobile-program" : ""}`} id="ga-top" ref={rootRef}>
       <div className="ga-hero-bg" ref={bgRef}>
-        {!isMobileProgramHero && (hero.video || hero.mobileVideo) ? (
+        {!isMobileProgramHero && hasVideo ? (
           <>
-            {/* Use a separate portrait clip on phones when provided. Otherwise
-                show the configured hero image there instead of cropping the
-                desktop video into an unsuitable frame. */}
-            {heroImage && <img className="ga-hero-mobile-poster" src={heroImage} alt="" aria-hidden="true" />}
             <video
               ref={videoRef}
               className="ga-hero-video"
@@ -141,7 +138,6 @@ export const HeroSection = ({showBatch = true}) => {
               ref={videoRef}
               className="ga-mobile-program-video-media"
               src={activeHeroVideo}
-              poster={heroImage || undefined}
               autoPlay={!reducedMotionNow()}
               muted
               loop

@@ -36,7 +36,7 @@ import "./cinematic-2026-light.css";
 
 const MQ_MOBILE_MOTION = "(max-width: 850px) and (prefers-reduced-motion: no-preference)";
 
-export function GenerativeAIPage({content = genAiContent, isPending = false, showBatch = true}) {
+export function GenerativeAIPage({content = genAiContent, showHeroImage = true, showBatch = true}) {
   const lenis = useLenis();
   const [mobileMotion, setMobileMotion] = useState(false);
 
@@ -155,12 +155,9 @@ export function GenerativeAIPage({content = genAiContent, isPending = false, sho
 
   return (
     <CinematicContext.Provider value={content}>
-    {/* `ga-page-hero-highlight` scopes the course-specific hero styling;
-        `ga-page-pending` holds back the fallback still image until the admin
-        record (which may carry a video) has arrived, so visitors never see an
-        image flash first. */}
+    {/* `ga-page-hero-highlight` scopes the course-specific hero styling. */}
     <div
-      className={`ga-page${highlightHero ? " ga-page-hero-highlight" : ""}${isPending ? " ga-page-pending" : ""}`}
+      className={`ga-page${highlightHero ? " ga-page-hero-highlight" : ""}`}
     >
       <ParticleField />
       <FilmGrain />
@@ -176,7 +173,7 @@ export function GenerativeAIPage({content = genAiContent, isPending = false, sho
       </div>
 
       <main>
-        <HeroSection showBatch={showBatch} />
+        <HeroSection showBatch={showBatch} showImage={showHeroImage} />
         <TimelineSection />
         <SkillsSection />
         <AIQuote />

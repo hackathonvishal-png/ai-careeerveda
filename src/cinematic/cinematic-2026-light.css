@@ -198,12 +198,6 @@
   color: #4f46e5;
 }
 
-/* Until the admin record lands, the static fallback has no video. Holding back
-   its still image prevents an image → video swap on pages with a saved video. */
-.ga-page-pending .ga-hero-side-image {
-  display: none;
-}
-
 /* Wherever an admin-supplied hero video exists, thin out the white wash so the
    footage is visible. The left side keeps enough pale base for the dark
    headline to stay readable. */
