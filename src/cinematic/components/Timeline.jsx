@@ -130,33 +130,35 @@ export const TimelineSection = () => {
           </h2>
         </div>
 
-        <div className="ga-tl-stage" ref={stageRef}>
-          <div className="ga-tl-row" ref={rowRef}>
-            {timelineData.map((item, i) => (
-              <article
-                className="ga-tl-card"
-                key={item.year}
-                ref={(el) => {
-                  if (el) cardEls.current[i] = el;
-                }}
-                style={{zIndex: 10 - Math.abs(i - 3)}}
-              >
-                <span className="ga-tl-card-year">{item.year}</span>
-                <div className="ga-tl-card-visual">
-                  <img className="ga-tl-card-img" src={item.image} alt={item.title} loading="lazy" />
-                </div>
-                <h3>{item.title}</h3>
-                <div className="ga-tl-card-reveal">
-                  <p>{item.description}</p>
-                  <span className="ga-tl-tags">
-                    {item.tags.map((t) => <em key={t}>{t}</em>)}
-                  </span>
-                </div>
-              </article>
-            ))}
+        <div className="ga-tl-stage">
+          <div className="ga-tl-track" ref={stageRef}>
+            <div className="ga-tl-row" ref={rowRef}>
+              {timelineData.map((item, i) => (
+                <article
+                  className="ga-tl-card"
+                  key={item.year}
+                  ref={(el) => {
+                    if (el) cardEls.current[i] = el;
+                  }}
+                  style={{zIndex: 10 - Math.abs(i - 3)}}
+                >
+                  <span className="ga-tl-card-year">{item.year}</span>
+                  <div className="ga-tl-card-visual">
+                    <img className="ga-tl-card-img" src={item.image} alt="" loading="lazy" />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <div className="ga-tl-card-reveal">
+                    <p>{item.description}</p>
+                    <span className="ga-tl-tags">
+                      {item.tags.map((t) => <em key={t}>{t}</em>)}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
-          <div className="ga-tl-caption" ref={captionRef}>
+          <div className="ga-tl-caption" ref={captionRef} aria-hidden="true">
             <div className="ga-tl-caption-active">
               {timelineData.map((item) => (
                 <span className="ga-tl-caption-frame" key={item.year}>
@@ -173,7 +175,7 @@ export const TimelineSection = () => {
           {timelineData.map((item, i) => (
             <article className="ga-tl-vcard ga-reveal ga-reveal-up" key={item.year} style={{transitionDelay: `${i * 60}ms`}}>
               <div className="ga-tl-v-visual">
-                <img className="ga-tl-v-img" src={item.image} alt={item.title} loading="lazy" />
+                <img className="ga-tl-v-img" src={item.image} alt="" loading="lazy" />
               </div>
               <span className="ga-tl-v-year">{item.num} · {item.year}</span>
               <div className="ga-tl-v-body">

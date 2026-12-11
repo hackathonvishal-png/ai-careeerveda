@@ -385,131 +385,45 @@
   background: rgba(37, 99, 235, 0.07);
 }
 
-.ga-page .ga-tl-caption-year {
-  color: #2563eb;
-}
-
+/* The caption has its own row below the scrolling cards. Its height is
+   determined by the longest label, so switching cards cannot shift the row. */
 .ga-page .ga-tl-caption {
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 1.4rem;
+  position: static;
+  transform: none;
+  flex: none;
+  justify-content: center;
+  margin: 0.8rem 0 0;
 }
 
 .ga-page .ga-tl-caption-active {
-  position: relative;
-  height: clamp(2.6rem, 1.6rem + 1.6vw, 3.4rem);
-  min-width: 13rem;
-  width: max-content;
-  max-width: min(72vw, 30rem);
+  display: grid;
+  width: min(100%, 34rem);
+  height: auto;
+  min-width: 0;
 }
 
 .ga-page .ga-tl-caption-frame {
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.28rem;
-  max-width: 100%;
+  position: static;
+  grid-area: 1 / 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem 0.7rem;
+  text-align: center;
   white-space: normal;
-  overflow: hidden;
+  transform: none;
+  visibility: hidden;
 }
 
 .ga-page .ga-tl-caption-frame.ga-tl-frame-on {
-  transform: translateY(-50%);
-}
-
-.ga-page .ga-tl-caption-year {
-  font-family: var(--ga-serif);
-  font-size: 1.28rem;
-  line-height: 1.08;
-  color: #2563eb;
-}
-
-.ga-page .ga-tl-caption-title {
-  font-family: var(--ga-mono);
-  font-size: max(var(--ga-fs-floor, 0px), 0.6rem);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #33486b;
-}
-
-
-.ga-page .ga-tl-caption {
-  align-items: center;
-  gap: 1.6rem;
-}
-
-.ga-page .ga-tl-caption-active {
-  position: relative;
-  height: 2.6rem;
-  min-width: 0;
-}
-
-.ga-page .ga-tl-caption-frame {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.18rem;
-  white-space: nowrap;
-}
-
-.ga-page .ga-tl-caption-year {
-  font-family: var(--ga-serif);
-  font-size: 1.2rem;
-  line-height: 1.1;
-  color: #2563eb;
-}
-
-.ga-page .ga-tl-caption-title {
-  font-family: var(--ga-mono);
-  font-size: max(var(--ga-fs-floor, 0px), 0.66rem);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #102a5c;
-}
-
-/* The caption frames are absolutely stacked on top of one another; only the
-   active one is visible. Give their container a real width and height, or the
-   absolutely-positioned children contribute no intrinsic size: the label then
-   collapses to 0px, every word wraps into its own line, and the stacked text
-   collides with the active card's tags on 16:9 laptop viewports. */
-.ga-page .ga-tl-caption {
-  gap: 0;
-}
-
-.ga-page .ga-tl-caption-active {
-  display: block;
-  width: min(72vw, 28rem);
-  height: 2.6rem;
-  min-height: 0;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.ga-page .ga-tl-caption-frame {
-  position: absolute;
-  grid-row: auto;
-  grid-column: auto;
-  inset: 0;
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.7rem;
-  white-space: nowrap;
-  width: 100%;
-  transform: none !important;
+  visibility: visible;
 }
 
 .ga-page .ga-tl-caption-year {
   flex: none;
   font-size: 1rem;
   line-height: 1.2;
+  color: #2563eb;
 }
 
 .ga-page .ga-tl-caption-title {
@@ -517,9 +431,7 @@
   font-size: 0.8rem;
   letter-spacing: 0.18em;
   color: #102a5c;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* Short desktop screens (the common 1280×720 / 1366×768 laptop canvas) cannot
