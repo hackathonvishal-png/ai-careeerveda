@@ -269,7 +269,7 @@ const BentoCard = ({course, slot, variants, lift, revealAmount}) => {
           <img
             src={cdnImage(course.image, SLOT_IMAGE_WIDTH[slot.name])}
             srcSet={cdnSrcSet(course.image, SLOT_IMAGE_WIDTH[slot.name])}
-            alt=""
+            alt={course.title ? `${course.title} program` : ""}
             loading="lazy"
             decoding="async"
             draggable="false"

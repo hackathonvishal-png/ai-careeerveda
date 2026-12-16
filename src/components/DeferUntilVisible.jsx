@@ -68,13 +68,20 @@ const DeferUntilVisible = ({children, minHeight = 0, margin = "300px", className
         window.dispatchEvent(new CustomEvent("cv:hash-target-mounted", {detail: {id}}));
       }
     };
+    // The build's body snapshot asks every wrapper to mount so crawlers and
+    // LLMs receive the section's real markup, not an empty placeholder. This
+    // never fires in a normal visit.
+    const mountAll = () => setIsNear(true);
+
     window.addEventListener("hashchange", mountForHash);
     window.addEventListener("cv:hash-target-request", mountForHash);
+    window.addEventListener("cv:mount-all", mountAll);
 
     return () => {
       observer.disconnect();
       window.removeEventListener("hashchange", mountForHash);
       window.removeEventListener("cv:hash-target-request", mountForHash);
+      window.removeEventListener("cv:mount-all", mountAll);
     };
   }, [margin]);
 

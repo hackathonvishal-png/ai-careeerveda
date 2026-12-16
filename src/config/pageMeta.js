@@ -35,7 +35,7 @@ export const DEFAULT_DESCRIPTION =
  */
 export const pageMeta = {
   "/": {
-    title: "India's No 1 PG Program",
+    title: "India's No. 1 PG Program with 100% Placement & Industry-Recognized Certification | CareerVeda",
     description:
       LEARNERS && PARTNERS
         ? `Mentor-led online courses with certificates for ${LEARNERS} learners in data science, generative AI, analytics and product management, plus ${PARTNERS} hiring partners.`

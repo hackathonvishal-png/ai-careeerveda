@@ -198,6 +198,15 @@ async function snapshot(context, route) {
       {timeout: 30000},
     );
 
+    // Ask every deferred section to mount before scrolling. The scroll pass
+    // below covers normal visits, but a wrapper with no min-height leaves an
+    // empty, zero-height div that IntersectionObserver can miss entirely --
+    // which is exactly the section an LLM or crawler would never see. The
+    // event is only dispatched here, during the build's snapshot, so visitors
+    // keep the lazy-loading behaviour.
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("cv:mount-all")));
+    await page.waitForTimeout(500);
+
     await scrollThrough(page);
 
     // A DeferUntilVisible wrapper ships as an empty div carrying only its

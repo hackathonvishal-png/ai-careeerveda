@@ -398,10 +398,25 @@
 }
 
 .case-library-company {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 18px 0 0;
   color: var(--ps-ink);
   font-size: 14px;
   font-weight: 800;
+}
+
+.case-library-company-logo {
+  width: 60px;
+  max-height: 24px;
+  object-fit: contain;
+}
+
+.case-library-company-logo.is-square {
+  width: auto;
+  height: 24px;
+  max-height: none;
 }
 
 .case-library-card .case-library-excerpt {

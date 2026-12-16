@@ -68,8 +68,9 @@ const escape = (value) =>
 function replaceMeta(html, attr, key, content) {
   // The value runs to the quote that OPENED it (\2), not to the first quote of
   // either kind. `[^"']*` stopped at the apostrophe in the template's
-  // og:title ("India's No 1 PG Program | CareerVeda"), so every page shipped
-  // "<its title>'s No 1 PG Program | CareerVeda" as the title shown on every
+  // og:title ("India's No. 1 PG Program with 100% Placement & Industry-Recognized
+  // Certification | CareerVeda"), so every page shipped
+  // "<its title>'s No. 1 PG Program ..." as the title shown on every
   // WhatsApp, LinkedIn and Facebook share.
   const pattern = new RegExp(`(<meta\\s+[^>]*${attr}=["']${key}["'][^>]*content=)(["'])[\\s\\S]*?\\2`, "i");
   if (pattern.test(html)) return html.replace(pattern, (_, head, quote) => `${head}${quote}${escape(content)}${quote}`);

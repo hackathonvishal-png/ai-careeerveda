@@ -7,6 +7,34 @@ import Folder from "../components/Folder";
 import caseStudies from "../data/caseStudies";
 import "../components/case-studies.css";
 
+const COMPANY_CARD_LOGOS = {
+  Amazon: {src: "/images/companies/amazon.png", square: false},
+  Instagram: {src: "/images/companies/instagram.svg", square: true},
+  "Google Maps": {src: "/images/companies/google-maps.svg", square: true},
+  Zomato: {src: "/images/companies/zomato.png", square: false},
+  Netflix: {src: "/images/companies/netflix.svg", square: true, withName: true},
+  YouTube: {src: "/images/companies/youtube.svg", square: true, withName: true},
+  Spotify: {src: "/images/companies/spotify.png", square: true, withName: true},
+  LinkedIn: {src: "/images/companies/linkedin.svg", square: true, withName: true},
+  Swiggy: {src: "/images/companies/swiggy.png", square: false, withName: true},
+  WhatsApp: {src: "/images/companies/whatsapp.svg", square: true, withName: true},
+};
+
+const CompanyLabel = ({company}) => {
+  const logo = COMPANY_CARD_LOGOS[company];
+  if (!logo) return company;
+  return (
+    <>
+      <img
+        className={`case-library-company-logo${logo.square ? " is-square" : ""}`}
+        src={logo.src}
+        alt={logo.withName ? "" : company}
+      />
+      {logo.withName && <span>{company}</span>}
+    </>
+  );
+};
+
 const PM_PATH = "/case-studies/product-management";
 const AI_PATH = "/case-studies/generative-ai-agentic-ai";
 const AI_CASE_TYPE = "Generative AI Product Strategy";
@@ -34,7 +62,7 @@ const CaseCard = ({item, number, featured = false}) => (
         <span>{item.caseType}</span>
         {!featured && <span>Case {String(number).padStart(2, "0")}</span>}
       </div>
-      <p className="case-library-company">{item.company}</p>
+      <p className="case-library-company"><CompanyLabel company={item.company} /></p>
       <h3>{item.title.replace(`${item.company} — `, "")}</h3>
       <p className="case-library-excerpt">{item.excerpt}</p>
       {!featured && (
