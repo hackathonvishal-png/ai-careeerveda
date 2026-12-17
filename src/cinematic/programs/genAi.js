@@ -166,5 +166,12 @@ export const buildGenAiContent = (program = fallbackProgram) => {
 
   content.footer.channels = decodeIcons(content.footer.channels, base.footer.channels);
 
+  // Editable program copy omits the diagram's local image paths.
+  const defaults = genAiContent.system;
+  content.system.center.art ||= defaults.center.art;
+  content.system.nodes = content.system.nodes.map((node, index) => ({
+    ...node,
+    img: node.img || defaults.nodes.find(item => item.label === node.label)?.img || defaults.nodes[index]?.img,
+  }));
   return content;
 };

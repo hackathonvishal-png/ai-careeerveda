@@ -98,7 +98,7 @@ const PARTICLES = Array.from({length: 19}, (_, i) => {
 });
 
 export const AgentSystem = () => {
-  const {system} = useCinematic();
+  const {id, system} = useCinematic();
   const agentSatellites = system.nodes;
   const LINKS = useMemo(() => buildLinks(agentSatellites), [agentSatellites]);
   const MOBILE_LINKS = useMemo(() => buildLinks(agentSatellites, mobilePoint), [agentSatellites]);
@@ -222,6 +222,10 @@ export const AgentSystem = () => {
         </svg>
 
         <div className="ga-agent-center" data-cursor="cta">
+          {id === "gen-ai-agentic-ai" && system.center.art && (
+            <img src={system.center.art} alt="" width="36" height="36"
+              style={{width: "clamp(18px, 5cqw, 36px)", height: "auto"}} />
+          )}
           <span className="ga-agent-center-title">{system.center.title}</span>
           <span className="ga-agent-center-sub">{system.center.sub}</span>
         </div>
