@@ -21,6 +21,7 @@ import {ProgramArchitecture} from "./components/Architecture";
 import {ModuleGrid} from "./components/ModuleGrid";
 import {AgentSystem} from "./components/AgentSystem";
 import {AgentWorkflow} from "./components/AgentWorkflow";
+import {ProductToolkit} from "./components/ProductToolkit";
 import {ProjectsSection} from "./components/Projects";
 import {CareerOutcomes} from "./components/Careers";
 import {StatisticsSection} from "./components/Stats";
@@ -181,6 +182,7 @@ export function GenerativeAIPage({content = genAiContent, showHeroImage = true, 
         <ModuleGrid />
         <AgentSystem />
         <AgentWorkflow />
+        {content?.id === "product-management" && <ProductToolkit />}
         <ProjectsSection />
         <CareerOutcomes />
         <StatisticsSection />

@@ -1,0 +1,353 @@
+.tg,
+.tg * {
+  box-sizing: border-box;
+}
+.tg {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  color: #082456;
+  background:
+    radial-gradient(ellipse at 72% 52%, #d9e8ff, transparent 53%),
+    linear-gradient(130deg, #fff, #f1f7ff);
+  font:
+    16px Arial,
+    Helvetica,
+    sans-serif;
+}
+.tg button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+.tg button:focus-visible,
+.tg-sphere:focus-visible {
+  outline: 3px solid #0062ff;
+  outline-offset: 2px;
+}
+.tg-copy {
+  padding: 6cqw 0 6cqw 3.6cqw;
+  z-index: 2;
+}
+.tg-copy strong {
+  color: #1058ed;
+  font-size: 1.2cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  font-weight: 800;
+}
+.tg-copy h2 {
+  font-size: 4.68cqw;
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.062em;
+  margin: 1.5cqw 0 0.9cqw;
+  color: #061e50;
+}
+.tg-copy h2 span {
+  color: #1059ff;
+}
+.tg p,
+.tg small {
+  color: #455774;
+  line-height: 1.45;
+  font-size: 1.39cqw;
+  margin: 0;
+}
+.tg-switch {
+  display: flex;
+  border-radius: 1cqw;
+  background: #e4eeff;
+  width: max-content;
+  padding: 3px;
+  margin: 2.7cqw 0;
+  max-width: 100%;
+}
+.tg-switch button {
+  font-size: 1.12cqw;
+  font-weight: bold;
+  padding: 1cqw 2cqw;
+  border-radius: 0.82cqw;
+  white-space: nowrap;
+}
+.tg-switch button[aria-pressed="true"] {
+  background: #082863;
+  color: white;
+  box-shadow: 0 3px 9px #16479720;
+}
+.tg-mode {
+  position: absolute;
+  top: 1.2cqw;
+  right: 2cqw;
+  z-index: 5;
+  margin: 0;
+  border-radius: 40px;
+}
+.tg-mode button {
+  border-radius: 40px;
+  padding: 0.65cqw 1.4cqw;
+}
+.tg-info {
+  width: 35cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  padding: 1.4cqw;
+  border: 1px solid #c9dbff;
+  background: #ffffffba;
+  border-radius: 1.7cqw;
+  box-shadow: 0 10px 28px #22589c09;
+}
+.tg-info b {
+  font-size: 1.8cqw;
+  letter-spacing: -0.03em;
+}
+.tg-info small {
+  display: block;
+  font-size: 1.15cqw;
+  margin-top: 0.35em;
+}
+.tg-info > button {
+  margin-left: auto;
+  font-size: 2cqw;
+}
+.tg-info > div:first-child,
+.tg-sphere button,
+.tg-list button {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#fff 60%, #f4f7ff);
+  box-shadow:
+    0 0.5cqw 0.9cqw #2658a82b,
+    0 0.18cqw 0.1cqw #c5d7f6;
+  border: 1px solid white;
+  border-radius: 24%;
+  container-type: inline-size;
+}
+.tg-info > div:first-child {
+  flex: none;
+  width: 5cqw;
+  aspect-ratio: 1;
+}
+.tg-stage {
+  width: 43cqw;
+  aspect-ratio: 1;
+  margin: 5.7cqw auto 6.8cqw;
+  position: relative;
+  left: -1.3cqw;
+}
+.tg-ball,
+.tg-sphere {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.tg-ball {
+  background: radial-gradient(
+    ellipse at 44% 30%,
+    white,
+    #e3efff 63%,
+    #bfd6ff 90%
+  );
+  box-shadow:
+    inset 0 0 2cqw white,
+    0 0 3cqw #7eafff36;
+  overflow: hidden;
+}
+.tg-ball:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#7faaff 1px, transparent 1px) 0 0/12px 12px;
+  opacity: 0.34;
+}
+.tg-stage:after {
+  content: "";
+  position: absolute;
+  top: 101%;
+  left: 12%;
+  width: 76%;
+  height: 8%;
+  background: radial-gradient(ellipse, #649fff99, transparent 70%);
+  filter: blur(5px);
+  z-index: -1;
+}
+.tg-orbit {
+  position: absolute;
+  inset: 29% -17%;
+  border: 1px solid #92b7ff;
+  border-radius: 50%;
+  transform: rotate(-23deg);
+}
+.tg-orbit:before,
+.tg-orbit:after {
+  content: "";
+  position: absolute;
+  top: 48%;
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: radial-gradient(at 34% 24%, white, #287aff 65%);
+}
+.tg-orbit:before {
+  left: -0.5cqw;
+}
+.tg-orbit:after {
+  right: -0.5cqw;
+}
+.tg-sphere {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.tg-sphere:active {
+  cursor: grabbing;
+}
+.tg-sphere button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13.1%;
+  aspect-ratio: 1;
+  backface-visibility: hidden;
+  opacity: 0;
+}
+.tg-sphere button:hover,
+.tg-sphere button[aria-pressed="true"],
+.tg-list button[aria-pressed="true"],
+.tg-list button:hover {
+  outline: 0.21cqw solid #145bff;
+  box-shadow: 0 0.5cqw 1cqw #185eff55;
+}
+.tg-sprite,
+.tg img {
+  display: grid;
+  place-items: center;
+  width: 65%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  object-fit: contain;
+  border-radius: 20%;
+}
+.tg-sprite {
+  background-image: url("./logos.webp");
+  background-size: 5981.25% auto;
+  mix-blend-mode: multiply;
+}
+.tg .tg-pause {
+  position: absolute;
+  top: 104%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(32px, 3.3cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 4px 16px #3268be33;
+  font-weight: bold;
+  z-index: 3;
+}
+.tg-list {
+  margin: 6cqw 3cqw 3cqw;
+}
+.tg-list input {
+  width: 100%;
+  border: 1px solid #c9dbff;
+  border-radius: 12px;
+  padding: 14px;
+  font: inherit;
+}
+.tg-list > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-height: 39cqw;
+  overflow: auto;
+  padding: 10px;
+}
+.tg-list button {
+  border-radius: 12px;
+  font-size: 13px;
+  gap: 8px;
+  padding: 12px 2px;
+  overflow-wrap: anywhere;
+}
+.tg-list button > * {
+  width: 32px;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .tg {
+    grid-template-columns: 100%;
+  }
+  .tg-copy {
+    padding: 60px 6% 0;
+  }
+  .tg-copy strong {
+    font-size: 11px;
+  }
+  .tg-copy h2 {
+    font-size: 9.6cqw;
+    margin: 12px 0;
+  }
+  .tg p {
+    font-size: 14px;
+  }
+  .tg-switch {
+    margin: 16px 0;
+    border-radius: 12px;
+  }
+  .tg-switch button {
+    font-size: clamp(10px, 3cqw, 15px);
+    padding: 11px 3cqw;
+    border-radius: 10px;
+  }
+  .tg-mode {
+    margin: 0;
+    top: 10px;
+    right: 5%;
+  }
+  .tg-info {
+    width: 100%;
+    padding: 12px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+  .tg-info b {
+    font-size: 18px;
+  }
+  .tg-info small {
+    font-size: 13px;
+  }
+  .tg-info > button {
+    font-size: 24px;
+  }
+  .tg-info > div:first-child {
+    width: 44px;
+  }
+  .tg-stage {
+    width: 76cqw;
+    left: 0;
+    margin: 6cqw auto calc(5cqw + 42px);
+  }
+  .tg-list {
+    margin: 20px 5%;
+  }
+  .tg-list > div {
+    grid-template-columns: repeat(3, 1fr);
+    max-height: 410px;
+  }
+  .tg-sphere button[aria-pressed="true"] {
+    outline-width: 2px;
+  }
+}
+
+.tg .tg-expand { display: inline-flex; align-items: center; gap: 8px; text-align: left; color: #1658ce; }
+.tg .tg-expand:hover { text-decoration: underline; }
