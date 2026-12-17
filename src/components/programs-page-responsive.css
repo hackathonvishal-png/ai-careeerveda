@@ -1558,8 +1558,8 @@
   }
 }
 
-/* Keep the three-column explorer comfortable on laptop widths. */
-@media (min-width: 1200px) and (max-width: 1799px) {
+/* Keep the three-column explorer comfortable on wide desktops. */
+@media (min-width: 1400px) and (max-width: 1799px) {
   .program-explorer {
     grid-template-columns: 236px minmax(0, 1fr) 228px;
     gap: 22px;

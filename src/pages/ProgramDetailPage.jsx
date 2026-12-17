@@ -82,7 +82,7 @@ const ProgramDetailPage = ({slug: providedSlug}) => {
   // Now it is a real dead URL: neither the API nor the catalogue has this slug.
   if (!program) return <Navigate to="/programs" replace />;
 
-  const applyHref = `/enroll?program=${program.id}`;
+  const applyHref = `/enroll/${program.id}`;
   const hasProgramJobs = matchJobs(program, 1).length > 0;
 
   // Programs can carry their own colour theme (e.g. the violet → cyan look of

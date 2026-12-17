@@ -1,20 +1,13 @@
-// The two hand-edited link collections: the footer/drawer external links and
-// the social profile row.
-//
-// The contract this file promises is that a link with an empty href is *absent*:
-// the arrays are filtered at module load, so a dead URL can never render as a
-// dead <a>. The tests pin that filtering, the uniqueness of the ids the icons
-// are keyed by, and the https-ness of every href that does ship.
 
 import {describe, it, expect} from "@jest/globals";
 
 import {LMS_URL, HIRE_FROM_US_HREF, externalLinks, socialLinks} from "../../../src/config/externalLinks";
 
 describe("the two hand-edited destinations", () => {
-  it("points the LMS at https and the hiring form at the on-site popup", () => {
+  it("points the LMS at https and the hiring form at the dedicated page", () => {
     expect(LMS_URL).toMatch(/^https:\/\//);
     expect(LMS_URL).not.toContain("http://");
-    expect(HIRE_FROM_US_HREF).toBe("#hire-from-us");
+    expect(HIRE_FROM_US_HREF).toBe("/hire-from-us");
   });
 });
 
@@ -29,7 +22,7 @@ describe("externalLinks — footer and mobile drawer", () => {
   it("gives every link the label, href and description a footer row needs", () => {
     for (const link of externalLinks) {
       expect(link.label).toBeTruthy();
-      expect(link.href).toMatch(/^(https:\/\/|#)/);
+      expect(link.href).toMatch(/^(https:\/\/|\/)/);
       expect(link.description).toBeTruthy();
     }
   });

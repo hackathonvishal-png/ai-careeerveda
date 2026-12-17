@@ -76,9 +76,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://careerveda.in/enroll/gen-ai-agentic-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://careerveda.in/programs/ai-systems-agentic-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/enroll/ai-systems-agentic-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://careerveda.in/programs/product-management</loc>
@@ -86,9 +96,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://careerveda.in/enroll/product-management</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://careerveda.in/programs/business-analytics</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/enroll/business-analytics</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://careerveda.in/programs/data-analytics</loc>
@@ -96,9 +116,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://careerveda.in/enroll/data-analytics</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://careerveda.in/programs/investment-banking</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/enroll/investment-banking</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://careerveda.in/programs/data-science-ai</loc>
@@ -106,9 +136,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://careerveda.in/enroll/data-science-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://careerveda.in/programs/gen-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/enroll/gen-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://careerveda.in/programs/data-engineering</loc>
@@ -116,14 +156,29 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://careerveda.in/enroll/data-engineering</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://careerveda.in/programs/backend-engineering</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://careerveda.in/enroll/backend-engineering</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://careerveda.in/programs/cybersecurity</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://careerveda.in/enroll/cybersecurity</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://careerveda.in/blog/product-management-genai</loc>

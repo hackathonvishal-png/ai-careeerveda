@@ -116,6 +116,11 @@ export const pageMeta = {
     description:
       "Apply to a CareerVeda online PG program. Check eligibility, batch start dates, fees and EMI options, and speak to an admissions counsellor before you enroll.",
   },
+  "/hire-from-us": {
+    title: "Hire From Us — Recruit CareerVeda Talent",
+    description:
+      "Tell CareerVeda who you want to hire and which program to recruit from. Share your organization details, positions and your preferred interview mode.",
+  },
   /* The four policy descriptions were 42–61 characters — a fragment each, well
      under the ~70 below which Google stops using the tag and writes its own
      snippet from the body instead. Each page carries 1,200–1,500 words across a
@@ -176,7 +181,7 @@ export function resolvePageMeta(pathname) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// The two dynamic routes' meta.
+// The dynamic routes' meta.
 //
 // These live here, next to the static table, because two things now need them:
 // the page component (which writes the tags once React boots) and
@@ -259,5 +264,31 @@ export function caseStudyMeta(caseStudy) {
     description: clampDescription(
       caseStudy.seo?.description || caseStudy.excerpt || caseStudy.lead || DEFAULT_DESCRIPTION,
     ),
+  };
+}
+
+// Per-program enroll landing pages. The generic /enroll page stays the canonical
+// application page; these give each program its own indexable URL (the query-param
+// form /enroll?program=... canonicalizes to /enroll and is not indexed separately).
+export function enrollProgramMeta(program) {
+  if (!program) return null;
+
+  const name = program.fullTitle || program.title;
+  const fee = program.fee?.amount ? `, ${program.fee.amount} fee` : "";
+  const details = [program.duration, program.format].filter(Boolean).join(", ");
+  const skills = (program.skills || []).slice(0, 2).join(" and ");
+
+  const description = [
+    `Enroll in CareerVeda's ${name}.`,
+    details ? `${details}${fee}.` : null,
+    skills ? `Covers ${skills}.` : null,
+    "Mentor-led live classes, projects and 100% placement support.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return {
+    title: `Enroll in ${name}`,
+    description: clampDescription(description),
   };
 }

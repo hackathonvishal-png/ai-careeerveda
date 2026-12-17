@@ -21,7 +21,7 @@ const load = (relative) =>
   import(new URL(`file:///${path.join(ROOT, relative).replace(/\\/g, "/")}`).href);
 
 const {OG_IMAGE} = await load("src/config/siteMeta.js");
-const {pageMeta, composeTitle, programMeta, blogMeta, caseStudyMeta, DEFAULT_DESCRIPTION} =
+const {pageMeta, composeTitle, programMeta, blogMeta, caseStudyMeta, enrollProgramMeta, DEFAULT_DESCRIPTION} =
   await load("src/config/pageMeta.js");
 const {programCatalog} = await load("src/data/programCatalog.js");
 const {default: blogPosts} = await load("src/data/blogPosts.js");
@@ -60,6 +60,7 @@ const STATIC_ROUTES = [
   {loc: "/about", priority: "0.6", changefreq: "monthly"},
   {loc: "/contact", priority: "0.6", changefreq: "monthly"},
   {loc: "/enroll", priority: "0.7", changefreq: "monthly"},
+  {loc: "/hire-from-us", priority: "0.6", changefreq: "monthly"},
 ];
 
 // Returns [{loc, priority, changefreq, lastmod?, title, description, image, type}].
@@ -100,6 +101,23 @@ export function collectRoutes(programs = programCatalog) {
       // a share render as a rich card rather than a bare link.
       type: "article",
     });
+
+    // Per-program enroll landing page. These are real, canonicalized URLs (not
+    // /enroll?program=... query variants, which consolidate to /enroll) so each
+    // program has its own indexable application page.
+    const enrollMeta = enrollProgramMeta(program);
+    if (enrollMeta) {
+      routes.push({
+        loc: `/enroll/${program.id}`,
+        priority: "0.7",
+        changefreq: "monthly",
+        ...(program.updatedAt ? {lastmod: String(program.updatedAt).slice(0, 10)} : {}),
+        title: composeTitle(enrollMeta.title),
+        description: enrollMeta.description,
+        image: program.image || OG_IMAGE,
+        type: "website",
+      });
+    }
   }
 
   // The static collection is the offline floor for the public blog, so these

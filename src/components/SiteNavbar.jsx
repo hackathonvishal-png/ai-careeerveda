@@ -48,16 +48,25 @@ const MobileNavItem = ({number, label, description, active, onClick, to, href, i
   const style = {animationDelay: `${index * 25}ms`};
 
   if (href) {
+    if (href.startsWith("http")) {
+      return (
+        <a
+          className={cls}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClick}
+          style={style}
+        >
+          {inner}
+        </a>
+      );
+    }
+
     return (
-      <a
-        className={cls}
-        href={href}
-        {...(href.startsWith("http") && {target: "_blank", rel: "noopener noreferrer"})}
-        onClick={onClick}
-        style={style}
-      >
+      <Link className={cls} to={href} onClick={onClick} style={style}>
         {inner}
-      </a>
+      </Link>
     );
   }
 

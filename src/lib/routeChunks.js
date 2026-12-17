@@ -12,6 +12,8 @@ export const loadAboutPage = () => import("../pages/AboutPage");
 export const loadContactPage = () => import("../pages/ContactPage");
 export const loadAlumniPage = () => import("../pages/AlumniPage");
 export const loadEnrollPage = () => import("../pages/EnrollPage");
+export const loadEnrollProgramPage = () => import("../pages/EnrollProgramPage");
+export const loadHireFromUsPage = () => import("../pages/HireFromUsPage");
 export const loadPolicyPage = () => import("../pages/PolicyPage");
 export const loadGenAiProgramPage = () => import("../cinematic/GenAiProgramPage");
 export const loadCinematicProgramPage = () => import("../cinematic/CinematicProgramPage");
@@ -52,6 +54,7 @@ const EXACT_ROUTES = {
   "/contact": loadContactPage,
   "/alumni": loadAlumniPage,
   "/enroll": loadEnrollPage,
+  "/hire-from-us": loadHireFromUsPage,
   "/generative-ai": loadGenAiProgramPage, // cinematic landing page, now admin-driven
   "/privacy-policy": loadPolicyPage,
   "/refund-policy": loadPolicyPage,
@@ -65,6 +68,8 @@ export const loaderForPath = (pathname) => {
   // The Gen AI & Agentic AI flagship renders the admin-driven cinematic landing
   // on both of its URLs, so this slug keeps that chunk instead of the detail one.
   if (/^\/programs\/gen-ai-agentic-ai\/?(?:[?#].*)?$/.test(pathname)) return loadGenAiProgramPage;
+  // Per-program enroll landing pages (/enroll/:programId).
+  if (/^\/enroll\/[^/]+\/?$/.test(pathname)) return loadEnrollProgramPage;
   const slug = pathname.match(/^\/programs\/([^/?#]+)\/?(?:[?#].*)?$/)?.[1];
   if (slug && CINEMATIC_PROGRAMS.includes(slug)) return loadCinematicProgramPage;
   // /programs/:slug — one chunk shared by every program page.

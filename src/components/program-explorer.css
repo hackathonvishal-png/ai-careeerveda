@@ -35,6 +35,10 @@
   transform: translateZ(0);
 }
 
+.program-explorer > * {
+  min-width: 0;
+}
+
 .program-sidebar {
   min-height: 780px;
   padding: 18px;
@@ -1127,7 +1131,120 @@
 
 /* ── Responsive ──────────────────────────── */
 
+/* On 14" laptops (around 1280-1366px) the three columns stay side by side;
+   only the gutters and inner padding tighten so the center card keeps enough
+   room for its tabs and action row. */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .program-explorer {
+    grid-template-columns: minmax(205px, 224px) minmax(0, 1fr) minmax(210px, 228px);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .program-sidebar,
+  .program-detail-card,
+  .program-highlights {
+    padding: 14px;
+    min-height: 720px;
+  }
+
+  .program-highlights {
+    gap: 12px;
+  }
+
+  .program-highlights-cta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .program-highlights-cta .cta-primary,
+  .program-highlights-cta .cta-secondary {
+    min-height: 42px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+
+  .program-action-row {
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .program-cta-group {
+    gap: 8px;
+  }
+
+  .program-cta-group .cta-primary,
+  .program-cta-group .cta-secondary {
+    min-height: 42px;
+    padding: 0 14px;
+    font-size: 0.78rem;
+  }
+
+  .tab-pill {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+}
+
 @media (max-width: 1199px) {
+  .program-explorer {
+    grid-template-columns: minmax(190px, 210px) minmax(0, 1fr) minmax(190px, 210px);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .program-sidebar,
+  .program-detail-card,
+  .program-highlights {
+    padding: 12px;
+    min-height: 0;
+  }
+
+  .program-sidebar {
+    min-height: 680px;
+  }
+
+  .program-detail-card {
+    min-height: 680px;
+  }
+
+  .program-highlights {
+    min-height: 680px;
+    gap: 10px;
+  }
+
+  .program-detail-head :is(h3, h2) {
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+  }
+
+  .program-kpi-strip {
+    gap: 8px;
+  }
+
+  .tab-pill {
+    padding: 6px 9px;
+    font-size: 0.72rem;
+  }
+
+  .program-action-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .program-highlights-cta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .program-highlights-cta .cta-primary,
+  .program-highlights-cta .cta-secondary {
+    min-height: 42px;
+    padding: 0 10px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 1080px) {
   .program-explorer {
     grid-template-columns: 240px minmax(0, 1fr);
   }
@@ -1156,24 +1273,6 @@
   .program-highlights-cta .cta-secondary {
     flex: 1;
     text-align: center;
-  }
-}
-
-@media (max-width: 1024px) {
-  .program-explorer {
-    grid-template-columns: 240px 1fr;
-  }
-
-  .program-sidebar {
-    min-height: 700px;
-  }
-
-  .program-detail-card {
-    min-height: 700px;
-  }
-
-  .program-detail-head :is(h3, h2) {
-    font-size: clamp(1.4rem, 3.2vw, 2rem);
   }
 }
 

@@ -35,6 +35,8 @@ const AboutPage = lazy(routeChunks.loadAboutPage);
 const ContactPage = lazy(routeChunks.loadContactPage);
 const AlumniPage = lazy(routeChunks.loadAlumniPage);
 const EnrollPage = lazy(routeChunks.loadEnrollPage);
+const EnrollProgramPage = lazy(routeChunks.loadEnrollProgramPage);
+const HireFromUsPage = lazy(routeChunks.loadHireFromUsPage);
 const PolicyPage = lazy(routeChunks.loadPolicyPage);
 
 // The browser restores each history entry's scroll offset on its own ("auto"),
@@ -264,10 +266,14 @@ const RouteMeta = () => {
     document.title = title;
     if (!meta) return;
 
+    // /enroll keeps a ?program=... preselection for shareable links, but every
+    // such variant is the same page — canonical stays on /enroll (so the query
+    // URLs consolidate instead of competing as separate pages).
+    const canonicalPath = pathname === "/enroll" ? "/enroll" : pathname;
     applySeo({
       title,
       description,
-      url: absoluteUrl(pathname),
+      url: absoluteUrl(canonicalPath),
       image: OG_IMAGE,
     });
   }, [pathname]);
@@ -308,6 +314,8 @@ const App = () => {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/alumni" element={<AlumniPage />} />
           <Route path="/enroll" element={<EnrollPage />} />
+          <Route path="/enroll/:programId" element={<EnrollProgramPage />} />
+          <Route path="/hire-from-us" element={<HireFromUsPage />} />
           <Route path="/privacy-policy" element={<PolicyPage slug="privacy-policy" />} />
           <Route path="/refund-policy" element={<PolicyPage slug="refund-policy" />} />
           <Route path="/terms" element={<PolicyPage slug="terms" />} />

@@ -51,12 +51,11 @@ const validate = ({name, email, mobile, program}) => {
   return errors;
 };
 
-const EnrollPage = () => {
-  // Apply / Reserve buttons across the site link here as /enroll?program=<slug>,
-  // so the course the visitor was reading about is already chosen when the form
-  // loads. An unknown or absent slug just leaves the picker empty.
+const EnrollPage = ({forcedSlug = null}) => {
+  // Per-program enroll pages pass forcedSlug (/enroll/:programId). The generic
+  // /enroll page still reads ?program=<slug> for preselection/back-compat links.
   const [searchParams] = useSearchParams();
-  const preselected = getProgram(searchParams.get("program"));
+  const preselected = getProgram(forcedSlug || searchParams.get("program"));
 
   // The picker offers exactly the published programs. The preselection above
   // still reads the static catalogue, because it seeds the form's initial state

@@ -3,7 +3,6 @@ import { Link, Outlet } from "react-router-dom";
 import SiteNavbar from "./SiteNavbar";
 import SocialLinks from "./SocialLinks";
 import WhatsAppButton from "./WhatsAppButton";
-import HireFromUsDialog from "./HireFromUsDialog";
 import ConsentBanner from "./ConsentBanner";
 import CareerVedaBackground from "./background/CareerVedaBackground";
 import { navItems } from "../data/siteData";
@@ -96,19 +95,20 @@ const Layout = () => {
           <Link to="/case-studies" onClick={(event) => reloadSameRoute(event, "/case-studies")}>Case Studies</Link>
           <Link to="/contact" onClick={(event) => reloadSameRoute(event, "/contact")}>Contact Us</Link>
           <Link to="/enroll" onClick={(event) => reloadSameRoute(event, "/enroll")}>Enroll Now</Link>
-          {/* The LMS and the hiring form are other people's sites, so they open in
-              a new tab rather than replacing the page someone is reading. rel
-              closes the reverse-tabnabbing hole target="_blank" opens. Both are
-              absent from the list until a URL is filled in — see externalLinks.js. */}
-          {externalLinks.map(({label, href}) => (
-            <a
-              key={label}
-              href={href}
-              {...(href.startsWith("http") && {target: "_blank", rel: "noopener noreferrer"})}
-            >
-              {label}
-            </a>
-          ))}
+          {/* External destinations (the LMS) open in a new tab; internal ones
+              (/hire-from-us) stay in the app. Both are absent from the list until
+              a URL is filled in — see externalLinks.js. */}
+          {externalLinks.map(({label, href}) =>
+            href.startsWith("http") ? (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            ) : (
+              <Link key={label} to={href} onClick={(event) => reloadSameRoute(event, href)}>
+                {label}
+              </Link>
+            ),
+          )}
         </div>
         <div className="footer-col footer-col--policies">
           <h3>Policies</h3>
@@ -145,7 +145,6 @@ const Layout = () => {
           and must stay tappable while a route chunk loads. It reads the route
           itself to decide which message to prefill — see config/whatsapp.js. */}
       <WhatsAppButton />
-      <HireFromUsDialog />
       <ConsentBanner />
     </CareerVedaBackground>
   );

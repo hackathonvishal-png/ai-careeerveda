@@ -209,7 +209,7 @@ const JourneyLockCard = ({card, index, programTitle}) => {
     >
       <Link
         className="ga-journey-card ga-journey-lock-card"
-        to={`/enroll?program=${card.programId}`}
+        to={`/enroll/${card.programId}`}
         onClick={handleLockClick}
       >
         <span className="ga-journey-top">

@@ -2,11 +2,11 @@
 //  PUT YOUR TWO LINKS HERE. This is the only file you need to edit.
 // ─────────────────────────────────────────────────────────────────────────────
 //
-// These two destinations live outside the React app — the LMS is a separate
-// product and the hiring form is a Google Form — so they are plain URLs rather
-// than routes. They are collected here instead of being typed into the footer
-// and the mobile drawer separately, because a link that is updated in one of
-// the two places and not the other is the classic way these drift apart.
+// The LMS lives outside the React app, so it is a full URL. Hiring enquiries
+// have their own on-site page (/hire-from-us). Both are collected here instead
+// of being typed into the footer and the mobile drawer separately, because a
+// link that is updated in one of the two places and not the other is the
+// classic way these drift apart.
 //
 // Paste the full URL including https://. Leave a value as an empty string and
 // the link simply does not render anywhere — no dead link ever ships.
@@ -15,10 +15,9 @@
 //    e.g. "https://lms.careerveda.in"
 export const LMS_URL = "https://careervedaopcprivatelimited.edmingle.com/";
 
-// 2) "Hire From Us" — opens the on-site popup (HireFromUsDialog.jsx), which
-//    saves to the admin panel's Leads inbox and emails both sides. Any link
-//    to this href opens it.
-export const HIRE_FROM_US_HREF = "#hire-from-us";
+// 2) "Hire From Us" — the dedicated enquiry page. Its form saves to the admin
+//    panel's Leads inbox and emails both sides.
+export const HIRE_FROM_US_HREF = "/hire-from-us";
 
 // ─────────────────────────────────────────────────────────────────────────────
 

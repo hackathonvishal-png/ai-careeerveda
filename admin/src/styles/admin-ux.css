@@ -406,9 +406,6 @@ img.sidebar-mark {
 
 .section-kicker {
   display: block;
-  /* indigo-600, not indigo-500. #6366f1 on the white panel is 4.47:1 — under the
-     4.5:1 AA threshold by a hair, which axe correctly fails. #4f46e5 is 6.3:1
-     and reads as the same colour at this 10px size. */
   color: #4f46e5;
   font-size: 10px;
   font-weight: 850;
@@ -420,9 +417,6 @@ img.sidebar-mark {
   color: var(--muted);
   font-size: 11px;
 }
-
-/* The Leads page refreshes itself in the background; the dot marks that the
-   numbers on screen are being kept current without a reload. */
 .live-indicator {
   display: inline-flex;
   align-items: center;
@@ -525,9 +519,6 @@ img.sidebar-mark {
   border-radius: 8px;
   font-size: 11px;
 }
-
-/* Forms and editor */
-
 input[type="text"],
 input[type="email"],
 input[type="password"],

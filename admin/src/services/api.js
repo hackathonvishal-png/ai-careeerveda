@@ -59,7 +59,7 @@ export class ApiError extends Error {
 }
 
 const parse = async (response) => {
-  // 204 and the CSV export are not JSON.
+
   if (response.status === 204) return null;
 
   const type = response.headers.get("content-type") || "";
