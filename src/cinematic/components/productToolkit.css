@@ -1,3 +1,15 @@
+.pm-kit .pm-catalogue { width: min(1120px, 90%); margin: 40px auto 12px; color: var(--ink); text-align: left; }
+.pm-catalogue h2 { font-size: clamp(26px, 3vw, 42px); line-height: 1.15; letter-spacing: -.035em; }
+.pm-catalogue > p { margin: 14px 0; max-width: 74ch; }
+.pm-catalogue h3 { font-size: 21px; margin: 32px 0 14px; }
+.pm-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 12px; align-items: start; }
+.pm-categories details { background: white; border: 1px solid var(--line); border-radius: 16px; }
+.pm-categories summary { padding: 18px 20px; cursor: pointer; }
+.pm-categories summary::marker, .pm-categories a { color: var(--accent); }
+.pm-categories summary span, .pm-catalogue p { display: block; margin-top: 6px; font-size: 16px; line-height: 1.55; color: #425979; }
+.pm-categories ul { list-style: none; padding: 0 20px; margin: 0; }
+.pm-categories li { padding: 14px 0; border-top: 1px solid var(--line); }
+.pm-categories a { font-weight: 600; text-decoration: underline; }
 .ga-page .pm-kit {
   --ink: #102a5c;
   --accent: #2563eb;

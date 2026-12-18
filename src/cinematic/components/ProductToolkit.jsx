@@ -3,6 +3,8 @@ import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {ArrowLeft, ArrowRight, X} from "lucide-react";
 import ToolGlobe, {toolIcon, toolkits} from "./globe/ToolGlobe";
+import {directoryFor} from "../../data/toolDirectory";
+import {PM_AI_TOOL_GROUPS} from "../../data/pmAiTools";
 import "./productToolkit.css";
 
 function Logo({item: [, domain]}) {
@@ -12,6 +14,44 @@ function Logo({item: [, domain]}) {
 export function ProductToolkit({programId}) {
   const kit = toolkits[programId];
   return kit ? <ProgramToolkit key={programId} programId={programId} kit={kit} /> : null;
+}
+
+const catalogue = directoryFor("product-management");
+const sections = [
+  ["Core toolkit", catalogue.slice(0, PM_AI_TOOL_GROUPS.length)],
+  ["Additional recommendations", catalogue.slice(PM_AI_TOOL_GROUPS.length)],
+];
+
+function ProductToolList() {
+  return (
+    <section className="pm-catalogue" aria-labelledby="pm-catalogue-title">
+      <h2 id="pm-catalogue-title">{catalogue.flatMap(group => group.tools).length} AI and product management tools at CareerVeda</h2>
+      <p>Draft a product brief with ChatGPT, prototype a new feature in Figma AI or Lovable, and plan a sprint in Jira. Explore each category for more examples.</p>
+      {sections.map(([heading, groups]) => (
+        <div key={heading}>
+          <h3>{heading} · {groups.flatMap(group => group.tools).length} tools</h3>
+          <div className="pm-categories">
+            {groups.map(({label, tools}) => (
+              <details key={label}>
+                <summary>
+                  <strong>{label}</strong>
+                  <span>{tools.map(tool => tool.name).join(", ")}</span>
+                </summary>
+                <ul>
+                  {tools.map(({id, name, use}) => (
+                    <li key={id}>
+                      <a href={`/tools/product-management#${id}`}>{name}</a>
+                      <p>{use}</p>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
 }
 
 function ProgramToolkit({kit, programId}) {
@@ -62,6 +102,7 @@ function ProgramToolkit({kit, programId}) {
   return (
     <div className="pm-kit" data-program={programId} ref={root}>
       <ToolGlobe kit={kit} onDetails={open} modalOpen={!!selection} />
+      {programId === "product-management" && <ProductToolList />}
       <a href={`/tools/${programId}`} style={{display: "block", textAlign: "center", color: "var(--accent)", padding: "16px"}}>
         Browse all {kit.tools.length} tools and their uses
       </a>

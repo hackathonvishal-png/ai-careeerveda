@@ -70,6 +70,7 @@ const readOutput = file => fs.readFileSync(path.join(dist, file), "utf8");
 const directory = readOutput("tools/index.html");
 const reference = readOutput("llms-full.txt");
 const sitemap = readOutput("sitemap.xml");
+const pmPage = readOutput("programs/product-management/index.html");
 for (const program of Object.keys(toolPrograms)) {
   const route = "/tools/" + program;
   const html = readOutput(route + "/index.html");
@@ -80,6 +81,10 @@ for (const program of Object.keys(toolPrograms)) {
     for (const {id, use} of tools) {
       const target = route + "#" + id;
       const description = use.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      if (program === "product-management" &&
+          (!pmPage.includes(`href="${target}"`) || !pmPage.includes(description))) {
+        throw new Error("Missing course page tool or example for " + target);
+      }
       if (!directory.includes(`href="${target}"`) || !html.includes(`id="${id}"`) ||
           !html.includes(description) || !reference.includes(target + ")")) {
         throw new Error("Missing tool link or description for " + target);
