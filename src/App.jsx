@@ -9,6 +9,9 @@ import {applySeo} from "./lib/seoTags";
 import {absoluteUrl, OG_IMAGE} from "./config/siteMeta";
 import {organisationSchema, webSiteSchema, breadcrumbSchema, useJsonLd} from "./lib/structuredData";
 import * as routeChunks from "./lib/routeChunks";
+import {toolPrograms} from "./config/pageMeta";
+
+const ToolsPage = lazy(() => import("./pages/ToolsPage"));
 
 // Set once the app's tree has actually committed — an effect runs strictly
 // after mount, so anything waiting on this marker (scripts/snapshot.mjs takes
@@ -303,6 +306,10 @@ const App = () => {
           <Route path="/achievers" element={<Navigate to="/jobs" replace />} />
           <Route path="/faculty" element={<FacultyPage />} />
           <Route path="/blog" element={<BlogPage />} />
+          <Route path="/tools" element={<ToolsPage />} />
+          {Object.keys(toolPrograms).map(id => (
+            <Route key={id} path={`/tools/${id}`} element={<ToolsPage program={id} />} />
+          ))}
           <Route path="/blog/:slug" element={<BlogDetailPage />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
           <Route path="/case-studies/product-management" element={<CaseStudiesPage />} />

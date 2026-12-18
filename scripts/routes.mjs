@@ -46,6 +46,8 @@ export function monthYearToLastmod(value) {
 // both. They are kept because Bing and several smaller crawlers still read
 // them, and they cost nothing.
 const STATIC_ROUTES = [
+  ...Object.keys(pageMeta).filter(loc => loc === "/tools" || loc.startsWith("/tools/"))
+    .map(loc => ({loc, priority: "0.7", changefreq: "monthly"})),
   {loc: "/", priority: "1.0", changefreq: "weekly"},
   {loc: "/programs", priority: "0.9", changefreq: "weekly"},
   {loc: "/faculty", priority: "0.8", changefreq: "monthly"},

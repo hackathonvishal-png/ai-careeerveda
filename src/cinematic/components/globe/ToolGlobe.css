@@ -73,7 +73,7 @@
 .tg-switch button {
   font-size: 1.12cqw;
   font-weight: bold;
-  padding: 1cqw 2cqw;
+  padding: 1cqw 1.45cqw;
   border-radius: 0.82cqw;
   white-space: nowrap;
 }
@@ -136,8 +136,16 @@
   width: 5cqw;
   aspect-ratio: 1;
 }
+.pm-kit[data-program="business-analytics"] .tg-info {
+  --logo: 55%;
+}
+.pm-kit:is([data-program="business-analytics"], [data-program="gen-ai-agentic-ai"]) {
+  --globe-size: 34cqw;
+  --globe-mobile-size: 62cqw;
+  --globe-icon-size: 61%;
+}
 .tg-stage {
-  width: 43cqw;
+  width: var(--globe-size, 43cqw);
   aspect-ratio: 1;
   margin: 5.7cqw auto 6.8cqw;
   position: relative;
@@ -214,7 +222,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 13.1%;
+  width: var(--tile);
   aspect-ratio: 1;
   backface-visibility: hidden;
   opacity: 0;
@@ -230,11 +238,14 @@
 .tg img {
   display: grid;
   place-items: center;
-  width: 65%;
+  width: var(--logo, 65%);
   aspect-ratio: 1;
   pointer-events: none;
   object-fit: contain;
   border-radius: 20%;
+}
+.tg-sphere :is(.tg-sprite, img) {
+  width: var(--globe-icon-size, var(--logo, 65%));
 }
 .tg-sprite {
   background-image: url("./logos.webp");
@@ -306,7 +317,7 @@
   }
   .tg-switch button {
     font-size: clamp(10px, 3cqw, 15px);
-    padding: 11px 3cqw;
+    padding: 11px 2cqw;
     border-radius: 10px;
   }
   .tg-mode {
@@ -333,7 +344,7 @@
     width: 44px;
   }
   .tg-stage {
-    width: 76cqw;
+    width: var(--globe-mobile-size, 76cqw);
     left: 0;
     margin: 6cqw auto calc(5cqw + 42px);
   }

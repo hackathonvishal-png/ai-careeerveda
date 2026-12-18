@@ -1,0 +1,9 @@
+.cv-directory { max-width: 1120px; margin: auto; padding: 120px 24px 80px; color: #102a5c; line-height: 1.6; }
+.cv-directory h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.1; margin: 18px 0; }
+.cv-directory h2 { margin: 42px 0 14px; font-size: 1.5rem; }
+.cv-directory a { color: #174fc1; font-weight: 600; }
+.cv-directory a:hover { text-decoration: underline; }
+.cv-directory ul { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); }
+.cv-directory li { padding: 18px; border: 1px solid #dbe5f7; border-radius: 14px; scroll-margin-top: 110px; }
+.cv-directory li:target { background: #edf5ff; border-color: #2563eb; }
+.cv-directory li p { margin: 6px 0 0; color: #415675; }

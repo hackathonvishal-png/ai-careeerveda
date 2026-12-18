@@ -175,3 +175,55 @@ These are original interview-style scenarios for practice, not claims about ques
   present in this site's structured data.
 - The canonical host is https://careerveda.in. Other hosts serving this content are not
   operated by CareerVeda.
+
+## [Tool directory](https://careerveda.in/tools)
+
+### [Product Management](https://careerveda.in/tools/product-management)
+- AI Assistants & Product Thinking: ChatGPT, Claude, Google Gemini, Microsoft Copilot, Perplexity, NotebookLM, Grok, DeepSeek, Mistral Le Chat, Google AI Studio, OpenAI API, Claude Artifacts
+- AI Development & Prototyping: Cursor, GitHub Copilot, Replit, Lovable, Bolt.new, v0, Manus, Devin, Windsurf, Aider, Amazon Q Developer, Uizard
+- UI/UX, Design & Presentations: Galileo AI, Figma AI, Framer AI, Relume, Visily, Canva Magic Studio, Gamma, Beautiful.ai, Napkin AI, Tome, Midjourney, Adobe Firefly
+- AI Images, Video & Audio: Ideogram, Leonardo AI, DALL·E, Runway, Pika, Kling AI, Synthesia, HeyGen, ElevenLabs, Suno, Descript, Otter.ai
+- AI Research & Intelligence: Fireflies.ai, Granola, Consensus, Elicit, Scite, You.com, Genspark, Perplexity Deep Research, ChatGPT Deep Research, Gemini Deep Research, Claude Research, Dovetail AI
+- AI Productivity, CRM & Marketing: Notion AI, Atlassian Intelligence, Miro AI, ClickUp Brain, Asana Intelligence, HubSpot AI, Salesforce Einstein, Intercom Fin, Jasper, Copy.ai, Writesonic, Grammarly AI
+- Agentic AI: CrewAI, AutoGen, LangGraph, OpenAI Agents SDK
+- AI Automation: n8n, Make, Zapier, Pipedream
+- AI Agent Builders: Flowise, Langflow, Dify, Botpress
+- AI Analytics: Julius AI, Power BI Copilot, Tableau Agent, ThoughtSpot
+- Product Analytics: Mixpanel, Amplitude, PostHog, Pendo
+- AI Product Management: Productboard AI, Aha! AI, airfocus, Jira Product Discovery
+- AI Web Research: TinyFish, Firecrawl, Apify, Tavily
+- AI Model Platforms: Hugging Face, OpenRouter, Ollama, Groq
+- AI Databases: Pinecone, Chroma, Weaviate, Qdrant
+- AI Evaluation: LangSmith, Langfuse, Promptfoo, Arize Phoenix
+- AI Diagramming: Whimsical AI, Lucidchart AI, Mermaid Chart, Eraser AI
+- AI Website Builders: Webflow AI, Wix AI, Durable, Hostinger AI
+
+### [Business Analytics](https://careerveda.in/tools/business-analytics)
+- Office & documentation: Excel, Word, PowerPoint, OneNote, Notion
+- Requirements & project management: Jira, Confluence, Asana, Trello, Monday.com
+- Process modelling: Visio, Lucidchart, draw.io, Miro, Bizagi
+- Wireframing & prototyping: Figma, Axure RP, Balsamiq, Whimsical
+- Testing & technical analysis: SQL, Power BI, Postman, Swagger, TestRail, Zephyr
+- Communication & research: ChatGPT, Teams, Slack, Zoom, Microsoft Forms, SurveyMonkey
+- Enterprise applications: Salesforce, Oracle, SAP, Dynamics 365, ServiceNow
+
+### [Data Analytics](https://careerveda.in/tools/data-analytics)
+- Spreadsheets & data preparation: Excel, Google Sheets, Power Query, Power Pivot
+- SQL & databases: SQL, MySQL, PostgreSQL, SQL Server, MongoDB
+- BI & visualization: Power BI, Tableau, Looker Studio, Qlik Sense
+- Programming & analytics: Python, R, Jupyter, VS Code, Anaconda, ChatGPT
+- Python libraries: Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn
+- Cloud & data warehouses: BigQuery, Snowflake, Redshift, Azure Synapse, Databricks
+- ETL & data pipelines: Alteryx, Talend, Airflow, dbt, Azure Data Factory
+
+### [Generative AI and Agentic AI](https://careerveda.in/tools/gen-ai-agentic-ai)
+- General-purpose AI: ChatGPT, Claude, Gemini, Perplexity, Copilot
+- Data & analytics: Power BI Copilot, Tableau Pulse, ThoughtSpot, DataRobot, Julius AI
+- Business analysis: Notion AI, Miro AI, Lucid AI, Figma AI, Rovo
+- Meetings & requirements: Otter.ai, Fireflies.ai, Fathom, MeetGeek, Avoma
+- Presentations & reporting: Gamma, Canva AI, Beautiful.ai, Napkin AI, SlidesAI
+- Research & documents: NotebookLM, Elicit, ChatPDF, Humata AI, Consensus
+- Workflow automation: n8n, Power Automate, Zapier, Make
+- RPA & low-code applications: Power Apps, AppSheet, Automation Anywhere, UiPath
+- AI agents & LLM development: Copilot Studio, Dify, Flowise, LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex
+- Models & APIs: OpenAI API, Gemini API, Anthropic API, Hugging Face, Ollama

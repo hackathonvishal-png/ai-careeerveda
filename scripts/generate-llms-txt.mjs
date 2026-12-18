@@ -134,6 +134,25 @@ const policyLines = refundPolicy
   : [];
 
 
+import {directoryFor} from "../src/data/toolDirectory.js";
+import {toolPrograms} from "../src/config/pageMeta.js";
+
+function toolReference(full) {
+  const lines = ["", "## [Tool directory](" + url("/tools") + ")"];
+  for (const [id, name] of Object.entries(toolPrograms)) {
+    const link = url("/tools/" + id);
+    lines.push("", "### [" + name + "](" + link + ")");
+    for (const group of directoryFor(id)) {
+      if (full) {
+        lines.push("", "#### " + group.label, ...group.tools.map(t => `- [${t.name}](${link}#${t.id}) — ${t.use}`));
+      } else {
+        lines.push("- " + group.label + ": " + group.tools.map(t => t.name).join(", "));
+      }
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+
 const content = `# ${SITE_NAME}
 
 > ${ORGANISATION.description}
@@ -200,7 +219,7 @@ ${caseStudyLines.join("\n")}
 `;
 
 const target = path.join(ROOT, "public", "llms.txt");
-fs.writeFileSync(target, content, "utf8");
+fs.writeFileSync(target, content + toolReference(false), "utf8");
 
 console.log(
   `llms.txt: ${programCatalog.length} programs, ${faqs.length} FAQs, ${blogLines.length} blog articles, ${caseStudyLines.length} case studies -> ${path.relative(ROOT, target)}`,
@@ -270,7 +289,7 @@ ${renderPolicy(refundPolicy)}
 `;
 
 const fullTarget = path.join(ROOT, "public", "llms-full.txt");
-fs.writeFileSync(fullTarget, full, "utf8");
+fs.writeFileSync(fullTarget, full + toolReference(true), "utf8");
 console.log(`llms-full.txt: ${programCatalog.length} programs in full -> ${path.relative(ROOT, fullTarget)}`);
 
 if (!SITE_URL || !SITE_URL.startsWith("http")) {

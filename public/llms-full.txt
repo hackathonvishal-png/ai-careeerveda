@@ -1018,3 +1018,338 @@ For refund requests or questions about this policy, please contact:
 - Address: CareerVeda OPC Private Limited, Awfis Majestic Signia, 1st Floor, Plot No. A-27, Block A, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309
 - Business hours: Mon–Sat, 10:00 AM to 07:00 PM (Sunday closed)
 By enrolling in CareerVeda programs, you acknowledge that you have read, understood, and agree to this Refund Policy. We encourage you to carefully review all terms before making payment.
+
+## [Tool directory](https://careerveda.in/tools)
+
+### [Product Management](https://careerveda.in/tools/product-management)
+
+#### AI Assistants & Product Thinking
+- [ChatGPT](https://careerveda.in/tools/product-management#chatgpt) — Draft PRDs, user stories, release notes, and explore product ideas from rough prompts.
+- [Claude](https://careerveda.in/tools/product-management#claude) — Analyze long docs, compare strategy options, and refine specs with careful reasoning.
+- [Google Gemini](https://careerveda.in/tools/product-management#google-gemini) — Research markets, summarize findings, and connect insights across Google Workspace.
+- [Microsoft Copilot](https://careerveda.in/tools/product-management#microsoft-copilot) — Speed up PM workflows in Word, Excel, PowerPoint, Outlook, and Teams.
+- [Perplexity](https://careerveda.in/tools/product-management#perplexity) — Run fast competitor and market research with source-backed answers.
+- [NotebookLM](https://careerveda.in/tools/product-management#notebooklm) — Turn research docs into briefs, FAQs, and insights grounded in your sources.
+- [Grok](https://careerveda.in/tools/product-management#grok) — Brainstorm angles, test narratives, and explore real-time topic conversations.
+- [DeepSeek](https://careerveda.in/tools/product-management#deepseek) — Break down technical tradeoffs and reason through complex product problems.
+- [Mistral Le Chat](https://careerveda.in/tools/product-management#mistral-le-chat) — Use a lightweight assistant for research, drafting, and day-to-day PM productivity.
+- [Google AI Studio](https://careerveda.in/tools/product-management#google-ai-studio) — Prototype AI feature prompts and evaluate model behavior before engineering build.
+- [OpenAI API](https://careerveda.in/tools/product-management#openai-api) — Power product features like summarization, chat, classification, and copilots.
+- [Claude Artifacts](https://careerveda.in/tools/product-management#claude-artifacts) — Create quick interactive prototypes and shareable concepts for stakeholder feedback.
+
+#### AI Development & Prototyping
+- [Cursor](https://careerveda.in/tools/product-management#cursor) — Prototype features with an AI code editor and iterate on product experiments faster.
+- [GitHub Copilot](https://careerveda.in/tools/product-management#github-copilot) — Generate code snippets and accelerate technical spikes with your dev team.
+- [Replit](https://careerveda.in/tools/product-management#replit) — Build and demo working apps in-browser for quick stakeholder validation.
+- [Lovable](https://careerveda.in/tools/product-management#lovable) — Turn product ideas into MVP web apps without waiting for a full sprint.
+- [Bolt.new](https://careerveda.in/tools/product-management#bolt-new) — Generate full-stack prototypes to test flows, onboarding, and core value props.
+- [v0](https://careerveda.in/tools/product-management#v0) — Create UI drafts from prompts to align quickly on layout and product direction.
+- [Manus](https://careerveda.in/tools/product-management#manus) — Delegate multi-step tasks to an agent for research, drafting, or operational work.
+- [Devin](https://careerveda.in/tools/product-management#devin) — Explore autonomous software-engineering workflows for scoped product tasks.
+- [Windsurf](https://careerveda.in/tools/product-management#windsurf) — Build and refine app experiences with an AI-native development workflow.
+- [Aider](https://careerveda.in/tools/product-management#aider) — Make targeted codebase edits during prototypes and product experiments.
+- [Amazon Q Developer](https://careerveda.in/tools/product-management#amazon-q-developer) — Support cloud product development, architecture questions, and implementation.
+- [Uizard](https://careerveda.in/tools/product-management#uizard) — Convert ideas into wireframes and clickable prototypes for early usability tests.
+
+#### UI/UX, Design & Presentations
+- [Galileo AI](https://careerveda.in/tools/product-management#galileo-ai) — Generate UI concepts from prompts to explore product directions quickly.
+- [Figma AI](https://careerveda.in/tools/product-management#figma-ai) — Design screens, flows, and UX copy faster inside your product design workflow.
+- [Framer AI](https://careerveda.in/tools/product-management#framer-ai) — Publish polished landing pages and product sites without heavy dev effort.
+- [Relume](https://careerveda.in/tools/product-management#relume) — Create sitemaps and wireframes to structure product information architecture.
+- [Visily](https://careerveda.in/tools/product-management#visily) — Turn rough ideas into mockups and wireframes for early product discussions.
+- [Canva Magic Studio](https://careerveda.in/tools/product-management#canva-magic-studio) — Build launch assets, one-pagers, and social visuals for product communication.
+- [Gamma](https://careerveda.in/tools/product-management#gamma) — Create product decks, roadmaps, and updates in minutes from an outline.
+- [Beautiful.ai](https://careerveda.in/tools/product-management#beautiful-ai) — Make clean business presentations for reviews, pitches, and stakeholder buy-in.
+- [Napkin AI](https://careerveda.in/tools/product-management#napkin-ai) — Turn product text into diagrams and visuals for clearer storytelling.
+- [Tome](https://careerveda.in/tools/product-management#tome) — Craft narrative product stories for pitches, demos, and vision presentations.
+- [Midjourney](https://careerveda.in/tools/product-management#midjourney) — Generate concept imagery for moodboards, campaigns, and product storytelling.
+- [Adobe Firefly](https://careerveda.in/tools/product-management#adobe-firefly) — Create safe-to-use generative visuals for marketing and product assets.
+
+#### AI Images, Video & Audio
+- [Ideogram](https://careerveda.in/tools/product-management#ideogram) — Generate images and typography for product campaigns and visual concepts.
+- [Leonardo AI](https://careerveda.in/tools/product-management#leonardo-ai) — Create creative visuals for feature launches and product branding.
+- [DALL·E](https://careerveda.in/tools/product-management#dall-e) — Generate quick concept images for mockups, decks, and ideation sessions.
+- [Runway](https://careerveda.in/tools/product-management#runway) — Produce product videos and visual edits for demos and marketing.
+- [Pika](https://careerveda.in/tools/product-management#pika) — Create short AI videos to explain features or concepts quickly.
+- [Kling AI](https://careerveda.in/tools/product-management#kling-ai) — Build cinematic video stories for product launches and campaigns.
+- [Synthesia](https://careerveda.in/tools/product-management#synthesia) — Make avatar-led training and product walkthrough videos at scale.
+- [HeyGen](https://careerveda.in/tools/product-management#heygen) — Create presenter videos for onboarding, demos, and stakeholder updates.
+- [ElevenLabs](https://careerveda.in/tools/product-management#elevenlabs) — Generate natural voiceovers for demos, prototypes, and product videos.
+- [Suno](https://careerveda.in/tools/product-management#suno) — Create custom audio/music for product content and brand moments.
+- [Descript](https://careerveda.in/tools/product-management#descript) — Edit podcasts, demos, and customer interviews by editing text.
+- [Otter.ai](https://careerveda.in/tools/product-management#otter-ai) — Transcribe user interviews and meetings into searchable product insights.
+
+#### AI Research & Intelligence
+- [Fireflies.ai](https://careerveda.in/tools/product-management#fireflies-ai) — Capture meeting notes and action items from customer and stakeholder calls.
+- [Granola](https://careerveda.in/tools/product-management#granola) — Turn meetings into clean notes so PMs can focus on the conversation.
+- [Consensus](https://careerveda.in/tools/product-management#consensus) — Find evidence-backed answers from research papers for informed decisions.
+- [Elicit](https://careerveda.in/tools/product-management#elicit) — Speed up literature and evidence reviews when exploring problem spaces.
+- [Scite](https://careerveda.in/tools/product-management#scite) — Verify claims and sources before using research in product decisions.
+- [You.com](https://careerveda.in/tools/product-management#you-com) — Use AI search to gather quick context across web sources.
+- [Genspark](https://careerveda.in/tools/product-management#genspark) — Automate research synthesis into structured summaries and briefs.
+- [Perplexity Deep Research](https://careerveda.in/tools/product-management#perplexity-deep-research) — Run deeper market intelligence with citations for strategy work.
+- [ChatGPT Deep Research](https://careerveda.in/tools/product-management#chatgpt-deep-research) — Produce structured competitive research reports for product planning.
+- [Gemini Deep Research](https://careerveda.in/tools/product-management#gemini-deep-research) — Analyze industries and trends with long-form AI-assisted research.
+- [Claude Research](https://careerveda.in/tools/product-management#claude-research) — Synthesize complex sources into strategic recommendations and briefs.
+- [Dovetail AI](https://careerveda.in/tools/product-management#dovetail-ai) — Analyze user interviews and feedback to uncover patterns and opportunities.
+
+#### AI Productivity, CRM & Marketing
+- [Notion AI](https://careerveda.in/tools/product-management#notion-ai) — Write PRDs, meeting notes, and knowledge-base docs where your team works.
+- [Atlassian Intelligence](https://careerveda.in/tools/product-management#atlassian-intelligence) — Summarize Jira/Confluence work and speed up delivery workflows.
+- [Miro AI](https://careerveda.in/tools/product-management#miro-ai) — Brainstorm, cluster ideas, and map journeys with your product team.
+- [ClickUp Brain](https://careerveda.in/tools/product-management#clickup-brain) — Plan projects, summarize updates, and manage execution with AI assistance.
+- [Asana Intelligence](https://careerveda.in/tools/product-management#asana-intelligence) — Track plans, risks, and status updates across product initiatives.
+- [HubSpot AI](https://careerveda.in/tools/product-management#hubspot-ai) — Connect product launches to CRM, campaigns, and customer lifecycle data.
+- [Salesforce Einstein](https://careerveda.in/tools/product-management#salesforce-einstein) — Surface customer intelligence and predictions for product-led decisions.
+- [Intercom Fin](https://careerveda.in/tools/product-management#intercom-fin) — Deflect support queries and learn from customer issues with AI support.
+- [Jasper](https://careerveda.in/tools/product-management#jasper) — Create on-brand marketing copy for launches and product messaging.
+- [Copy.ai](https://careerveda.in/tools/product-management#copy-ai) — Generate sales and marketing drafts for go-to-market experiments.
+- [Writesonic](https://careerveda.in/tools/product-management#writesonic) — Produce SEO and content assets that support product discovery.
+- [Grammarly AI](https://careerveda.in/tools/product-management#grammarly-ai) — Polish PRDs, emails, and stakeholder communication with clear writing.
+
+#### Agentic AI
+- [CrewAI](https://careerveda.in/tools/product-management#crewai) — Assign competitor research and synthesis to separate agents.
+- [AutoGen](https://careerveda.in/tools/product-management#autogen) — Simulate a conversation between a reviewer and a spec writer.
+- [LangGraph](https://careerveda.in/tools/product-management#langgraph) — Map approval steps and retries for an AI workflow.
+- [OpenAI Agents SDK](https://careerveda.in/tools/product-management#openai-agents-sdk) — Prototype a support agent that hands complex cases to a person.
+
+#### AI Automation
+- [n8n](https://careerveda.in/tools/product-management#n8n) — Route feedback into a triage queue.
+- [Make](https://careerveda.in/tools/product-management#make) — Connect form submissions to your roadmap tracker.
+- [Zapier](https://careerveda.in/tools/product-management#zapier) — Notify the team when a high-value customer reports a bug.
+- [Pipedream](https://careerveda.in/tools/product-management#pipedream) — Test webhook integrations before committing engineering time.
+
+#### AI Agent Builders
+- [Flowise](https://careerveda.in/tools/product-management#flowise) — Build a chatbot over your product documentation.
+- [Langflow](https://careerveda.in/tools/product-management#langflow) — Compare retrieval flows for a product assistant.
+- [Dify](https://careerveda.in/tools/product-management#dify) — Prototype an internal tool for summarizing feature requests.
+- [Botpress](https://careerveda.in/tools/product-management#botpress) — Design onboarding conversations and escalation paths.
+
+#### AI Analytics
+- [Julius AI](https://careerveda.in/tools/product-management#julius-ai) — Explore activation patterns in a CSV export.
+- [Power BI Copilot](https://careerveda.in/tools/product-management#power-bi-copilot) — Summarize changes in your weekly adoption dashboard.
+- [Tableau Agent](https://careerveda.in/tools/product-management#tableau-agent) — Investigate which customer segments drive churn.
+- [ThoughtSpot](https://careerveda.in/tools/product-management#thoughtspot) — Ask questions about revenue trends in plain language.
+
+#### Product Analytics
+- [Mixpanel](https://careerveda.in/tools/product-management#mixpanel) — Find where users abandon onboarding.
+- [Amplitude](https://careerveda.in/tools/product-management#amplitude) — Compare retention across feature adoption cohorts.
+- [PostHog](https://careerveda.in/tools/product-management#posthog) — Pair session replays with funnel drop-offs.
+- [Pendo](https://careerveda.in/tools/product-management#pendo) — Guide new users through a feature and measure adoption.
+
+#### AI Product Management
+- [Productboard AI](https://careerveda.in/tools/product-management#productboard-ai) — Group feedback by the features customers request.
+- [Aha! AI](https://careerveda.in/tools/product-management#aha-ai) — Turn strategic goals into draft roadmap initiatives.
+- [airfocus](https://careerveda.in/tools/product-management#airfocus) — Score competing requests against product objectives.
+- [Jira Product Discovery](https://careerveda.in/tools/product-management#jira-product-discovery) — Connect discovery evidence to Jira delivery work.
+
+#### AI Web Research
+- [TinyFish](https://careerveda.in/tools/product-management#tinyfish) — Monitor changes to competitor onboarding flows.
+- [Firecrawl](https://careerveda.in/tools/product-management#firecrawl) — Convert public pricing pages into structured comparison data.
+- [Apify](https://careerveda.in/tools/product-management#apify) — Collect public reviews for pain point analysis.
+- [Tavily](https://careerveda.in/tools/product-management#tavily) — Find sources for a market opportunity brief.
+
+#### AI Model Platforms
+- [Hugging Face](https://careerveda.in/tools/product-management#hugging-face) — Compare models for a new classification feature.
+- [OpenRouter](https://careerveda.in/tools/product-management#openrouter) — Test the same product prompt across model providers.
+- [Ollama](https://careerveda.in/tools/product-management#ollama) — Run a prototype locally using sample feedback.
+- [Groq](https://careerveda.in/tools/product-management#groq) — Measure response latency for a live assistant.
+
+#### AI Databases
+- [Pinecone](https://careerveda.in/tools/product-management#pinecone) — Retrieve relevant help articles for support queries.
+- [Chroma](https://careerveda.in/tools/product-management#chroma) — Prototype semantic search over interview notes.
+- [Weaviate](https://careerveda.in/tools/product-management#weaviate) — Combine keyword and semantic search in a catalog.
+- [Qdrant](https://careerveda.in/tools/product-management#qdrant) — Find similar feedback filtered by customer segment.
+
+#### AI Evaluation
+- [LangSmith](https://careerveda.in/tools/product-management#langsmith) — Trace why an assistant gave an incorrect response.
+- [Langfuse](https://careerveda.in/tools/product-management#langfuse) — Track cost and user ratings across prompt versions.
+- [Promptfoo](https://careerveda.in/tools/product-management#promptfoo) — Run regression tests against acceptance criteria.
+- [Arize Phoenix](https://careerveda.in/tools/product-management#arize-phoenix) — Inspect retrieval errors in a question-answering prototype.
+
+#### AI Diagramming
+- [Whimsical AI](https://careerveda.in/tools/product-management#whimsical-ai) — Sketch alternate onboarding paths.
+- [Lucidchart AI](https://careerveda.in/tools/product-management#lucidchart-ai) — Map handoffs between sales and support.
+- [Mermaid Chart](https://careerveda.in/tools/product-management#mermaid-chart) — Generate a sequence diagram for an integration spec.
+- [Eraser AI](https://careerveda.in/tools/product-management#eraser-ai) — Document system dependencies for launch planning.
+
+#### AI Website Builders
+- [Webflow AI](https://careerveda.in/tools/product-management#webflow-ai) — Publish a landing page to test demand.
+- [Wix AI](https://careerveda.in/tools/product-management#wix-ai) — Draft a signup site for a pilot.
+- [Durable](https://careerveda.in/tools/product-management#durable) — Create a quick concept page for customer interviews.
+- [Hostinger AI](https://careerveda.in/tools/product-management#hostinger-ai) — Build a waitlist page for an upcoming release.
+
+### [Business Analytics](https://careerveda.in/tools/business-analytics)
+
+#### Office & documentation
+- [Excel](https://careerveda.in/tools/business-analytics#excel) — Reconcile source data and summarize monthly performance with pivot tables.
+- [Word](https://careerveda.in/tools/business-analytics#word) — Document business requirements, scope and approval criteria in a BRD.
+- [PowerPoint](https://careerveda.in/tools/business-analytics#powerpoint) — Present solution options and their costs to stakeholders.
+- [OneNote](https://careerveda.in/tools/business-analytics#onenote) — Organize interview notes by stakeholder and open question.
+- [Notion](https://careerveda.in/tools/business-analytics#notion) — Keep a searchable record of decisions and requirements.
+
+#### Requirements & project management
+- [Jira](https://careerveda.in/tools/business-analytics#jira) — Break requirements into user stories with testable acceptance criteria.
+- [Confluence](https://careerveda.in/tools/business-analytics#confluence) — Link functional specifications and decision logs to delivery tickets.
+- [Asana](https://careerveda.in/tools/business-analytics#asana) — Track dependencies and owners for stakeholder sign-off.
+- [Trello](https://careerveda.in/tools/business-analytics#trello) — Visualize requests from intake through validation.
+- [Monday.com](https://careerveda.in/tools/business-analytics#monday-com) — Track milestones and highlight overdue deliverables.
+
+#### Process modelling
+- [Visio](https://careerveda.in/tools/business-analytics#visio) — Compare current and proposed workflows using swimlanes.
+- [Lucidchart](https://careerveda.in/tools/business-analytics#lucidchart) — Map handoffs between teams and systems.
+- [draw.io](https://careerveda.in/tools/business-analytics#draw-io) — Diagram system interactions and data flows for a specification.
+- [Miro](https://careerveda.in/tools/business-analytics#miro) — Run a workshop to group pain points and agree on priorities.
+- [Bizagi](https://careerveda.in/tools/business-analytics#bizagi) — Model BPMN events, decisions and exception paths.
+
+#### Wireframing & prototyping
+- [Figma](https://careerveda.in/tools/business-analytics#figma) — Validate a proposed screen flow before development.
+- [Axure RP](https://careerveda.in/tools/business-analytics#axure-rp) — Prototype conditional forms and validation rules.
+- [Balsamiq](https://careerveda.in/tools/business-analytics#balsamiq) — Sketch a low-fidelity screen during a requirements session.
+- [Whimsical](https://careerveda.in/tools/business-analytics#whimsical) — Connect wireframes to user journeys.
+
+#### Testing & technical analysis
+- [SQL](https://careerveda.in/tools/business-analytics#sql) — Join orders to customers and check whether a report counts each order once.
+- [Power BI](https://careerveda.in/tools/business-analytics#power-bi) — Model relationships and write DAX measures for a KPI dashboard.
+- [Postman](https://careerveda.in/tools/business-analytics#postman) — Check API responses against documented business rules.
+- [Swagger](https://careerveda.in/tools/business-analytics#swagger) — Review request fields and response schemas with engineers.
+- [TestRail](https://careerveda.in/tools/business-analytics#testrail) — Plan user acceptance tests and record evidence for sign-off.
+- [Zephyr](https://careerveda.in/tools/business-analytics#zephyr) — Trace requirements to test cases and defects.
+
+#### Communication & research
+- [ChatGPT](https://careerveda.in/tools/business-analytics#chatgpt) — Turn a business question into a draft analysis plan and check the assumptions.
+- [Teams](https://careerveda.in/tools/business-analytics#teams) — Host requirements workshops and capture follow-up actions.
+- [Slack](https://careerveda.in/tools/business-analytics#slack) — Resolve open questions with delivery teams.
+- [Zoom](https://careerveda.in/tools/business-analytics#zoom) — Interview stakeholders and walk through prototypes.
+- [Microsoft Forms](https://careerveda.in/tools/business-analytics#microsoft-forms) — Collect structured feedback from pilot users.
+- [SurveyMonkey](https://careerveda.in/tools/business-analytics#surveymonkey) — Compare satisfaction across stakeholder groups.
+
+#### Enterprise applications
+- [Salesforce](https://careerveda.in/tools/business-analytics#salesforce) — Map lead stages and identify missing CRM fields.
+- [Oracle](https://careerveda.in/tools/business-analytics#oracle) — Document finance processes and reconcile transaction records.
+- [SAP](https://careerveda.in/tools/business-analytics#sap) — Trace purchase orders through receipt and invoicing.
+- [Dynamics 365](https://careerveda.in/tools/business-analytics#dynamics-365) — Map customer service cases to resolution workflows.
+- [ServiceNow](https://careerveda.in/tools/business-analytics#servicenow) — Define incident routing rules and response targets.
+
+### [Data Analytics](https://careerveda.in/tools/data-analytics)
+
+#### Spreadsheets & data preparation
+- [Excel](https://careerveda.in/tools/data-analytics#excel) — Reconcile source data and summarize monthly performance with pivot tables.
+- [Google Sheets](https://careerveda.in/tools/data-analytics#google-sheets) — Share a live tracker with validation rules and lookup formulas.
+- [Power Query](https://careerveda.in/tools/data-analytics#power-query) — Build repeatable steps to clean and merge monthly files.
+- [Power Pivot](https://careerveda.in/tools/data-analytics#power-pivot) — Relate multiple tables and calculate measures in Excel.
+
+#### SQL & databases
+- [SQL](https://careerveda.in/tools/data-analytics#sql) — Join orders to customers and check whether a report counts each order once.
+- [MySQL](https://careerveda.in/tools/data-analytics#mysql) — Aggregate transaction records by customer segment.
+- [PostgreSQL](https://careerveda.in/tools/data-analytics#postgresql) — Calculate rolling averages and rank cohorts with window functions.
+- [SQL Server](https://careerveda.in/tools/data-analytics#sql-server) — Build reporting views over operational tables.
+- [MongoDB](https://careerveda.in/tools/data-analytics#mongodb) — Aggregate nested event documents for a usage report.
+
+#### BI & visualization
+- [Power BI](https://careerveda.in/tools/data-analytics#power-bi) — Model relationships and write DAX measures for a KPI dashboard.
+- [Tableau](https://careerveda.in/tools/data-analytics#tableau) — Build interactive dashboards to compare regions and product lines.
+- [Looker Studio](https://careerveda.in/tools/data-analytics#looker-studio) — Combine marketing metrics into a shareable report.
+- [Qlik Sense](https://careerveda.in/tools/data-analytics#qlik-sense) — Explore relationships between sales, inventory and demand.
+
+#### Programming & analytics
+- [Python](https://careerveda.in/tools/data-analytics#python) — Automate cleaning and exploratory analysis across multiple datasets.
+- [R](https://careerveda.in/tools/data-analytics#r) — Test hypotheses and report confidence intervals.
+- [Jupyter](https://careerveda.in/tools/data-analytics#jupyter) — Combine code, charts and findings in a reproducible notebook.
+- [VS Code](https://careerveda.in/tools/data-analytics#vs-code) — Debug Python scripts and organize SQL queries.
+- [Anaconda](https://careerveda.in/tools/data-analytics#anaconda) — Keep project-specific analysis libraries in separate environments.
+- [ChatGPT](https://careerveda.in/tools/data-analytics#chatgpt) — Turn a business question into a draft analysis plan and check the assumptions.
+
+#### Python libraries
+- [Pandas](https://careerveda.in/tools/data-analytics#pandas) — Clean missing values and aggregate rows by category.
+- [NumPy](https://careerveda.in/tools/data-analytics#numpy) — Calculate summary statistics across numeric arrays.
+- [Matplotlib](https://careerveda.in/tools/data-analytics#matplotlib) — Customize axes and annotations for a reporting chart.
+- [Seaborn](https://careerveda.in/tools/data-analytics#seaborn) — Compare distributions and inspect correlations.
+- [Scikit-learn](https://careerveda.in/tools/data-analytics#scikit-learn) — Evaluate a baseline prediction model on held-out data.
+
+#### Cloud & data warehouses
+- [BigQuery](https://careerveda.in/tools/data-analytics#bigquery) — Query large event tables to measure retention.
+- [Snowflake](https://careerveda.in/tools/data-analytics#snowflake) — Build shared reporting tables for multiple teams.
+- [Redshift](https://careerveda.in/tools/data-analytics#redshift) — Summarize warehouse data for scheduled reports.
+- [Azure Synapse](https://careerveda.in/tools/data-analytics#azure-synapse) — Join lake and warehouse data for analysis.
+- [Databricks](https://careerveda.in/tools/data-analytics#databricks) — Process large datasets with collaborative Spark notebooks.
+
+#### ETL & data pipelines
+- [Alteryx](https://careerveda.in/tools/data-analytics#alteryx) — Blend spreadsheets and database extracts in a visual workflow.
+- [Talend](https://careerveda.in/tools/data-analytics#talend) — Validate and transform records before loading them.
+- [Airflow](https://careerveda.in/tools/data-analytics#airflow) — Schedule pipeline tasks and monitor failed runs.
+- [dbt](https://careerveda.in/tools/data-analytics#dbt) — Test and document SQL transformations in the warehouse.
+- [Azure Data Factory](https://careerveda.in/tools/data-analytics#azure-data-factory) — Schedule imports from source systems into a data lake.
+
+### [Generative AI and Agentic AI](https://careerveda.in/tools/gen-ai-agentic-ai)
+
+#### General-purpose AI
+- [ChatGPT](https://careerveda.in/tools/gen-ai-agentic-ai#chatgpt) — Turn a business question into a draft analysis plan and check the assumptions.
+- [Claude](https://careerveda.in/tools/gen-ai-agentic-ai#claude) — Compare long specifications and flag conflicting requirements.
+- [Gemini](https://careerveda.in/tools/gen-ai-agentic-ai#gemini) — Summarize research across documents and spreadsheets.
+- [Perplexity](https://careerveda.in/tools/gen-ai-agentic-ai#perplexity) — Find sources for a market brief and verify the claims.
+- [Copilot](https://careerveda.in/tools/gen-ai-agentic-ai#copilot) — Draft meeting summaries and reports in Microsoft 365.
+
+#### Data & analytics
+- [Power BI Copilot](https://careerveda.in/tools/gen-ai-agentic-ai#power-bi-copilot) — Draft report summaries and DAX calculations.
+- [Tableau Pulse](https://careerveda.in/tools/gen-ai-agentic-ai#tableau-pulse) — Review metric changes and investigate likely drivers.
+- [ThoughtSpot](https://careerveda.in/tools/gen-ai-agentic-ai#thoughtspot) — Ask questions about performance in everyday language.
+- [DataRobot](https://careerveda.in/tools/gen-ai-agentic-ai#datarobot) — Compare predictive models for a forecasting task.
+- [Julius AI](https://careerveda.in/tools/gen-ai-agentic-ai#julius-ai) — Explore spreadsheet data and draft charts from questions.
+
+#### Business analysis
+- [Notion AI](https://careerveda.in/tools/gen-ai-agentic-ai#notion-ai) — Turn workshop notes into a requirements draft.
+- [Miro AI](https://careerveda.in/tools/gen-ai-agentic-ai#miro-ai) — Cluster workshop ideas by customer need.
+- [Lucid AI](https://careerveda.in/tools/gen-ai-agentic-ai#lucid-ai) — Draft a process diagram from a text description.
+- [Figma AI](https://careerveda.in/tools/gen-ai-agentic-ai#figma-ai) — Explore interface layouts for a proposed workflow.
+- [Rovo](https://careerveda.in/tools/gen-ai-agentic-ai#rovo) — Find related decisions across Jira and Confluence.
+
+#### Meetings & requirements
+- [Otter.ai](https://careerveda.in/tools/gen-ai-agentic-ai#otter-ai) — Review interview transcripts for recurring customer needs.
+- [Fireflies.ai](https://careerveda.in/tools/gen-ai-agentic-ai#fireflies-ai) — Extract follow-up tasks from discovery calls.
+- [Fathom](https://careerveda.in/tools/gen-ai-agentic-ai#fathom) — Share key moments from stakeholder interviews.
+- [MeetGeek](https://careerveda.in/tools/gen-ai-agentic-ai#meetgeek) — Summarize meeting decisions and unresolved questions.
+- [Avoma](https://careerveda.in/tools/gen-ai-agentic-ai#avoma) — Identify objections raised in sales calls.
+
+#### Presentations & reporting
+- [Gamma](https://careerveda.in/tools/gen-ai-agentic-ai#gamma) — Turn findings into an executive presentation.
+- [Canva AI](https://careerveda.in/tools/gen-ai-agentic-ai#canva-ai) — Create visual summaries of project outcomes.
+- [Beautiful.ai](https://careerveda.in/tools/gen-ai-agentic-ai#beautiful-ai) — Lay out a consistent monthly business review.
+- [Napkin AI](https://careerveda.in/tools/gen-ai-agentic-ai#napkin-ai) — Convert written explanations into diagrams.
+- [SlidesAI](https://careerveda.in/tools/gen-ai-agentic-ai#slidesai) — Draft presentation slides from a report.
+
+#### Research & documents
+- [NotebookLM](https://careerveda.in/tools/gen-ai-agentic-ai#notebooklm) — Compare findings across uploaded research sources.
+- [Elicit](https://careerveda.in/tools/gen-ai-agentic-ai#elicit) — Extract study methods and results into an evidence table.
+- [ChatPDF](https://careerveda.in/tools/gen-ai-agentic-ai#chatpdf) — Locate clauses in a lengthy PDF specification.
+- [Humata AI](https://careerveda.in/tools/gen-ai-agentic-ai#humata-ai) — Query technical documents for implementation constraints.
+- [Consensus](https://careerveda.in/tools/gen-ai-agentic-ai#consensus) — Review published evidence for a research question.
+
+#### Workflow automation
+- [n8n](https://careerveda.in/tools/gen-ai-agentic-ai#n8n) — Route new requests through an AI classifier and a human approval step.
+- [Power Automate](https://careerveda.in/tools/gen-ai-agentic-ai#power-automate) — Request approval when a document changes in SharePoint.
+- [Zapier](https://careerveda.in/tools/gen-ai-agentic-ai#zapier) — Create a CRM task when a qualified lead submits a form.
+- [Make](https://careerveda.in/tools/gen-ai-agentic-ai#make) — Branch a workflow by request type and notify the right team.
+
+#### RPA & low-code applications
+- [Power Apps](https://careerveda.in/tools/gen-ai-agentic-ai#power-apps) — Build an internal app for submitting and reviewing requests.
+- [AppSheet](https://careerveda.in/tools/gen-ai-agentic-ai#appsheet) — Convert spreadsheet records into a mobile inspection app.
+- [Automation Anywhere](https://careerveda.in/tools/gen-ai-agentic-ai#automation-anywhere) — Automate repetitive data entry across business applications.
+- [UiPath](https://careerveda.in/tools/gen-ai-agentic-ai#uipath) — Extract invoice fields and route exceptions for review.
+
+#### AI agents & LLM development
+- [Copilot Studio](https://careerveda.in/tools/gen-ai-agentic-ai#copilot-studio) — Create a support agent grounded in company policies.
+- [Dify](https://careerveda.in/tools/gen-ai-agentic-ai#dify) — Build a document assistant with retrieval and model steps.
+- [Flowise](https://careerveda.in/tools/gen-ai-agentic-ai#flowise) — Connect retrieval and generation in a visual workflow.
+- [LangChain](https://careerveda.in/tools/gen-ai-agentic-ai#langchain) — Connect a language model to search and calculation tools.
+- [LangGraph](https://careerveda.in/tools/gen-ai-agentic-ai#langgraph) — Add state, retries and human review to an agent.
+- [CrewAI](https://careerveda.in/tools/gen-ai-agentic-ai#crewai) — Assign research and review tasks to collaborating agents.
+- [AutoGen](https://careerveda.in/tools/gen-ai-agentic-ai#autogen) — Prototype an agent conversation for iterative problem solving.
+- [LlamaIndex](https://careerveda.in/tools/gen-ai-agentic-ai#llamaindex) — Index documents so agents can retrieve relevant passages.
+
+#### Models & APIs
+- [OpenAI API](https://careerveda.in/tools/gen-ai-agentic-ai#openai-api) — Add structured extraction and tool calls to an application.
+- [Gemini API](https://careerveda.in/tools/gen-ai-agentic-ai#gemini-api) — Analyze text and images in the same workflow.
+- [Anthropic API](https://careerveda.in/tools/gen-ai-agentic-ai#anthropic-api) — Give a Claude assistant tools to complete multi-step tasks.
+- [Hugging Face](https://careerveda.in/tools/gen-ai-agentic-ai#hugging-face) — Compare open models for a classification workflow.
+- [Ollama](https://careerveda.in/tools/gen-ai-agentic-ai#ollama) — Run a local model for an offline agent prototype.

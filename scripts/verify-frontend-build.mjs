@@ -4,6 +4,8 @@ import {fileURLToPath} from "node:url";
 
 import {loadCinematicProgramPage, loadGenAiProgramPage, loaderForPath} from "../src/lib/routeChunks.js";
 import {collectPrerenderRoutes} from "./routes.mjs";
+import {toolPrograms} from "../src/config/pageMeta.js";
+import {directoryFor} from "../src/data/toolDirectory.js";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, ".vite/manifest.json"), "utf8"));
@@ -59,6 +61,29 @@ for (const page of pages) {
     }
     if (html.includes('id="ga-top"') && !html.includes('class="ga-mobile-program-highlights"')) {
       throw new Error(`${relative} is missing the mobile highlights in its prerendered hero`);
+    }
+  }
+}
+
+// A successful Vite build can still leave a JS-only shell if snapshotting fails.
+const readOutput = file => fs.readFileSync(path.join(dist, file), "utf8");
+const directory = readOutput("tools/index.html");
+const reference = readOutput("llms-full.txt");
+const sitemap = readOutput("sitemap.xml");
+for (const program of Object.keys(toolPrograms)) {
+  const route = "/tools/" + program;
+  const html = readOutput(route + "/index.html");
+  if (!sitemap.includes(route + "</loc>") || !html.includes("ld-tools")) {
+    throw new Error("Missing tool sitemap entry or structured data for " + program);
+  }
+  for (const {tools} of directoryFor(program)) {
+    for (const {id, use} of tools) {
+      const target = route + "#" + id;
+      const description = use.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      if (!directory.includes(`href="${target}"`) || !html.includes(`id="${id}"`) ||
+          !html.includes(description) || !reference.includes(target + ")")) {
+        throw new Error("Missing tool link or description for " + target);
+      }
     }
   }
 }

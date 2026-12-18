@@ -92,6 +92,7 @@ const Layout = () => {
           <Link to="/alumni" onClick={(event) => reloadSameRoute(event, "/alumni")}>Alumni</Link>
           <Link to="/faculty" onClick={(event) => reloadSameRoute(event, "/faculty")}>Our Faculty</Link>
           <Link to="/blog" onClick={(event) => reloadSameRoute(event, "/blog")}>Our Blog</Link>
+          <Link to="/tools">Tool directory</Link>
           <Link to="/case-studies" onClick={(event) => reloadSameRoute(event, "/case-studies")}>Case Studies</Link>
           <Link to="/contact" onClick={(event) => reloadSameRoute(event, "/contact")}>Contact Us</Link>
           <Link to="/enroll" onClick={(event) => reloadSameRoute(event, "/enroll")}>Enroll Now</Link>

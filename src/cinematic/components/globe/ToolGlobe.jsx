@@ -1,40 +1,89 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import {Maximize2} from "lucide-react";
 import catalog from "./tools.json";
 import "./ToolGlobe.css";
 
 import {PM_AI_TOOL_GROUPS, PM_AI_TOOL_RECOMMENDATIONS} from "../../../data/pmAiTools";
 
-const categories = [...PM_AI_TOOL_GROUPS, ...PM_AI_TOOL_RECOMMENDATIONS];
-const tools = catalog.map(tool => {
-  const category = categories[tool.group];
-  const index = category.items.findIndex(([name]) => name === tool.name);
-  const [, domain, use] = category.items[index];
-  return {...tool, category, index, use, domain};
-});
+import {business, data, generative, agentic} from "../../../data/analystTools";
 
-const groups = categories.map(category => category.label);
+const icons = new Map(catalog.map(tool => [tool.name, tool]));
+
+function toolkit(label, title, audience, categories, filters, featured) {
+  const tools = categories.flatMap(category => category.items.map(([name, domain, use], index) => {
+    const icon = agentic.includes(category) ? null : icons.get(name);
+    return {name, domain, use, category, index, logo: icon?.logo, x: icon?.x, y: icon?.y};
+  })).map((tool, id) => ({...tool, id}));
+  const sets = [tools, ...filters.map(([, matches]) => tools.filter(matches))];
+  return {label, title, audience, tools, sets, featured, labels: ["All", ...filters.map(([name]) => name)]};
+}
+
+function analystToolkit(audience, categories, core) {
+  return toolkit("Analytics toolkit", "Tools for", audience, categories, [
+    ["Must-know", tool => core.includes(tool.name)],
+    ["Explore more", tool => !core.includes(tool.name)],
+  ], 0);
+}
+
+export const toolkits = {
+  "product-management": toolkit("Product management toolkit", "AI tools for", "product managers",
+    [...PM_AI_TOOL_GROUPS, ...PM_AI_TOOL_RECOMMENDATIONS], [
+      ["Toolkit", tool => PM_AI_TOOL_GROUPS.includes(tool.category)],
+      ["Explore more", tool => PM_AI_TOOL_RECOMMENDATIONS.includes(tool.category)],
+    ], 25),
+  "business-analytics": analystToolkit("business analysts", business,
+    ["Excel", "SQL", "Power BI", "Jira", "Confluence", "Visio", "Figma", "ChatGPT"]),
+  "data-analytics": analystToolkit("data analysts", data,
+    ["Excel", "SQL", "Python", "Power BI", "Tableau", "Pandas", "Jupyter", "ChatGPT"]),
+  "gen-ai-agentic-ai": toolkit("AI toolkit", "Generative AI &", "Agentic AI tools",
+    [...generative, ...agentic], [
+      ["Generative AI", tool => generative.includes(tool.category)],
+      ["Agentic AI", tool => agentic.includes(tool.category)],
+    ], 0),
+};
+
+// Match the tile width (% of globe diameter) to the spacing in each row.
+const compactLayouts = {
+  51: {rows: [1, 7, 11, 13, 11, 7, 1], width: 21},
+  36: {rows: [1, 6, 11, 11, 6, 1], width: 25},
+  30: {rows: [1, 5, 9, 9, 5, 1], width: 28},
+  28: {rows: [1, 5, 8, 8, 5, 1], width: 28},
+  21: {rows: [1, 6, 7, 6, 1], width: 33},
+  8: {rows: [4, 4], width: 36, latitudes: [-35, 35], offset: 0.5, faceCamera: true},
+};
 const rings = {
   120: [1, 6, 12, 16, 16, 18, 16, 16, 12, 6, 1],
   72: [1, 6, 10, 12, 14, 12, 10, 6, 1],
   48: [1, 6, 10, 14, 10, 6, 1],
 };
-const sets = [tools, tools.slice(0, 72), tools.slice(72)];
+
 const tau = 2 * Math.PI;
 function layout(list) {
-  const rows = rings[list.length],
+  const compact = compactLayouts[list.length];
+  const rows = compact?.rows || rings[list.length],
     slots = [];
+  // Equal-area spiral for arbitrary course and filter sizes.
+  if (!rows) {
+    const middle = Math.floor(list.length / 2);
+    return list.map((_, i) => ({
+      tool: list[(i + list.length - middle) % list.length],
+      lat: Math.asin((2 * i + 1) / list.length - 1),
+      lon: (i - middle) * Math.PI * (3 - Math.sqrt(5)),
+    }));
+  }
   rows.forEach((n, j) => {
     for (let i = 0; i < n; i++)
       slots.push({
-        lat: Math.PI * (j / (rows.length - 1) - 0.5),
-        lon: (tau * i) / n,
+        lat: compact?.latitudes
+          ? compact.latitudes[j] * Math.PI / 180
+          : Math.PI * (j / (rows.length - 1) - 0.5),
+        lon: (tau * (i + (compact?.offset ?? 0))) / n,
       });
   });
   // Distribute categories around the sphere. Place familiar tools on the front.
   const order = slots.map((_, i) => list[(i * 37) % list.length]);
-  const front = [
+  const front = compact ? list.slice(0, 6).map(tool => tool.id) : [
     25, 1, 2, 60, 4, 3, 0, 65, 66, 62, 13, 12, 14, 15, 34, 35, 17, 16, 29,
   ];
   [...slots.keys()]
@@ -50,7 +99,10 @@ function layout(list) {
     });
   return slots.map((s, i) => ({ ...s, tool: order[i] }));
 }
-const arrangements = sets.map(layout);
+
+export function toolIcon(domain) {
+  return `/pm-tools/${domain.endsWith(".svg") ? domain : domain + ".png"}`;
+}
 function Logo({ tool: t }) {
   if (t.logo) return <img alt="" draggable={false} src={t.logo} />;
   if (t.x)
@@ -63,15 +115,19 @@ function Logo({ tool: t }) {
         }}
       />
     );
-  return <img alt="" draggable={false} src={`/pm-tools/${t.domain}.png`} />;
+  return <img alt="" draggable={false} src={toolIcon(t.domain)} />;
 }
-function Sphere({ filter, active, select, paused, toggle }) {
+function Sphere({ list, tools, active, select, paused, toggle }) {
   const surface = useRef(null),
     running = useRef(!paused);
   useEffect(() => {
     running.current = !paused;
   }, [paused]);
-  const points = arrangements[filter];
+  // Spiral neighbours sit diagonally, so leave room for the corners of each tile.
+  const compact = compactLayouts[list.length];
+  const spiral = !compact && !rings[list.length];
+  const tile = compact?.width ?? Math.min(30, (spiral ? 110 : 144) / Math.sqrt(list.length));
+  const points = useMemo(() => layout(list), [list]);
   useEffect(() => {
     const el = surface.current,
       nodes = Array.from(el.children);
@@ -100,9 +156,17 @@ function Sphere({ filter, active, select, paused, toggle }) {
             Math.cos(lat) * Math.cos(a) * Math.cos(pitch) +
             Math.sin(lat) * Math.sin(pitch);
           const style = nodes[i].style;
-          style.opacity = Math.max(0, Math.min(1, (z - 0.05) * 2.1));
-          style.pointerEvents = z > 0.25 ? "auto" : "none";
+          const visibility = spiral ? (z - 0.18) * 2.7 : (z - 0.05) * 2.1;
+          style.opacity = Math.max(0, Math.min(1, visibility));
+          style.pointerEvents = visibility > 0.4 ? "auto" : "none";
           style.zIndex = Math.round(1000 + z * 1000);
+          // Keep the sparse eight-tool view legible as tiles approach the rim.
+          if (compact?.faceCamera) {
+            const x = Math.cos(lat) * Math.sin(a);
+            const y = Math.sin(lat) * Math.cos(pitch) - Math.cos(lat) * Math.cos(a) * Math.sin(pitch);
+            style.transform = `translate(-50%, -50%) translate(${x * r * 0.68}px, ${y * r * 0.68}px) scale(${0.72 + z * 0.38})`;
+            return;
+          }
           style.transform =
             "translate(-50%,-50%) perspective(" +
             r * 5 +
@@ -190,13 +254,14 @@ function Sphere({ filter, active, select, paused, toggle }) {
         el.onkeydown =
           null;
     };
-  }, [points, select]);
+  }, [points, select, tools, spiral, compact]);
   return (
     <div className="tg-stage">
       <div className="tg-orbit" />
       <div className="tg-ball" />
       <div
         className="tg-sphere"
+        style={{"--tile": tile + "%", "--logo": compact ? "72%" : "65%"}}
         ref={surface}
         tabIndex={0}
         aria-label="Use arrow keys to rotate. Choose Grid for keyboard selection."
@@ -229,9 +294,10 @@ function Sphere({ filter, active, select, paused, toggle }) {
     </div>
   );
 }
-export default function ToolGlobe({onDetails, modalOpen}) {
+export default function ToolGlobe({kit, onDetails, modalOpen}) {
+  const {tools, sets, labels, featured} = kit;
   const [filter, setFilter] = useState(0),
-    [active, select] = useState(tools[25]),
+    [active, select] = useState(tools[featured]),
     [grid, setGrid] = useState(false),
     [paused, pause] = useState(false),
     [query, search] = useState("");
@@ -240,7 +306,7 @@ export default function ToolGlobe({onDetails, modalOpen}) {
   }, []);
   const list = sets[filter];
   const results = list.filter((t) =>
-    (t.name + " " + t.use + " " + groups[t.group])
+    (t.name + " " + t.use + " " + t.category.label)
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );
@@ -259,19 +325,19 @@ export default function ToolGlobe({onDetails, modalOpen}) {
         ))}
       </div>
       <div className="tg-copy">
-        <strong>Product management toolkit</strong>
+        <strong>{kit.label}</strong>
         <h2>
-          AI tools for
+          {kit.title}
           <br />
-          <span>product managers</span>
+          <span>{kit.audience}</span>
         </h2>
         <p>
           {grid
-            ? "Select a tool to see its use in product work."
+            ? "Select a tool to see how to use it."
             : "Drag to rotate. Select a tool to explore how it works."}
         </p>
         <div className="tg-switch">
-          {["All", "Toolkit", "Explore more"].map((s, i) => (
+          {labels.map((s, i) => (
             <button
               key={s}
               type="button"
@@ -279,7 +345,7 @@ export default function ToolGlobe({onDetails, modalOpen}) {
               onClick={() => {
                 setFilter(i);
                 search("");
-                select(i === 2 ? tools[72] : tools[25]);
+                select(sets[i].includes(tools[featured]) ? tools[featured] : sets[i][0]);
               }}
             >
               {s} &nbsp;{sets[i].length}
@@ -335,7 +401,8 @@ export default function ToolGlobe({onDetails, modalOpen}) {
         </div>
       ) : (
         <Sphere
-          filter={filter}
+          list={list}
+          tools={tools}
           active={active}
           select={select}
           paused={paused || modalOpen}

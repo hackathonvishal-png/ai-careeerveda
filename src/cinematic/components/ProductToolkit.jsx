@@ -2,14 +2,19 @@ import {useLayoutEffect, useRef, useState} from "react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {ArrowLeft, ArrowRight, X} from "lucide-react";
-import ToolGlobe from "./globe/ToolGlobe";
+import ToolGlobe, {toolIcon, toolkits} from "./globe/ToolGlobe";
 import "./productToolkit.css";
 
 function Logo({item: [, domain]}) {
-  return <img src={`/pm-tools/${domain}.png`} alt="" width="44" height="44" decoding="async" fetchPriority="low" />;
+  return <img src={toolIcon(domain)} alt="" width="44" height="44" decoding="async" fetchPriority="low" />;
 }
 
-export function ProductToolkit() {
+export function ProductToolkit({programId}) {
+  const kit = toolkits[programId];
+  return kit ? <ProgramToolkit key={programId} programId={programId} kit={kit} /> : null;
+}
+
+function ProgramToolkit({kit, programId}) {
   const [selection, select] = useState(null);
   const dialog = useRef(null);
   const root = useRef(null);
@@ -55,8 +60,11 @@ export function ProductToolkit() {
   }
 
   return (
-    <div className="pm-kit" ref={root}>
-      <ToolGlobe onDetails={open} modalOpen={!!selection} />
+    <div className="pm-kit" data-program={programId} ref={root}>
+      <ToolGlobe kit={kit} onDetails={open} modalOpen={!!selection} />
+      <a href={`/tools/${programId}`} style={{display: "block", textAlign: "center", color: "var(--accent)", padding: "16px"}}>
+        Browse all {kit.tools.length} tools and their uses
+      </a>
       <dialog ref={dialog} data-lenis-prevent="" aria-labelledby="pm-name" onClose={() => select(null)}
         onKeyDown={e => {
           if (e.key === "ArrowLeft") move(-1);

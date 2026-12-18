@@ -134,29 +134,20 @@ export function GenerativeAIPage({content = genAiContent, showHeroImage = true, 
        is re-attached by the effect directly below. */
   }, []);
 
-  /* Admin copy can land after the timed refreshes above on a slow network.
-     When it does, the timeline pins are rebuilt with a new spacer, so every
-     trigger below them must measure again — otherwise the toolkit cards (and
-     every later section) animate thousands of pixels too early. */
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => window.cancelAnimationFrame(frame);
   }, [content]);
 
-  /* Re-attach the module-level scroll hook if Lenis appears after the effect
-     above (there is nothing to kill while scrolling — re-subscribing is safe). */
   useEffect(() => {
     if (!lenis) return undefined;
     return syncLenisToScrollTrigger(lenis);
   }, [lenis]);
 
-  // Highlighted courses share glass stat chips and the accented batch pill.
-  // Other cinematic courses keep their plain hero.
   const highlightHero = isHighlightedProgram(content?.id);
 
   return (
     <CinematicContext.Provider value={content}>
-    {/* `ga-page-hero-highlight` scopes the course-specific hero styling. */}
     <div
       className={`ga-page${highlightHero ? " ga-page-hero-highlight" : ""}`}
     >
@@ -166,9 +157,6 @@ export function GenerativeAIPage({content = genAiContent, showHeroImage = true, 
       <GlowTrail />
       {mobileMotion && <ClickSpark />}
 
-      {/* The site navbar, exactly as the home page gets it: the shell reserves
-          --navbar-height of document space and the bar itself is fixed, so it
-          floats over the hero and docks on scroll (navbar-area.css). */}
       <div className="navbar-shell">
         <SiteNavbar navItems={navItems} />
       </div>
@@ -182,7 +170,7 @@ export function GenerativeAIPage({content = genAiContent, showHeroImage = true, 
         <ModuleGrid />
         <AgentSystem />
         <AgentWorkflow />
-        {content?.id === "product-management" && <ProductToolkit />}
+        <ProductToolkit programId={content?.id} />
         <ProjectsSection />
         <CareerOutcomes />
         <StatisticsSection />
