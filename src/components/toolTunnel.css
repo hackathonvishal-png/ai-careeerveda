@@ -18,7 +18,41 @@ main {
   height: calc(100svh - var(--top, 0px));
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(ellipse at 70% 50%, #ceddf0, #b4c9e3 52%, #89a6cc);
+  background:
+    radial-gradient(ellipse at 50% 48%, #f7feff 0%, #dcf5ff 23%, transparent 66%),
+    linear-gradient(125deg, #b6b9f3, #c5dbff 42%, #a5e6f5 78%, #92b6ed);
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, #0a4669 0%, #102851 24%, transparent 60%),
+    radial-gradient(ellipse at 23% 34%, #211d56, transparent 58%),
+    radial-gradient(ellipse at 82% 66%, #083454, transparent 55%),
+    #030818;
+  opacity: var(--night, 1);
+}
+.entrance {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--rays, 1);
+  mix-blend-mode: screen;
+}
+.past-entrance .entrance {
+  display: none;
+}
+main::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, #07152cf5);
+  opacity: var(--night, 1);
+}
+footer {
+  z-index: 1;
 }
 canvas,
 .world,
@@ -113,9 +147,17 @@ h2 {
 }
 .label {
   text-align: left;
-  text-shadow: 0 0 20px white;
+  color: white;
+  text-shadow: 0 1px 8px #07152c;
 }
 .label:hover {
+  color: #cae5ff;
+}
+.daylight .label {
+  color: #102145;
+  text-shadow: 0 0 12px white;
+}
+.daylight .label:hover {
   color: var(--blue);
 }
 .art {

@@ -60,7 +60,7 @@ class ToolTunnel extends HTMLElement {
       return;
     }
     r.innerHTML = `<style>${css}</style><section><main>
- <canvas aria-hidden="true"></canvas><div class="world"></div>
+ <canvas aria-hidden="true"></canvas><div class="entrance" aria-hidden="true"></div><div class="world"></div>
  <header><div><button class="pill back">← Courses</button><select aria-label="Jump to program"></select><button class="pill programs">Programs ↓</button></div><button class="pill index">All tools · ${n}</button></header>
 
  <footer><button class="label"><small class="count"></small><span class="name"></span><small class="category"></small></button>
@@ -216,6 +216,17 @@ class ToolTunnel extends HTMLElement {
         (s, z) => point(-1, s, z),
         (s, z) => point(s, 1, z),
       ];
+      // Use fractional camera depth so lighting follows even small scrolls.
+      const progress = p / Math.max(1, n - 1);
+      const light = 1 - (1 - progress) ** 2;
+      const mix = (a, b) => Math.round(a + (b - a) * light);
+      const glow = `${mix(26, 247)}, ${mix(129, 254)}, ${mix(179, 255)}`;
+      // Fade over the first few tools, then let ParticleRays pause offscreen.
+      const fade = Math.min(1, p / 6);
+      main.style.setProperty("--rays", (1 - fade) ** 2);
+      main.classList.toggle("past-entrance", fade === 1);
+      main.style.setProperty("--night", 1 - light);
+      main.classList.toggle("daylight", light >= 0.62);
       ctx.clearRect(0, 0, w, h);
       ctx.beginPath();
       const start = 0.36 - ((p * 4) % 1) * 0.25;
@@ -236,7 +247,7 @@ class ToolTunnel extends HTMLElement {
         }
       }
       ctx.lineWidth = 0.8;
-      ctx.strokeStyle = "rgba(41,71,117,.21)";
+      ctx.strokeStyle = `rgba(${mix(159, 41)}, ${mix(201, 71)}, ${mix(255, 117)}, .24)`;
       ctx.stroke();
       const fog = ctx.createRadialGradient(
         w * 0.5,
@@ -246,8 +257,9 @@ class ToolTunnel extends HTMLElement {
         h * 0.48,
         Math.min(w, h) * 0.32,
       );
-      fog.addColorStop(0, "#c4d6eb");
-      fog.addColorStop(1, "#c4d6eb00");
+      fog.addColorStop(0, `rgb(${glow})`);
+      fog.addColorStop(0.42, `rgba(${glow}, 0.38)`);
+      fog.addColorStop(1, `rgba(${glow}, 0)`);
       ctx.fillStyle = fog;
       ctx.fillRect(0, 0, w, h);
       for (const [i, card] of cards) {
