@@ -140,7 +140,7 @@ html:has(.cv-course-picker[open]) { overflow: hidden; }
   .cv-picker-body .cv-course-cards strong + span { display: none; }
   .cv-picker-body .cv-course-cards b { padding: 0; }
 }
-#directory-programs summary { cursor: pointer; font-weight: 600; color: #174fc1; padding-block: 14px; }
+.cv-tool-list summary { cursor: pointer; font-weight: 600; color: #174fc1; padding-block: 14px; }
 @media (prefers-reduced-motion: no-preference) {
   .cv-course-cards button, .cv-course-art img { transition: transform .28s ease, box-shadow .28s ease; }
   .cv-course-cards button:hover { transform: translateY(-5px); }

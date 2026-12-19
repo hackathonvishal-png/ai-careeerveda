@@ -112,28 +112,16 @@ export default function ToolsPage({program}) {
         </dialog>
         {active && <ToolTunnel key={active.name} tools={active.tools} onClose={chooseCourse} />}
       </>}
-      {program && groups.map(({label, tools}) => (
-        <section key={label}>
-          <h2>{program ? label : <Link to={"/tools/" + tools[0].program}>{label} →</Link>}</h2>
-          <ul>{tools.map(tool => (
-            <li key={tool.id} id={program ? tool.id : undefined}>
-              <a href={href(tool)}>
-                <img src={tool.logo} alt="" width="28" height="28" loading="lazy" />
-                {tool.name}
-              </a>
-              {program && <p>{tool.use}</p>}
-            </li>
-          ))}</ul>
-        </section>
-      ))}
+      {program ? (
+        <ToolGroups groups={groups} program={program} />
+      ) : (
+        <details className="cv-tool-list">
+          <summary>Browse tools by program</summary>
+          <ToolGroups groups={groups} />
+        </details>
+      )}
       {!program && (
         <nav id="directory-programs" aria-label="Explore programs" tabIndex={-1}>
-          <details>
-            <summary>Browse tools by program</summary>
-            <ul>{directory.map(group => (
-              <li key={group.program}><Link to={"/tools/" + group.program}>{group.label} tools →</Link></li>
-            ))}</ul>
-          </details>
           <h2>Explore programs</h2>
           <ul>{directory.map(group => (
             <li key={group.program}><Link to={"/programs/" + group.program}>{group.label} →</Link></li>
@@ -142,4 +130,21 @@ export default function ToolsPage({program}) {
       )}
     </article>
   );
+}
+
+function ToolGroups({groups, program}) {
+  return groups.map(({label, tools, program: slug}) => (
+    <section key={label}>
+      <h2>{program ? label : <Link to={"/tools/" + slug}>{label} →</Link>}</h2>
+      <ul>{tools.map(tool => (
+        <li key={tool.id} id={program ? tool.id : undefined}>
+          <a href={program ? `/tools/${program}#${tool.id}` : tool.url}>
+            <img src={tool.logo} alt="" width="28" height="28" loading="lazy" />
+            {tool.name}
+          </a>
+          {program && <p>{tool.use}</p>}
+        </li>
+      ))}</ul>
+    </section>
+  ));
 }
