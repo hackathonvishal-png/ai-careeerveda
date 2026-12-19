@@ -68,7 +68,7 @@ const HeroBadges = ({category, status, badges}) => {
   );
 };
 
-const HeroVisual = ({image, category}) =>
+const HeroVisual = ({image, category, title}) =>
   image ? (
     <div className="pd-visual-frame">
       <img
@@ -77,7 +77,7 @@ const HeroVisual = ({image, category}) =>
         sizes="(max-width: 767px) 92vw, (max-width: 1199px) 60vw, 560px"
         width={880}
         height={550}
-        alt=""
+        alt={`${title || category || "Career training"} at CareerVeda`}
         loading="eager"
         decoding="async"
         draggable="false"
@@ -147,7 +147,7 @@ const ProgramHero = ({program, applyHref}) => {
           </Reveal>
 
           <Reveal className="pd-hero__visual" amount={0.1}>
-            <HeroVisual image={program.image} category={program.category} />
+            <HeroVisual title={program.title} image={program.image} category={program.category} />
           </Reveal>
         </div>
 

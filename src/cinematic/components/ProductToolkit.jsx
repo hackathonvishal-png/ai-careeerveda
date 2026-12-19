@@ -7,8 +7,8 @@ import {directoryFor} from "../../data/toolDirectory";
 import {PM_AI_TOOL_GROUPS} from "../../data/pmAiTools";
 import "./productToolkit.css";
 
-function Logo({item: [, domain]}) {
-  return <img src={toolIcon(domain)} alt="" width="44" height="44" decoding="async" fetchPriority="low" />;
+function Logo({item: [name, domain]}) {
+  return <img src={toolIcon(domain)} alt={`${name} logo`} width="44" height="44" decoding="async" fetchPriority="low" />;
 }
 
 export function ProductToolkit({programId}) {

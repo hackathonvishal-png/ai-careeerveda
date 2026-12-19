@@ -144,7 +144,7 @@ export const TimelineSection = () => {
                 >
                   <span className="ga-tl-card-year">{item.year}</span>
                   <div className="ga-tl-card-visual">
-                    <img className="ga-tl-card-img" src={item.image} alt="" loading="lazy" />
+                    <img className="ga-tl-card-img" src={item.image} alt={`${item.year} - ${item.title}`} loading="lazy" />
                   </div>
                   <h3>{item.title}</h3>
                   <div className="ga-tl-card-reveal">
@@ -175,7 +175,7 @@ export const TimelineSection = () => {
           {timelineData.map((item, i) => (
             <article className="ga-tl-vcard ga-reveal ga-reveal-up" key={item.year} style={{transitionDelay: `${i * 60}ms`}}>
               <div className="ga-tl-v-visual">
-                <img className="ga-tl-v-img" src={item.image} alt="" loading="lazy" />
+                <img className="ga-tl-v-img" src={item.image} alt={`${item.year} - ${item.title}`} loading="lazy" />
               </div>
               <span className="ga-tl-v-year">{item.num} · {item.year}</span>
               <div className="ga-tl-v-body">

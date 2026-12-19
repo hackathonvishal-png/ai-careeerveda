@@ -15,7 +15,7 @@ const TagPhoto = ({skill}) => {
     <img
       className="pd-tags__photo"
       src={src}
-      alt=""
+      alt={`${skill} icon`}
       width={26}
       height={26}
       loading="lazy"

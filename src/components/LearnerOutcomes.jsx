@@ -80,7 +80,7 @@ const LearnerAvatar = ({src, name, size, eager}) => {
         <img
           className="learner-avatar__img"
           src={cdnImage(src, size)}
-          alt=""
+          alt={`${name} - CareerVeda learner success story`}
           width={size}
           height={size}
           loading={eager ? "eager" : "lazy"}

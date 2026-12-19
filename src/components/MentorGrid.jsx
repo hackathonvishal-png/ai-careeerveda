@@ -46,7 +46,7 @@ const Portrait = ({mentor}) => {
   return showPhoto ? (
     <img
       src={cdnImage(mentor.photo, PORTRAIT_WIDTH)}
-      alt={mentor.name}
+      alt={`${mentor.name}, CareerVeda mentor${mentor.discipline ? ` in ${mentor.discipline}` : ""}`}
       width={PORTRAIT_WIDTH}
       height={PORTRAIT_WIDTH}
       loading="lazy"

@@ -22,6 +22,8 @@ const toBlocks = (post) => {
     return post.sections.map((section) => ({
       heading: section.heading || "",
       body: section.body || [],
+      links: section.links,
+      start: section.start,
     }));
   }
   if (post.content?.length) return [{heading: "", body: post.content}];
@@ -169,7 +171,7 @@ const BlogArticle = ({post}) => {
                     queued behind the rest of the page. */}
                 <img
                   src={post.image}
-                  alt=""
+                  alt={`${post.title} - CareerVeda career guide`}
                   width={1200}
                   height={675}
                   loading="eager"
@@ -193,11 +195,23 @@ const BlogArticle = ({post}) => {
 
             <div className="ba-prose">
               {post.lead && <p className="ba-lead">{post.lead}</p>}
+              {post.source?.href?.startsWith("https://") && (
+                <p>Source — <a href={post.source.href}>{post.source.label}</a></p>
+              )}
 
               {blocks.map((block, i) => (
                 <section key={block.heading || i} id={block.id}>
                   {block.heading && <h2>{block.heading}</h2>}
-                  {block.body.map((text, j) => (
+                  {block.links ? (
+                    <ol className="ba-tools" start={block.start}>
+                      {block.links.map(({name, href}, j) => (
+                        <li key={href}>
+                          <strong><a href={href}>{name}</a></strong>
+                          {block.body[j].slice(name.length)}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : block.body.map((text, j) => (
                     <p key={j}>{text}</p>
                   ))}
                 </section>
@@ -248,7 +262,7 @@ const BlogArticle = ({post}) => {
                     <div className="ba-related-media">
                       <img
                         src={item.image}
-                        alt=""
+                        alt={item.title}
                         width={400}
                         height={225}
                         loading="lazy"
@@ -272,11 +286,13 @@ const BlogArticle = ({post}) => {
 
         <section className="ba-cta">
           <h2>Ready to go further?</h2>
-          <p>
+          {cta.url === "/programs/product-management" ? (
+            <p>Explore the curriculum, portfolio projects and placement assistance in CareerVeda’s live online product management program.</p>
+          ) : <p>
             This article is a taste of what you&rsquo;ll master inside CareerVeda
             {post.category ? `'s ${post.category}` : "'s"} program &mdash; live mentorship,
             hands-on projects, and dedicated 100% placement.
-          </p>
+          </p>}
           {externalCta ? (
             <a className="ba-cta-btn" href={cta.url} target="_blank" rel="noreferrer">
               {cta.label} &rarr;

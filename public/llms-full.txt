@@ -18,7 +18,6 @@ Master Generative AI and agentic systems end to end — LLMs, prompt engineering
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: ₹1,45,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: December 5, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -70,9 +69,6 @@ The program investment is ₹1,45,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in Gen AI and Agentic AI?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in Gen AI and Agentic AI start?**
-The next batch starts on December 5, 2026.
-
 **What skills and tools does the PG Program in Gen AI and Agentic AI cover?**
 Python, LLMs, RAG, Prompt Engineering, Fine-Tuning, Agentic AI, MCP, Multi-Agent.
 
@@ -93,7 +89,6 @@ A rigorous 24-week engineering program that takes you from Python to production 
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: ₹1,49,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 39+
 
 ### Skills and tools
@@ -157,9 +152,6 @@ The program investment is ₹1,49,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in AI Systems & Agentic AI Engineering?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in AI Systems & Agentic AI Engineering start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in AI Systems & Agentic AI Engineering cover?**
 Python, LLMs, RAG, Agents, MCP, Multi-Agent, Fine-Tuning, LLMOps.
 
@@ -180,7 +172,6 @@ A structured, industry-focused program that prepares you to lead the end-to-end 
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: 1,45,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)· Zero hidden charges
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -229,9 +220,6 @@ The program investment is ₹1,45,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in Product Management?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in Product Management start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in Product Management cover?**
 Product Strategy, User Research, Agile, Analytics, Gen AI.
 
@@ -240,6 +228,21 @@ Product Strategy, User Research, Agile, Analytics, Gen AI.
 
 **What will I be able to do after the PG Program in Product Management?**
 A portfolio of PRDs, prototypes, analytics dashboards and a GTM plan; Readiness for Associate Product Manager, Product Analyst, Product Executive and Junior PM roles; PM interview mastery: product cases, metrics, AI product scenarios and mock interview labs.
+
+**Is this product management course for beginners?**
+Yes. Fresh graduates and working professionals can start with the preparatory module. You’ll study customer problems and market research before writing requirements or building a prototype.
+
+**What does the AI product management course cover?**
+Module 10 covers generative AI, prompt engineering and responsible product design. You’ll choose a user problem, design an AI feature and decide what should happen when the feature makes a mistake.
+
+**Which product management tools and frameworks will I use?**
+Plan sprints with Jira and Confluence, query product data with SQL and build a dashboard in Tableau or Looker. The strategy project uses RICE to compare ideas by reach, impact, confidence and effort.
+
+**Can I earn a product management certification in India online?**
+Yes. CareerVeda offers live online classes. On completion, you receive credentials for the PG program, the product management internship and product leadership and communication.
+
+**What does a product management course with placement assistance include?**
+The placement team helps you prepare your portfolio, résumé and LinkedIn profile. Mock interviews give you practice explaining product decisions, metrics and case studies.
 
 ## PG Program in Business Analytics with Generative AI
 
@@ -252,7 +255,6 @@ Build a successful career in Business Analytics by mastering in-demand analytica
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: 1,25,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -309,9 +311,6 @@ The program investment is ₹1,25,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in Business Analytics with Generative AI?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in Business Analytics with Generative AI start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in Business Analytics with Generative AI cover?**
 Excel, SQL, Python, Power BI, Gen AI.
 
@@ -332,7 +331,6 @@ Master the skills to transform raw data into actionable business insights. Learn
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: ₹1,35,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -389,9 +387,6 @@ The program investment is ₹1,35,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in Data Analytics with Generative AI?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in Data Analytics with Generative AI start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in Data Analytics with Generative AI cover?**
 Excel, SQL, Python, Power BI, Tableau.
 
@@ -412,7 +407,6 @@ Master the world of Investment Banking with comprehensive training in financial 
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: 1,55,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -469,9 +463,6 @@ The program investment is ₹1,55,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in Investment Banking?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in Investment Banking start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in Investment Banking cover?**
 Excel, PowerPoint, Valuation, Pitch Decks.
 
@@ -492,7 +483,6 @@ Master Data Science and Generative AI to become a complete AI professional. Lear
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: ₹1,55,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -549,9 +539,6 @@ The program investment is ₹1,55,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in Data Science with Generative AI?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in Data Science with Generative AI start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in Data Science with Generative AI cover?**
 Python, ML, NLP, LLMs, Agentic AI.
 
@@ -572,7 +559,6 @@ Master Generative AI and transform your career with cutting-edge skills. Learn t
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: ₹1,40,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -624,9 +610,6 @@ The program investment is ₹1,40,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in GEN AI?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in GEN AI start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in GEN AI cover?**
 Python, LLMs, Prompt Engineering, RAG, Vector Databases, Fine-Tuning, Agentic AI, LLMOps.
 
@@ -647,7 +630,6 @@ Learn data pipelines, ETL, warehousing, cloud-ready workflows, and AI-powered au
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: ₹1,55,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -704,9 +686,6 @@ The program investment is ₹1,55,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in Data Engineering with Agentic & Gen AI?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in Data Engineering with Agentic & Gen AI start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in Data Engineering with Agentic & Gen AI cover?**
 SQL, Python, ETL, Pipelines, Gen AI.
 
@@ -727,7 +706,6 @@ Master server-side development, databases, APIs, authentication, deployment work
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: 1,70,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -784,9 +762,6 @@ The program investment is ₹1,70,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in Backend Development Engineering?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in Backend Development Engineering start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in Backend Development Engineering cover?**
 Node.js, Express, MongoDB, SQL, Auth.
 
@@ -807,7 +782,6 @@ Learn practical digital security foundations, network safety, risk awareness, an
 - Eligibility: Freshers, Graduates, Experienced
 - Fee: 1,65,000
 - EMI: 3, 6, 9 & 12 months (No Cost EMIs)
-- Next batch: September 19, 2026
 - Projects: 30+
 
 ### Skills and tools
@@ -864,9 +838,6 @@ The program investment is ₹1,65,000 (Including GST). EMI options: 3, 6, 9 & 12
 **Who can join the PG Program in CyberSecurity?**
 It is open to: Freshers, Graduates, Experienced.
 
-**When does the next batch of the PG Program in CyberSecurity start?**
-The next batch starts on September 19, 2026.
-
 **What skills and tools does the PG Program in CyberSecurity cover?**
 Linux, Networking, Web Safety, Monitoring, Reports.
 
@@ -880,7 +851,7 @@ Security fundamentals portfolio and report samples; Clear roadmap for entry-leve
 
 ### What programs does CareerVeda offer?
 
-Programs span Investment Banking, Business Analytics, Data Analytics, Data Science with AI/ML and Agentic AI, CyberSecurity, Backend Development Engineering, and Data Engineering with Agentic & Gen AI. Each one is built around the tools and workflows employers are hiring for right now.
+CareerVeda offers industry-focused programs across Product Management, Generative AI, Agentic AI, Business Analytics, Data Analytics, Data Science, Investment Banking, Cybersecurity, Backend Development, and Data Engineering. Each program combines practical learning, hands-on projects, industry-relevant tools, and expert mentorship to help learners build in-demand skills and prepare for emerging career opportunities.
 
 ### What is the duration of these programs?
 
@@ -889,10 +860,6 @@ Duration varies by program and by the batch you join, since each track is scoped
 ### Do I get certifications after completing the program?
 
 Yes. You earn an industry-aligned, globally recognized certification that validates your expertise, adds credibility to your resume, and helps you stand out with employers.
-
-### Is 100% placement provided?
-
-Yes — 100% placement runs alongside the course rather than after it: resume support, LinkedIn optimization, mock interviews, soft skills training, referrals, and direct access to our 900+ hiring partners.
 
 ### What are the eligibility criteria to enroll?
 
@@ -912,19 +879,15 @@ AI automates tasks, not careers — the people getting hired are the ones who kn
 
 ### What kind of projects will I work on?
 
-You build portfolio-ready projects and work through case studies drawn from real business challenges at leading companies — the kind of problems you'd face in the role, not textbook exercises.
+At CareerVeda, students work on real-world, industry-oriented projects based on practical business challenges and real industry use cases. Instead of focusing only on theoretical assignments, our programs emphasize hands-on implementation, problem-solving and building solutions that reflect how businesses operate.
 
 ### What is the average salary hike after completing the program?
 
-Learners report an average salary growth of 86%. Your own outcome depends on your experience, target role, and the market you're hiring into, so treat that as a benchmark rather than a promise.
+Learners report an average salary growth of 40%. Your own outcome depends on your experience, target role, and the market you're hiring into, so treat that as a benchmark rather than a promise.
 
 ### What support is available during the program?
 
 You're assigned a personal mentor matched to your goals, with weekly guidance sessions, a career roadmap, and progress tracking. Live classes, doubt clearing, and skill workshops run throughout, and career support continues after you graduate.
-
-### Will I get 100% placement through CareerVeda?
-
-Yes. CareerVeda's 100% placement programme covers the full journey: resume and LinkedIn polish, mock interviews, soft-skill training, referrals, and direct access to our 900+ hiring partners, with career support that continues after you graduate.
 
 ## Policies
 

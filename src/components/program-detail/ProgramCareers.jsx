@@ -59,7 +59,7 @@ const TestimonialCarousel = ({items}) => {
         ) : (
           <img
             src={photo}
-            alt=""
+            alt={`${name} - CareerVeda learner testimonial and placement success story`}
             width={44}
             height={44}
             loading="lazy"

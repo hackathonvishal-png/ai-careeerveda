@@ -175,12 +175,15 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
           <span>{hero.eyebrow}</span>
         </div>
 
-        {title.lead && (
+        {title.lead && slug !== "product-management" && (
           <p className={`ga-hero-lead${isProgramHero ? " ga-mobile-program-prefix" : ""}`} aria-hidden="true">
             {title.lead}
           </p>
         )}
         <h1 className={`ga-hero-title${isProgramHero ? " ga-mobile-program-title" : ""}`} aria-label={hero.ariaLabel}>
+          {slug === "product-management" && title.lead && (
+            <span className="ga-hero-lead ga-mobile-program-prefix">{title.lead} </span>
+          )}
           {title.lines.map((line, i) => (
             <span
               key={`line-${i}`}
@@ -189,7 +192,7 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
                 if (el) linesRef.current[i] = el;
               }}
             >
-              {line}
+              {i > 0 ? " " : ""}{line}
             </span>
           ))}
         </h1>
@@ -242,7 +245,7 @@ export const HeroSection = ({showBatch = true, showImage = true}) => {
         <img
           className="ga-hero-side-image"
           src={heroImage}
-          alt=""
+          alt={`${hero.ariaLabel} at CareerVeda`}
           width="1600"
           height="1200"
           decoding="async"

@@ -10,6 +10,23 @@
 .pm-categories ul { list-style: none; padding: 0 20px; margin: 0; }
 .pm-categories li { padding: 14px 0; border-top: 1px solid var(--line); }
 .pm-categories a { font-weight: 600; text-decoration: underline; }
+.ga-page[data-course="product-management"] .ga-modules-head .ga-display {
+  font-size: clamp(1.5rem, 6vw, 4rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ga-page[data-course="product-management"] .ga-modules-head .ga-display em {
+  font-size: inherit;
+  white-space: normal;
+}
+.ga-page .pm-course-info { width: min(1000px, 90%); margin: 64px auto; color: #102a5c; text-align: left; }
+.pm-course-info h2 { font-size: clamp(26px, 3vw, 42px); line-height: 1.16; letter-spacing: -.03em; margin: 42px 0 18px; }
+.pm-course-info p { max-width: 78ch; font-size: 17px; line-height: 1.65; color: #425979; margin: 0 0 18px; }
+.pm-course-info details { border-bottom: 1px solid #d0def4; }
+.pm-course-info summary { cursor: pointer; padding: 18px 0; font-weight: 650; line-height: 1.5; }
+.pm-course-info ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; list-style: none; padding: 0; }
+.pm-course-info a { color: #184dab; text-decoration: underline; text-underline-offset: 4px; line-height: 1.6; }
 .ga-page .pm-kit {
   --ink: #102a5c;
   --accent: #2563eb;

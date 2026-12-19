@@ -1,6 +1,9 @@
 
 
+import pmArticles from "./pmArticles.js";
+
 const blogPosts = [
+  ...pmArticles,
   {
     id: "product-management-genai",
     category: "Product Management",

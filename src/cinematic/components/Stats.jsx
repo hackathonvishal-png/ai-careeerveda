@@ -1,4 +1,3 @@
-import {useCountUp} from "../fx/hooks";
 import {useCinematic} from "../content";
 import {SectionLabel} from "./Atmosphere";
 
@@ -19,11 +18,10 @@ export const StatisticsSection = () => {
 };
 
 const StatCell = ({value, suffix, label, note}) => {
-  const [ref, display] = useCountUp(value, {duration: 1600});
   return (
-    <div className="ga-stat" ref={ref} data-cursor>
+    <div className="ga-stat" data-cursor>
       <span className="ga-stat-value">
-        {display}
+        {value}
         <span className="ga-stat-suffix">{suffix}</span>
       </span>
       <span className="ga-stat-label">{label}</span>

@@ -8,9 +8,6 @@ import {SectionLabel} from "./Atmosphere";
 const AUTOPLAY_MS = 3600;
 const NODE_R = 42;
 const SALARY_EASE = [0.22, 1, 0.36, 1];
-
-/* Polar position of a role node around the orbit, top-first, as percentages
-   of the orbit container (and matching viewBox units for the SVG lines). */
 const nodePoint = (i, count) => {
   const rad = ((i * (360 / count) - 90) * Math.PI) / 180;
   return {
@@ -35,8 +32,6 @@ const RoleNode = ({role, index, count, active, onActivate}) => {
     </button>
   );
 };
-
-/* ── React-side motion (framer-motion) ────────────────────────────────────── */
 const panelVariants = {
   hidden: {opacity: 0, y: 14},
   show: {
@@ -91,9 +86,6 @@ export const CareerOutcomes = () => {
   const current = careerRoles[active];
 
   useEffect(() => {
-    // Only walk the roles while the section is actually on screen, so a reader
-    // who scrolls down to "01 / 10" sees the sequence start there rather than
-    // at whatever slot a timer left it on minutes ago.
     if (!inView || reducedScroll || count <= 1) return undefined;
     const timer = setInterval(() => {
       if (hovering.current) return;

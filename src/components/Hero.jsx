@@ -122,7 +122,7 @@ const Hero = ({stats}) => (
             Explore Programs <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <Link className="hh-btn hh-btn--secondary" to="/#consultation">
-            Get in Touch
+            Book Free Career Consultation
           </Link>
         </Reveal>
       </div>

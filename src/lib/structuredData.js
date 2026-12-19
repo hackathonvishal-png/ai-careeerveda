@@ -246,6 +246,10 @@ export function courseSchema(program) {
 
   if (program.image) schema.image = program.image;
   if (program.skills?.length) schema.teaches = program.skills;
+  if (program.id === "product-management") {
+    schema.alternateName = "AI Product Management Course";
+    schema.teaches = [...new Set([...(schema.teaches || []), "Prompt engineering", "Responsible AI", "Product analytics", "SQL", "Sprint planning"])];
+  }
 
   const months = parseMonths(program.duration);
   const instance = {

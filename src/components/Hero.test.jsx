@@ -30,7 +30,7 @@ describe("Hero", () => {
       /Launch Your Career with\s*Industry-Led Programs/,
     );
     expect(screen.getByRole("link", {name: /explore programs/i}).getAttribute("href")).toBe("/programs");
-    expect(screen.getByRole("link", {name: /get in touch/i}).getAttribute("href")).toBe("/#consultation");
+    expect(screen.getByRole("link", {name: "Book Free Career Consultation"}).getAttribute("href")).toBe("/#consultation");
   });
 
   it("shows the brain stage, not the student photo or the old robot", () => {

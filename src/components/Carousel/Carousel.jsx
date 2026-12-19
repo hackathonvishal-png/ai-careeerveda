@@ -146,7 +146,7 @@ const Card = ({item, round, compact}) => {
   const {image, alt, mark, title, description, text} = cardContent(item);
   return (
     <div className={`carousel-card${image ? " has-image" : ""}${round ? " is-round" : ""}`}>
-      {image && <img className="carousel-image" src={image} alt={alt} draggable={false} decoding="async" />}
+      {image && <img className="carousel-image" src={image} alt={alt || title || "CareerVeda career training program"} draggable={false} decoding="async" />}
       {image && text && <span className="carousel-scrim" />}
       {mark && <span className="carousel-icon">{mark}</span>}
       {text && <CardText title={title} description={description} compact={compact} />}

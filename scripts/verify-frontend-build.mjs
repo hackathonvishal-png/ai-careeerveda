@@ -6,6 +6,8 @@ import {loadCinematicProgramPage, loadGenAiProgramPage, loaderForPath} from "../
 import {collectPrerenderRoutes} from "./routes.mjs";
 import {toolPrograms} from "../src/config/pageMeta.js";
 import {directoryFor} from "../src/data/toolDirectory.js";
+import {faqs} from "../src/data/faqs.js";
+import {pmGuides} from "../src/data/pmCourse.js";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, ".vite/manifest.json"), "utf8"));
@@ -51,6 +53,11 @@ for (const page of pages) {
   const route = "/" + path.dirname(relative).split(path.sep).filter((part) => part !== ".").join("/");
   const loader = loaderForPath(route);
   if (loader === loadCinematicProgramPage || loader === loadGenAiProgramPage) {
+    const stats = [...html.matchAll(/<span class="ga-stat-value">\s*([^<]*)</g)];
+    if (stats.some(([, value]) => !(Number(value) > 0)) ||
+        (route === "/programs/product-management" && stats.length !== 5)) {
+      throw new Error(`${relative} has missing or invalid prerendered program statistics`);
+    }
     const cinematic = Object.values(manifest).find((chunk) => chunk.isDynamicEntry && chunk.name === loader.name.slice(4));
     const legacy = manifest["src/pages/ProgramDetailPage.jsx"];
     if (!cinematic || !linked.has(cinematic.file) || (legacy && linked.has(legacy.file))) {
@@ -69,8 +76,28 @@ for (const page of pages) {
 const readOutput = file => fs.readFileSync(path.join(dist, file), "utf8");
 const directory = readOutput("tools/index.html");
 const reference = readOutput("llms-full.txt");
+const summary = readOutput("llms.txt");
+const homepage = readOutput("index.html");
+const faqScript = homepage.match(/<script[^>]*data-seo-id="ld-faq"[^>]*>([\s\S]*?)<\/script>/);
+const answers = faqScript ? JSON.parse(faqScript[1]).mainEntity : [];
+if (answers.length !== faqs.length || faqs.some(([question, answer], index) =>
+  answers[index].name !== question || answers[index].acceptedAnswer.text !== answer ||
+  !summary.includes(answer.replace(/\s+/g, " ").trim()) ||
+  !reference.includes(answer.replace(/\s+/g, " ").trim())
+)) {
+  throw new Error("Homepage FAQ structured data and AI references must match the published FAQ list");
+}
 const sitemap = readOutput("sitemap.xml");
 const pmPage = readOutput("programs/product-management/index.html");
+if (!pmPage.includes("AI Product Management Course") || !pmPage.includes('data-seo-id="ld-pm-faq"')) {
+  throw new Error("Missing AI product management course content or FAQs");
+}
+for (const [slug] of pmGuides) {
+  const article = readOutput(`blog/${slug}/index.html`);
+  if (!pmPage.includes(`href="/blog/${slug}"`) || !article.includes('href="/programs/product-management"')) {
+    throw new Error("Missing PM guide link for " + slug);
+  }
+}
 for (const program of Object.keys(toolPrograms)) {
   const route = "/tools/" + program;
   const html = readOutput(route + "/index.html");

@@ -223,7 +223,7 @@ export const AgentSystem = () => {
 
         <div className="ga-agent-center" data-cursor="cta">
           {id === "gen-ai-agentic-ai" && system.center.art && (
-            <img src={system.center.art} alt="" width="36" height="36"
+            <img src={system.center.art} alt={`${system.center.title} AI architecture`} width="36" height="36"
               style={{width: "clamp(18px, 5cqw, 36px)", height: "auto"}} />
           )}
           <span className="ga-agent-center-title">{system.center.title}</span>
@@ -246,7 +246,7 @@ export const AgentSystem = () => {
                 }}
                 data-cursor
               >
-                <img className="ga-agent-node-art" src={s.img} alt="" width="40" height="40" loading="lazy" />
+                <img className="ga-agent-node-art" src={s.img} alt={s.label} width="40" height="40" loading="lazy" />
                 <span>{s.label}</span>
               </div>
             );

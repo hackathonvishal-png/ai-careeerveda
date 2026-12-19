@@ -4,7 +4,7 @@
 export const stats = [
   ["13,000+", "Successful Learners"],
   ["900+", "Recruitment Partners"],
-  ["86%", "Average Salary Growth"],
+  ["40%", "Average Salary Growth"],
   ["300+", "Career Programs"],
   ["200+", "Professional Mentors"],
 ];

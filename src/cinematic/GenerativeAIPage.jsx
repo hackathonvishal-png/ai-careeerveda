@@ -22,6 +22,7 @@ import {ModuleGrid} from "./components/ModuleGrid";
 import {AgentSystem} from "./components/AgentSystem";
 import {AgentWorkflow} from "./components/AgentWorkflow";
 import {ProductToolkit} from "./components/ProductToolkit";
+import {PmCourseDetails, PmProjectsIntro} from "./components/PmCourseDetails";
 import {ProjectsSection} from "./components/Projects";
 import {CareerOutcomes} from "./components/Careers";
 import {StatisticsSection} from "./components/Stats";
@@ -150,6 +151,7 @@ export function GenerativeAIPage({content = genAiContent, showHeroImage = true, 
     <CinematicContext.Provider value={content}>
     <div
       className={`ga-page${highlightHero ? " ga-page-hero-highlight" : ""}`}
+      data-course={content?.id}
     >
       <ParticleField />
       <FilmGrain />
@@ -171,11 +173,13 @@ export function GenerativeAIPage({content = genAiContent, showHeroImage = true, 
         <AgentSystem />
         <AgentWorkflow />
         <ProductToolkit programId={content?.id} />
+        {content?.id === "product-management" && <PmProjectsIntro />}
         <ProjectsSection />
         <CareerOutcomes />
         <StatisticsSection />
         <LearningExperience />
         <CertificationSection />
+        {content?.id === "product-management" && <PmCourseDetails />}
         <FinalCTA showBatch={showBatch} />
       </main>
 

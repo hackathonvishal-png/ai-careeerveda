@@ -10,21 +10,21 @@ import {composeTitle, programMeta} from "../config/pageMeta";
 // (ProgramDetailPage), shared by every cinematic program route so swapping the
 // layout never costs a page its SEO. `program` may be the live admin record.
 export function useProgramSeo(program) {
-  const description = programMeta(program)?.description;
+  const {title, description} = programMeta(program) || {};
   const href = program ? `/programs/${program.id}` : "/";
 
-  useDocumentTitle(program?.title, description);
+  useDocumentTitle(title, description);
 
   useEffect(() => {
     if (!program) return;
     applySeo({
-      title: composeTitle(program.title),
+      title: composeTitle(title),
       description,
       url: absoluteUrl(href),
       image: program.image || OG_IMAGE,
       type: "article",
     });
-  }, [program, description, href]);
+  }, [program, title, description, href]);
 
   useJsonLd("ld-course", program ? courseSchema(program) : null);
   useJsonLd(

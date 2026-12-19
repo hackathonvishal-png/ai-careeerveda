@@ -28,7 +28,7 @@ const CompanyLabel = ({company}) => {
       <img
         className={`case-library-company-logo${logo.square ? " is-square" : ""}`}
         src={logo.src}
-        alt={logo.withName ? "" : company}
+        alt={`${company} logo - product management case study`}
       />
       {logo.withName && <span>{company}</span>}
     </>

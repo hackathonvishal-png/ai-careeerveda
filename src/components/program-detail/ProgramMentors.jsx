@@ -20,7 +20,7 @@ const Photo = ({mentor}) => {
     <img
       className="pd-mentor__photo"
       src={cdnImage(mentor.photo, 200)}
-      alt={mentor.name}
+      alt={`${mentor.name}, CareerVeda mentor${mentor.discipline ? ` in ${mentor.discipline}` : ""}`}
       width={200}
       height={150}
       loading="lazy"

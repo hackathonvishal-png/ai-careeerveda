@@ -29,9 +29,9 @@ if (socialHref("facebook")) {
 
 export const PRODUCT_MANAGEMENT_COPY = {
   hero: {
-    eyebrow: "CAREERVEDA · PROFESSIONAL PROGRAM",
+    eyebrow: "AI Product Management Course",
     title: ["Product", "Management"],
-    sub: "Discover it. Define it. Build it. Launch it. Grow it — from customer problem to shipped product.",
+    sub: "Turn customer research into a roadmap, test a prototype and design an AI feature with safeguards.",
     badges: ["6 MONTHS", "13 MODULES", "LIVE ONLINE", "AI-POWERED PM", "CAPSTONE PROJECT", "100% PLACEMENT"],
     metaLeft: "6-MONTH PROFESSIONAL PROGRAM",
   },
@@ -122,7 +122,7 @@ export const PRODUCT_MANAGEMENT_COPY = {
 
   modules: {
     label: "Curriculum Journey",
-    title: ["Five Stages.", {em: "Thirteen Modules."}],
+    title: ["Product Management ", {em: "Course Curriculum"}],
     sub: "One roadmap from product thinking to product leadership — open a stage to see every module, topic and deliverable.",
     unit: "modules",
     stages: [

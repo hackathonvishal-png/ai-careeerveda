@@ -371,7 +371,7 @@ const CtaArt = () => (
   </svg>
 );
 
-const ModulePhoto = ({src}) => {
+const ModulePhoto = ({src, title}) => {
   const [failed, setFailed] = useState(false);
   if (!src || failed) return null;
 
@@ -379,7 +379,7 @@ const ModulePhoto = ({src}) => {
     <div className="pd-modcard__media">
       <img
         src={src}
-        alt=""
+        alt={`${title} course module`}
         width={800}
         height={533}
         loading="lazy"
@@ -408,7 +408,7 @@ const CurriculumCard = ({module, open, onToggle}) => {
         className={`pd-modcard${open ? " is-open" : ""}`}
         style={{"--mod-accent": accent, viewTransitionName: `pd-mod-${module.n}`}}
       >
-        <ModulePhoto src={module.image} />
+        <ModulePhoto src={module.image} title={module.title} />
         <header className="pd-modcard__head">
           <span className="pd-modcard__num">{String(module.n).padStart(2, "0")}</span>
           <span className="pd-modcard__icon">

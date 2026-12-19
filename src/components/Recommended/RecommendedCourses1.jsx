@@ -269,7 +269,7 @@ const BentoCard = ({course, slot, variants, lift, revealAmount}) => {
           <img
             src={cdnImage(course.image, SLOT_IMAGE_WIDTH[slot.name])}
             srcSet={cdnSrcSet(course.image, SLOT_IMAGE_WIDTH[slot.name])}
-            alt={course.title ? `${course.title} program` : ""}
+            alt={course.title ? `${course.title} program at CareerVeda with mentorship and placement support` : "CareerVeda career program"}
             loading="lazy"
             decoding="async"
             draggable="false"
@@ -402,7 +402,7 @@ const RecommendedCourses1 = () => {
       aria-labelledby="recommended-courses-title"
     >
       <Reveal className="rc-header">
-        <p className="rc-eyebrow">Curated Tracks</p>
+        <p className="rc-eyebrow">Online professional courses</p>
         <h2 id="recommended-courses-title">Recommended Programs</h2>
         <span>
           Find the perfect AI-powered career path curated by industry experts

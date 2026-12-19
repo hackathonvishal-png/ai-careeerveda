@@ -1,78 +1,23 @@
-# robots.txt for https://careerveda.in
-#
-# Files in public/ are copied to the root of dist/ by vite build and served as
-# real files, so /robots.txt and /sitemap.xml answer with HTTP 200 rather than
-# the SPA fallback. scripts/generate-sitemap.mjs regenerates public/sitemap.xml
-# on every build and checks that the Sitemap line below names the same host as
-# SITE_URL in src/config/siteMeta.js. The LLM summary lives at /llms.txt and is
-# linked from every page's <head>.
-#
-# Cloudflare's managed robots.txt can prepend Disallow rules for some crawlers;
-# an Allow here cannot override those. Disable that managed rule in Cloudflare
-# if a crawler below still reports itself as blocked.
 
 User-agent: *
-Allow: /
-Disallow: /api/
-
-# Explicit Googlebot group. A bot-specific group takes precedence over the
-# wildcard group, so this keeps crawling allowed even if another layer prepends
-# a broad block to this file (Cloudflare's managed robots.txt does exactly that
-# for a long list of crawlers). Keep it in sync with the wildcard rules above.
 User-agent: Googlebot
-Allow: /
-Disallow: /api/
-
 User-agent: Googlebot-Image
-Allow: /
-
-# Named AI and answer-engine crawlers. These are already allowed by the
-# wildcard group above; naming them makes the intent explicit and survives a
-# future blanket "Disallow: /" edit. Google-Extended does not affect Googlebot
-# crawling or Search ranking -- it only governs use in Gemini answers.
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: Claude-User
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Perplexity-User
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot
-Allow: /
-
 User-agent: Applebot-Extended
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: cohere-ai
-Allow: /
-
 User-agent: meta-externalagent
 Allow: /
+Disallow: /api/
 
 Sitemap: https://careerveda.in/sitemap.xml

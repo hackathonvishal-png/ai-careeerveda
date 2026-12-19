@@ -6,23 +6,17 @@ import BrandWord from "./BrandWord";
 import {pressArticles, pressLogos, pressOutlets} from "../data/pressArticles";
 import {cdnImage} from "../lib/imageCdn";
 import "./press-section.css";
-
-// Accent tokens per story card — the card surface wash, tag and stat colour.
 const ACCENTS = {
   placement: {main: "#2563eb", deep: "#1d4ed8", soft: "rgba(37, 99, 235, 0.07)"},
   recognition: {main: "#ea580c", deep: "#c2410c", soft: "rgba(234, 88, 12, 0.07)"},
   coverage: {main: "#4f46e5", deep: "#4338ca", soft: "rgba(79, 70, 229, 0.07)"},
 };
-
-// PLACEMENT SUCCESS → RECOGNITION → MEDIA COVERAGE. The last card has no
-// article record of its own; it is the media wall of every outlet.
 const stories = [
   {id: pressArticles[0].id, kind: "story", accentClass: "placement", article: pressArticles[0]},
   {id: pressArticles[1].id, kind: "story", accentClass: "recognition", article: pressArticles[1]},
   {id: "coverage", kind: "wall", accentClass: "coverage", article: {outlets: pressOutlets}},
 ];
 
-// Logo chips render at most ~120x36; ImageKit URLs are resized on the way out.
 const LOGO_WIDTH = 240;
 
 const initials = (name) =>
@@ -33,10 +27,6 @@ const initials = (name) =>
     .slice(0, 2)
     .map((word) => word[0].toUpperCase())
     .join("");
-
-// A press badge: the outlet's logo on a white plate (or its monogram when the
-// logo is missing or fails) and a small "featured" check. No visible name.
-// Used by each story's "Featured in" row and by the media wall.
 const OutletBadge = memo(({source, size = "sm"}) => {
   const [logoFailed, setLogoFailed] = useState(false);
   const logo = pressLogos[source.name];
@@ -55,7 +45,7 @@ const OutletBadge = memo(({source, size = "sm"}) => {
         {showLogo ? (
           <img
             src={cdnImage(logo, LOGO_WIDTH)}
-            alt=""
+            alt={`CareerVeda featured in ${source.name}`}
             width={LOGO_WIDTH}
             height={72}
             loading="lazy"
@@ -74,9 +64,6 @@ const OutletBadge = memo(({source, size = "sm"}) => {
     </a>
   );
 });
-
-// "300+", "20+ LPA", "68%": counts the number up once the card is in view,
-// keeping the suffix. Non-numeric values and reduced motion show as written.
 const STAT_NUM_RE = /^([\d.,]+)(.*)$/;
 
 const PressCount = ({children, active}) => {

@@ -3,6 +3,7 @@ import {render, screen, fireEvent, cleanup} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 
 import BlogPage from "./BlogPage";
+import blogPosts from "../data/blogPosts";
 
 afterEach(() => {
   cleanup();
@@ -15,7 +16,7 @@ describe("BlogPage filter", () => {
         <BlogPage />
       </MemoryRouter>,
     );
-    expect(document.querySelectorAll(".blog-card")).toHaveLength(38);
+    expect(document.querySelectorAll(".blog-card")).toHaveLength(blogPosts.length);
   });
 
   it("keeps cards after clicking a category chip", () => {
@@ -38,6 +39,6 @@ describe("BlogPage filter", () => {
     fireEvent.click(screen.getByRole("button", {name: "Cybersecurity"}));
     expect(document.querySelectorAll(".blog-card")).toHaveLength(5);
     fireEvent.click(screen.getByRole("button", {name: "All"}));
-    expect(document.querySelectorAll(".blog-card")).toHaveLength(38);
+    expect(document.querySelectorAll(".blog-card")).toHaveLength(blogPosts.length);
   });
 });

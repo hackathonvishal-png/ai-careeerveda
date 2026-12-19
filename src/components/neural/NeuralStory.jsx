@@ -253,7 +253,7 @@ const NeuralStory = () => {
                 Explore Programs <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link className="ns-btn ns-btn--ghost" to="/#consultation">
-                Get in Touch
+                Book Free Career Consultation
               </Link>
             </div>
           </div>

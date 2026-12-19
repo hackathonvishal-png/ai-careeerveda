@@ -13,7 +13,12 @@
 // The list is split evenly into the top and bottom rows further down; reorder or
 // move entries between rows just by changing their position in the array.
 
-const company = (id, name, slug) => ({id, name, slug, alt: `${name} logo`});
+const company = (id, name, slug) => ({
+  id,
+  name,
+  slug,
+  alt: `${name} logo - CareerVeda hiring partner company`,
+});
 
 export const companyLogos = [
   company(1, "Deloitte", "deloitte"),

@@ -31,6 +31,7 @@ const requestJson = async (path, {params, signal} = {}) => {
   try {
     const response = await fetch(url, {
       signal: controller.signal,
+      ...(path === "/public/faqs" ? {cache: "no-cache"} : {}),
       headers: {Accept: "application/json"},
     });
 

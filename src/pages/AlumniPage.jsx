@@ -83,7 +83,7 @@ const AlumniPage = () => {
                   <img
                     className="review-card__avatar"
                     src={cdnImage(photo, REVIEW_AVATAR_WIDTH)}
-                    alt=""
+                    alt={`${name} - CareerVeda alumni review and career outcome`}
                     width={REVIEW_AVATAR_WIDTH}
                     height={REVIEW_AVATAR_WIDTH}
                     loading="lazy"

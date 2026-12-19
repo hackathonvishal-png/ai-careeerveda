@@ -1,4 +1,5 @@
 import {getProgram} from "../../data/programCatalog";
+import {stats as siteStats} from "../../data/stats";
 import {getSalaryMarket} from "../../data/salaryMarket";
 import {PRODUCT_MANAGEMENT_COPY} from "./productManagementCopy";
 import {
@@ -99,7 +100,7 @@ export const buildProductManagementContent = (program = fallbackProgram) => {
         [record.duration, "Duration"],
         [record.mentorship, "Mentorship"],
         [record.format, "Format"],
-        [record.learners, "Learners"],
+        [siteStats.find(([, label]) => label === "Successful Learners")[0], "CareerVeda Learners"],
       ],
       metaLeft,
       metaRight: `Next batch · ${record.nextBatch}`,
@@ -224,7 +225,7 @@ export const buildProductManagementContent = (program = fallbackProgram) => {
 
   // Re-apply facts after the merge. An editor can rewrite the story, but not
   // silently detach it from the programme record the page is describing.
-  content.hero.ariaLabel = record.title;
+  content.hero.ariaLabel = "PG Program in AI Product Management";
   content.hero.stats = base.hero.stats;
   content.hero.metaRight = `Next batch · ${record.nextBatch}`;
   content.hero.image = record.image;

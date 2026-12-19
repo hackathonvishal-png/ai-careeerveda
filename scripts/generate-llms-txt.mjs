@@ -36,6 +36,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 
 import {loadLivePrograms} from "./live-programs.mjs";
+import {pmFaqs} from "../src/data/pmCourse.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -48,9 +49,28 @@ const {SITE_URL, SITE_NAME, ORGANISATION} = await load("src/config/siteMeta.js")
 const programCatalog = await loadLivePrograms();
 const {default: blogPosts} = await load("src/data/blogPosts.js");
 const {default: caseStudies} = await load("src/data/caseStudies.js");
-// src/data/faqs.js, not siteData.js: siteData re-exports partnerLogos.js, which
-// uses Vite's import.meta.glob and cannot be executed by node. See the note at
-// the top of src/data/faqs.js.
+// Refresh before importing programFaqs or bundling the homepage. A successful
+// empty response means the editor unpublished every question.
+const faqApi = (process.env.PUBLIC_API_BASE_URL || process.env.VITE_PUBLIC_API_BASE_URL || "").replace(/\/+$/, "");
+if (/^https?:\/\//i.test(faqApi)) {
+  try {
+    const response = await fetch(faqApi + "/public/faqs?limit=100", {
+      signal: AbortSignal.timeout(8000),
+      headers: {Accept: "application/json", "Cache-Control": "no-cache"},
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const {data} = await response.json();
+    const pairs = data.map(({question, answer}) => {
+      if (typeof question !== "string" || !question.trim() || typeof answer !== "string" || !answer.trim()) {
+        throw new Error("Invalid FAQ record");
+      }
+      return [question, answer];
+    });
+    fs.writeFileSync(path.join(ROOT, "src/data/publishedFaqs.json"), JSON.stringify(pairs, null, 2) + "\n");
+  } catch (error) {
+    console.warn("FAQ refresh failed, keeping the last published answers:", error.message);
+  }
+}
 const {faqs} = await load("src/data/faqs.js");
 const {policies} = await load("src/data/policies.js");
 
@@ -60,7 +80,8 @@ const url = (loc) => `${SITE_URL}${loc}`;
 // actually asks about a course before anything else.
 const programLines = programCatalog.map((program) => {
   const facts = [program.duration, program.format].filter(Boolean).join(", ");
-  const summary = [program.subtitle, facts].filter(Boolean).join(" — ");
+  const headline = program.id === "product-management" ? "AI Product Management Course" : program.subtitle;
+  const summary = [headline, facts].filter(Boolean).join(" — ");
   return `- [${program.fullTitle || program.title}](${url(program.landingPath || `/programs/${program.id}`)}): ${summary}`;
 });
 
@@ -235,7 +256,12 @@ console.log(
 const {programFaqs} = await load("src/data/programFaqs.js");
 
 const bullets = (items) => (items || []).map((item) => `- ${item}`).join("\n");
-const programSection = (program) => {
+const programSection = (record) => {
+  // A static reference can outlive the cohort. Do not publish a past start as upcoming.
+  const batch = Date.parse(record.nextBatch);
+  const program = Number.isFinite(batch) && batch + 86400000 <= Date.now()
+    ? {...record, nextBatch: null}
+    : record;
   const href = url(program.landingPath || `/programs/${program.id}`);
   const facts = [
     ["Duration", program.duration],
@@ -260,7 +286,7 @@ const programSection = (program) => {
     program.outcomes?.length ? `\n### Outcomes\n\n${bullets(program.outcomes)}` : null,
     program.internship?.length ? `\n### Projects and internship\n\n${bullets(program.internship)}` : null,
     "\n### Questions about this program\n",
-    programFaqs(program)
+    [...programFaqs(program), ...(program.id === "product-management" ? pmFaqs : [])]
       .map(([question, answer]) => `**${question}**\n${answer}`)
       .join("\n\n"),
     "",

@@ -104,7 +104,7 @@ export function toolIcon(domain) {
   return `/pm-tools/${domain.endsWith(".svg") ? domain : domain + ".png"}`;
 }
 function Logo({ tool: t }) {
-  if (t.logo) return <img alt="" draggable={false} src={t.logo} />;
+  if (t.logo) return <img alt={`${t.name || "Tool"} logo`} draggable={false} src={t.logo} />;
   if (t.x)
     return (
       <span
@@ -115,7 +115,7 @@ function Logo({ tool: t }) {
         }}
       />
     );
-  return <img alt="" draggable={false} src={toolIcon(t.domain)} />;
+  return <img alt={`${t.name || "Tool"} logo`} draggable={false} src={toolIcon(t.domain)} />;
 }
 function Sphere({ list, tools, active, select, paused, toggle }) {
   const surface = useRef(null),

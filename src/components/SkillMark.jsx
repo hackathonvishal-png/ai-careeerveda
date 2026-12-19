@@ -65,7 +65,7 @@ const SkillMark = ({name}) => {
       <img
         className="skill-mark"
         src={url}
-        alt=""
+        alt={`${name} icon`}
         width="16"
         height="16"
         loading="lazy"

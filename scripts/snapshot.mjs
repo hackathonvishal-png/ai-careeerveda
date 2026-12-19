@@ -388,6 +388,9 @@ await context.route("**://*.googletagmanager.com/**", (route) => route.abort());
 // stale batch date we are trying to make editable. Fulfil the public program
 // reads from the same live records that prerender.mjs/llms.txt already use, so
 // what a non-JS crawler reads in the body matches what it reads in the head.
+// The bundle already contains the prebuild FAQ snapshot. Avoid a second
+// request racing that snapshot or returning the local preview server's HTML.
+await context.route(/\/public\/faqs(?:\?.*)?$/, route => route.abort());
 const programBySlug = new Map(livePrograms.map((p) => [p.slug || p.id, p]));
 const asApiRecord = (p) => ({slug: p.slug || p.id, ...p});
 const liveBatchSlugs = new Set(["gen-ai-agentic-ai", ...CINEMATIC_PROGRAMS]);

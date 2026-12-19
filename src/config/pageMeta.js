@@ -1,8 +1,4 @@
-import {stats} from "../data/stats.js";
 export const SITE_NAME = "CareerVeda";
-const stat = (label) => stats.find(([, l]) => l === label)?.[0];
-const LEARNERS = stat("Successful Learners");
-const PARTNERS = stat("Recruitment Partners");
 export const DEFAULT_DESCRIPTION =
   "CareerVeda offers mentor-led online PG programs in data science, data analytics, generative AI, product management and investment banking, with live classes, industry projects and 100% placement.";
 
@@ -19,17 +15,16 @@ export const pageMeta = {
     description: "Explore CareerVeda’s tool directory by program and discover practical tasks for product managers, analysts and AI developers.",
   },
   ...Object.fromEntries(Object.entries(toolPrograms).map(([id, name]) => [
-    "/tools/" + id, {
+    "/tools/" + id,
+    {
       title: name + " Tools and Use Cases",
       description: "Browse " + name + " tools by category and see a practical example of how to use each tool in your work.",
     },
   ])),
   "/": {
-    title: "India's No. 1 PG Program with 100% Placement & Industry-Recognized Certification | CareerVeda",
+    title: "Professional course with placement and certification",
     description:
-      LEARNERS && PARTNERS
-        ? `Mentor-led online courses with certificates for ${LEARNERS} learners in data science, generative AI, analytics and product management, plus ${PARTNERS} hiring partners.`
-        : "Mentor-led online courses with certificates in data science, generative AI, analytics and product management, with live projects and 100% placement support.",
+      "Explore professional courses in India and Noida in Data Analytics, Data Science, Product Management, Business Analytics and Generative AI. Learn through live classes, industry projects, expert mentorship and dedicated placement support.",
   },
   "/programs": {
     title: "PG Programs & Certification Courses Online",
@@ -158,6 +153,12 @@ function clampDescription(value, limit = 160) {
 }
 export function programMeta(program) {
   if (!program) return null;
+  if (program.id === "product-management") {
+    return {
+      title: "AI Product Management Course & AI Tools",
+      description: "Explore CareerVeda’s online AI product management course with placement assistance in India. Build a prototype, an analytics dashboard and an AI feature plan.",
+    };
+  }
   const skills = (program.skills || []).slice(0, 2).join(" and ");
   const format = [program.duration, program.format, "program"].filter(Boolean).join(" ");
 

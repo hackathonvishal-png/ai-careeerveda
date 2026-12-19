@@ -1,5 +1,5 @@
 ﻿export const navItems = [
-  ["/programs", "Programs"],
+  ["/programs", "All Programs"],
   ["/alumni", "Alumni"],
   ["/jobs", "Jobs"],
   ["/faculty", "Faculty"],

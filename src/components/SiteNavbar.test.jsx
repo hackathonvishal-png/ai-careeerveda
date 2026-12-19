@@ -15,7 +15,7 @@ const {default: SiteNavbar} = await import("./SiteNavbar");
 const {externalLinks} = await import("../config/externalLinks");
 
 const NAV_ITEMS = [
-  ["/programs", "Programs"],
+  ["/programs", "All Programs"],
   ["/alumni", "Alumni"],
   ["/jobs", "Jobs"],
   ["/faculty", "Faculty"],
@@ -81,7 +81,7 @@ describe("SiteNavbar desktop rail", () => {
     expect(alumni.getAttribute("aria-current")).toBe("page");
     expect(alumni.className).toContain("is-active");
 
-    const programs = screen.getByRole("link", {name: "Programs"});
+    const programs = screen.getByRole("link", {name: "All Programs"});
     expect(programs.getAttribute("aria-current")).toBeNull();
   });
 

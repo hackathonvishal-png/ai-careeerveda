@@ -194,8 +194,8 @@ const HomePage = () => {
               <BrandWord />
             </h2>
             <p>
-              Master cutting-edge technologies with industry experts, get certified
-              programs, and receive 100% placement from a professional career platform
+              Whether you’re a student, a recent graduate or a working professional,
+              talk to a mentor about certification courses, class schedules and placement support.
             </p>
           </Reveal>
           <div className="home-defer-form">
@@ -208,7 +208,7 @@ const HomePage = () => {
         <Reveal className="section-heading compact">
           <p className="section-label">Everything You Need to Know</p>
           <h2>Got questions? We've got answers</h2>
-          <p>Find everything you need to know about programs, projects, 100% placement, and learning experience</p>
+          <p>Joining from Noida, elsewhere in Delhi NCR or across India? Find out how our live online courses, projects and placement support work.</p>
         </Reveal>
         <div className={`faq-accordion${showAllFaqs ? " is-expanded" : ""}`}>
           <StaggerGroup id="home-faq-list" className="faq-list" stagger={0.06}>

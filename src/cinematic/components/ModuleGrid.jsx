@@ -41,7 +41,7 @@ const JourneyCard = ({phase, index, art, unit, onOpen}) => (
           <img
             className="ga-journey-art"
             src={stageArt(art[phase.id])}
-            alt=""
+            alt={`${phase.title} - course roadmap`}
             width="56"
             height="56"
             loading="lazy"
@@ -123,7 +123,7 @@ const StageDialog = ({stages, art, unit, index, onClose, onGo}) => {
 
           <div className="ga-stage-body" ref={bodyRef}>
             <header className="ga-stage-head">
-              <img className="ga-stage-art" src={stageArt(art[phase.id])} alt="" width="72" height="72" />
+              <img className="ga-stage-art" src={stageArt(art[phase.id])} alt={`${phase.title} - course roadmap`} width="72" height="72" />
               <span className="ga-stage-num" aria-hidden="true">{phase.id}</span>
               <div>
                 <p className="ga-stage-kicker">
@@ -216,7 +216,7 @@ const JourneyLockCard = ({card, index, programTitle}) => {
           <span className="ga-journey-num ga-journey-num-lock" aria-hidden="true">
             {card.badge}
           </span>
-          <img className="ga-journey-art" src={stageArt("labs")} alt="" width="56" height="56" loading="lazy" />
+          <img className="ga-journey-art" src={stageArt("labs")} alt={`${card.title} - CareerVeda curriculum`} width="56" height="56" loading="lazy" />
         </span>
 
         <span className="ga-journey-card-body">

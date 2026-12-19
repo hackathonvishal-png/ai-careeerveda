@@ -165,7 +165,7 @@ const ProgramArtwork = ({program, parallaxStyle, reducedMotion}) =>
         >
           <img
             src={cdnImage(program.image, PROGRAM_IMAGE_WIDTH)}
-            alt={`${program.title} program`}
+            alt={`${program.title} at CareerVeda`}
             width={PROGRAM_IMAGE_WIDTH}
             height={PROGRAM_IMAGE_WIDTH * 0.75}
             loading="lazy"
@@ -264,7 +264,7 @@ const SkillChips = ({skills}) => (
             <img
               className="skill-chip-photo"
               src={photo}
-              alt=""
+              alt={`${skill} icon`}
               width={26}
               height={26}
               loading="lazy"

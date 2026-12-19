@@ -13,7 +13,7 @@ each program.
 
 - [PG Program in Gen AI and Agentic AI](https://careerveda.in/programs/gen-ai-agentic-ai): Become a Gen AI & Agentic AI Engineer — 6 Months, Live Online
 - [PG Program in AI Systems & Agentic AI Engineering](https://careerveda.in/programs/ai-systems-agentic-ai): Build AI. Break AI. Measure AI. Secure AI. Deploy AI. — 6 Months, Live Online
-- [PG Program in Product Management](https://careerveda.in/programs/product-management): Become a High-Impact Product Manager — 6 Months, Live Online
+- [PG Program in Product Management](https://careerveda.in/programs/product-management): AI Product Management Course — 6 Months, Live Online
 - [PG Program in Business Analytics with Generative AI](https://careerveda.in/programs/business-analytics): Become a Business Analyst with AI Skills — 6 Months, Live Online
 - [PG Program in Data Analytics with Generative AI](https://careerveda.in/programs/data-analytics): Become a Data Analyst with AI Workflows — 6 Months, Live Online
 - [PG Program in Investment Banking](https://careerveda.in/programs/investment-banking): Master Financial Modeling & Valuation — 6 Months, Live Online
@@ -41,7 +41,7 @@ each program.
 
 ### What programs does CareerVeda offer?
 
-Programs span Investment Banking, Business Analytics, Data Analytics, Data Science with AI/ML and Agentic AI, CyberSecurity, Backend Development Engineering, and Data Engineering with Agentic & Gen AI. Each one is built around the tools and workflows employers are hiring for right now.
+CareerVeda offers industry-focused programs across Product Management, Generative AI, Agentic AI, Business Analytics, Data Analytics, Data Science, Investment Banking, Cybersecurity, Backend Development, and Data Engineering. Each program combines practical learning, hands-on projects, industry-relevant tools, and expert mentorship to help learners build in-demand skills and prepare for emerging career opportunities.
 
 ### What is the duration of these programs?
 
@@ -50,10 +50,6 @@ Duration varies by program and by the batch you join, since each track is scoped
 ### Do I get certifications after completing the program?
 
 Yes. You earn an industry-aligned, globally recognized certification that validates your expertise, adds credibility to your resume, and helps you stand out with employers.
-
-### Is 100% placement provided?
-
-Yes — 100% placement runs alongside the course rather than after it: resume support, LinkedIn optimization, mock interviews, soft skills training, referrals, and direct access to our 900+ hiring partners.
 
 ### What are the eligibility criteria to enroll?
 
@@ -73,19 +69,15 @@ AI automates tasks, not careers — the people getting hired are the ones who kn
 
 ### What kind of projects will I work on?
 
-You build portfolio-ready projects and work through case studies drawn from real business challenges at leading companies — the kind of problems you'd face in the role, not textbook exercises.
+At CareerVeda, students work on real-world, industry-oriented projects based on practical business challenges and real industry use cases. Instead of focusing only on theoretical assignments, our programs emphasize hands-on implementation, problem-solving and building solutions that reflect how businesses operate.
 
 ### What is the average salary hike after completing the program?
 
-Learners report an average salary growth of 86%. Your own outcome depends on your experience, target role, and the market you're hiring into, so treat that as a benchmark rather than a promise.
+Learners report an average salary growth of 40%. Your own outcome depends on your experience, target role, and the market you're hiring into, so treat that as a benchmark rather than a promise.
 
 ### What support is available during the program?
 
 You're assigned a personal mentor matched to your goals, with weekly guidance sessions, a career roadmap, and progress tracking. Live classes, doubt clearing, and skill workshops run throughout, and career support continues after you graduate.
-
-### Will I get 100% placement through CareerVeda?
-
-Yes. CareerVeda's 100% placement programme covers the full journey: resume and LinkedIn polish, mock interviews, soft-skill training, referrals, and direct access to our 900+ hiring partners, with career support that continues after you graduate.
 
 ## Policies
 
@@ -93,6 +85,13 @@ Yes. CareerVeda's 100% placement programme covers the full journey: resume and L
 
 ## Blog articles
 
+- [Top 20 Product Management Tools in 2027](https://careerveda.in/blog/product-management-tools-2027): Choose tools for customer interviews, prototypes, sprint planning and analytics using a checkout redesign as a practical example.
+- [How to Become a Product Manager in India](https://careerveda.in/blog/how-to-become-a-product-manager-in-india): Build a first portfolio, choose an entry route and prepare for product interviews in India using evidence from work you already do.
+- [Product Manager Salary in India](https://careerveda.in/blog/product-manager-salary-india): Compare product manager salaries in India by role scope, fixed pay, variable compensation and equity using a worked offer example.
+- [AI Product Manager vs Traditional Product Manager](https://careerveda.in/blog/ai-vs-traditional-product-manager): Compare a rules-based returns feature with an AI assistant and see how the product requirements, testing and launch decisions change.
+- [Product Management Roadmap for Beginners](https://careerveda.in/blog/product-management-roadmap-beginners): Follow a four-week practice plan for beginners. Finish with a research brief, a roadmap, a tested prototype and a measurement plan.
+- [Product Management Interview Questions](https://careerveda.in/blog/product-management-interview-questions): Practise five product interview questions with worked examples covering diagnosis, prioritisation, metrics, AI quality and team decisions.
+- [Product Management Course Fees and Placement Support](https://careerveda.in/blog/product-management-course-fees-placement): Compare product management course fees, project feedback and placement assistance with a checklist for your admissions conversation.
 - [Why Product Management + GenAI Is the Career Superpower of 2026](https://careerveda.in/blog/product-management-genai): Product Management has always been about building the right thing — but Generative AI has rewritten what 'right' means. From automated user 
 - [From Data to Decisions: How Business Analytics Drives Real Impact](https://careerveda.in/blog/business-analytics-impact): Every business decision — pricing, inventory, marketing spend, hiring — is only as good as the data behind it. Business Analytics turns raw 
 - [Data Analytics Careers: The Complete Roadmap to Becoming Job-Ready](https://careerveda.in/blog/data-analytics-roadmap): Data Analytics is one of the fastest-growing career paths in India, with companies across every sector racing to hire skilled analysts. But 
@@ -106,13 +105,6 @@ Yes. CareerVeda's 100% placement programme covers the full journey: resume and L
 - [Power BI vs Tableau: Which Should You Learn First?](https://careerveda.in/blog/power-bi-vs-tableau-2025): Both Power BI and Tableau dominate the analytics job market, and beginners often freeze on which to learn first. The honest answer depends o
 - [The SOC Analyst Playbook: A Day in the Life of a Defender](https://careerveda.in/blog/soc-analyst-day-in-the-life): The Security Operations Centre is where cyber defence actually happens — alerts triaged, threats investigated, incidents contained. Here is 
 - [Financial Modeling from Scratch: The 3-Statement Model Explained](https://careerveda.in/blog/financial-modeling-three-statement): The three-statement model is the foundation every investment banker builds on. Master it and the rest — DCF, LBO, comparables — falls into p
-- [Batch vs Streaming: Choosing the Right Data Pipeline](https://careerveda.in/blog/batch-vs-streaming-pipelines): Should your data move in scheduled batches or flow in real time? It is one of the first architectural decisions a data engineer makes, and i
-- [REST vs GraphQL: Designing APIs That Scale](https://careerveda.in/blog/rest-vs-graphql-api-design): APIs are the contracts that hold modern software together. REST and GraphQL are the two dominant ways to build them — and knowing when to re
-- [SQL for Analysts: The 10 Queries You'll Use Every Day](https://careerveda.in/blog/sql-for-analysts-daily-queries): SQL is the one skill that appears in almost every data analyst job description — and the good news is that a small set of patterns covers mo
-- [From Engineer to PM: How to Make the Switch](https://careerveda.in/blog/engineer-to-product-manager-switch): Engineers make some of the strongest product managers — they understand what is buildable and speak the team's language. But the switch requ
-- [MLOps Explained: Getting Models from Notebook to Production](https://careerveda.in/blog/mlops-notebook-to-production): A model that works in a notebook is a science project. A model that serves users reliably is a product. The discipline that closes that gap 
-- [Data Storytelling: Turning Dashboards into Decisions](https://careerveda.in/blog/data-storytelling-dashboards-to-decisions): A perfect dashboard that nobody acts on is a wasted effort. The analysts who get promoted are the ones who turn numbers into a narrative tha
-- [DCF Valuation Demystified: Value Any Company Step by Step](https://careerveda.in/blog/dcf-valuation-demystified): Discounted Cash Flow is the valuation method that intimidates beginners and defines analysts. Strip away the jargon and it rests on one simp
 
 ## PM practice case studies
 

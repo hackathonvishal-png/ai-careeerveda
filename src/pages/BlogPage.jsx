@@ -81,7 +81,7 @@ const BlogPage = () => {
                     <div className="blog-card-media">
                       <img
                         src={post.image}
-                        alt=""
+                        alt={`${post.title} - CareerVeda blog`}
                         // 400x225 reserves the 16:9 box the stylesheet gives
                         // .blog-card-media, so the grid does not reflow when
                         // the cover arrives.
