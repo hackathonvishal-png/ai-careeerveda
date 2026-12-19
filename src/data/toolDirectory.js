@@ -12,12 +12,13 @@ export function directoryFor(program) {
   const used = new Set();
   return groups[program].map(({label, items}) => ({
     label,
-    tools: items.map(([name, , use]) => {
+    tools: items.map(([name, domain, use]) => {
       const base = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       let id = base;
       for (let n = 2; used.has(id); n++) id = base + "-" + n;
       used.add(id);
-      return {id, name, use};
+      const logo = `/pm-tools/${domain.endsWith(".svg") ? domain : domain + ".png"}`;
+      return {id, name, use, logo};
     }),
   }));
 }
